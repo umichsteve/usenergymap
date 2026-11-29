@@ -13,6 +13,7 @@ Env: EIA_MONTH=december_generator2025 (optional override; defaults to latest ava
 """
 
 import json
+import math
 import os
 import re
 import urllib.request
@@ -25,6 +26,9 @@ ROOT = Path(__file__).resolve().parent.parent
 PROJECTS_FILE = ROOT / "projects.json"
 CACHE_DIR = ROOT / ".cache"
 CACHE_DIR.mkdir(exist_ok=True)
+LOG_DIR = ROOT / "logs"
+LOG_DIR.mkdir(exist_ok=True)
+DEDUPE_LOG = LOG_DIR / "eia_dedupe.log"
 
 ARCHIVE_URL = "https://www.eia.gov/electricity/data/eia860m/archive/xls/{slug}.xlsx"
 CURRENT_URL = "https://www.eia.gov/electricity/data/eia860m/xls/{slug}.xlsx"
@@ -314,46 +318,116 @@ def main():
     kept = [p for p in existing if not p.get("id", "").startswith("eia-")]
     print(f"[ingest] kept {len(kept)} hand-curated entries (dropped {len(existing) - len(kept)} prior EIA entries)")
 
-    # De-dup against hand-curated:
-    #  (a) proximity within ~50km in the same state, OR
-    #  (b) close-enough name match in the same state (substring after stripping noise)
+    # Scoped dedupe:
+    #  - EIA is only compared against bess- hand-curated rows (never dc- or iso-).
+    #  - If an EIA row matches an iso- queue row (same state, capacity within 10%,
+    #    similar project name), drop the iso- row — EIA is the better record.
     def norm_name(s):
         s = re.sub(r"\b(bess|energy storage|storage|solar\s*\+?\s*storage|project|center|facility|phase\s*\w+)\b",
                    "", s.lower())
         return re.sub(r"[^a-z0-9]+", "", s)
 
-    kept_bess = [p for p in kept if p.get("type") == "bess"]
-    kept_keys_by_state = {}
-    for p in kept_bess:
-        kept_keys_by_state.setdefault(p["state"], []).append({
-            "lat": p["lat"], "lng": p["lng"], "name_norm": norm_name(p["name"])
-        })
+    def haversine_km(lat1, lng1, lat2, lng2):
+        R = 6371.0
+        phi1, phi2 = math.radians(lat1), math.radians(lat2)
+        dphi = math.radians(lat2 - lat1)
+        dlam = math.radians(lng2 - lng1)
+        a = math.sin(dphi / 2) ** 2 + math.cos(phi1) * math.cos(phi2) * math.sin(dlam / 2) ** 2
+        return 2 * R * math.asin(math.sqrt(a))
+
+    def iso_base_name(name):
+        # iso- rows often read "<ISO> queue <QID> (<County>, <ST>)" — strip the
+        # queue-id wrapper so the base project name (if any) is what we compare.
+        s = re.sub(r"\(.*?\)", "", name)
+        s = re.sub(r"\b(spp|caiso|ercot|miso|pjm|nyiso|iso-ne|isone)\b", "", s, flags=re.I)
+        s = re.sub(r"\bqueue\b", "", s, flags=re.I)
+        s = re.sub(r"\b(gen|gi|siss|tc)[- ]?\d{2,4}[- ]?\w*\b", "", s, flags=re.I)
+        return norm_name(s)
+
+    bess_curated = [p for p in kept if p.get("id", "").startswith("bess-")]
+    iso_rows = [p for p in kept if p.get("id", "").startswith("iso-")]
+
+    bess_by_state = {}
+    for p in bess_curated:
+        bess_by_state.setdefault(p["state"], []).append(p)
+    iso_by_state = {}
+    for p in iso_rows:
+        iso_by_state.setdefault(p["state"], []).append(p)
+
+    log_lines = [
+        f"# EIA dedupe log  {datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}",
+        f"# source={slug}",
+        f"# inputs: eia={len(eia_entries)}  bess-curated={len(bess_curated)}  iso-queue={len(iso_rows)}",
+        "",
+    ]
 
     deduped = []
-    skipped = 0
+    skipped_bess = 0
+    dropped_iso_ids = set()
     for e in eia_entries:
-        peers = kept_keys_by_state.get(e["state"], [])
         en = norm_name(e["name"])
-        collision = False
-        for kp in peers:
-            # Proximity dedup: ~10km tolerance (~0.1° lat). Tight enough to avoid
-            # cross-project false positives in BESS-dense states like CA/TX.
+        collision = None
+        for kp in bess_by_state.get(e["state"], []):
+            kn = norm_name(kp["name"])
+            # Proximity dedup: ~10km tolerance (~0.1deg lat). Tight enough to
+            # avoid cross-project false positives in BESS-dense states.
             if abs(kp["lat"] - e["lat"]) < 0.1 and abs(kp["lng"] - e["lng"]) < 0.1:
-                collision = True
+                dist = haversine_km(kp["lat"], kp["lng"], e["lat"], e["lng"])
+                collision = ("proximity", kp, dist)
                 break
-            # Name dedup: require strong overlap (both names >= 8 chars after norm,
-            # and one fully contains the other). Prevents "Vega" matching "Vega II".
-            if en and kp["name_norm"] and min(len(en), len(kp["name_norm"])) >= 8 \
-               and (en in kp["name_norm"] or kp["name_norm"] in en):
-                collision = True
+            # Name dedup: require strong overlap (both names >= 8 chars after
+            # norm, and one fully contains the other). Prevents "Vega" matching
+            # "Vega II".
+            if en and kn and min(len(en), len(kn)) >= 8 and (en in kn or kn in en):
+                dist = haversine_km(kp["lat"], kp["lng"], e["lat"], e["lng"])
+                collision = ("name", kp, dist)
                 break
         if collision:
-            skipped += 1
-        else:
-            deduped.append(e)
-    print(f"[ingest] de-duped {skipped} EIA entries that collided with hand-curated; {len(deduped)} added")
+            reason, kp, dist = collision
+            log_lines.append(
+                f"DROP eia {e['id']} ({e['name']}, {e['state']}) "
+                f"-- matched bess {kp['id']} ({kp['name']}) "
+                f"-- {reason} dist={dist:.1f}km"
+            )
+            skipped_bess += 1
+            continue
 
-    merged = kept + deduped
+        # EIA row survives. Check if it supersedes any iso- queue row.
+        for ip in iso_by_state.get(e["state"], []):
+            if ip["id"] in dropped_iso_ids:
+                continue
+            cap_e = e.get("capacity_mw") or 0
+            cap_i = ip.get("capacity_mw") or 0
+            if cap_e <= 0 or cap_i <= 0:
+                continue
+            if abs(cap_e - cap_i) / max(cap_e, cap_i) > 0.10:
+                continue
+            ibn = iso_base_name(ip["name"])
+            if not (en and ibn and min(len(en), len(ibn)) >= 6 and (en in ibn or ibn in en)):
+                continue
+            dist = haversine_km(e["lat"], e["lng"], ip["lat"], ip["lng"])
+            log_lines.append(
+                f"DROP iso {ip['id']} ({ip['name']}, {ip['state']}) "
+                f"-- superseded by eia {e['id']} ({e['name']}) "
+                f"-- cap {cap_i}MW~{cap_e}MW dist={dist:.1f}km"
+            )
+            dropped_iso_ids.add(ip["id"])
+        deduped.append(e)
+
+    log_lines.append("")
+    log_lines.append(
+        f"# totals: eia_dropped_vs_bess={skipped_bess}  "
+        f"eia_kept={len(deduped)}  iso_dropped_by_eia={len(dropped_iso_ids)}"
+    )
+    DEDUPE_LOG.write_text("\n".join(log_lines) + "\n")
+
+    print(f"[ingest] dedupe: {skipped_bess} EIA dropped vs bess-; "
+          f"{len(dropped_iso_ids)} iso- rows superseded by EIA; "
+          f"{len(deduped)} EIA kept")
+    print(f"[ingest] dedupe log -> {DEDUPE_LOG.relative_to(ROOT)}")
+
+    kept_after_iso = [p for p in kept if p.get("id") not in dropped_iso_ids]
+    merged = kept_after_iso + deduped
     data["projects"] = merged
     # Provenance: which federal file this build came from. Lets a no-op month (same file
     # re-ingested because EIA published late) be detected instead of silently bumping the date.

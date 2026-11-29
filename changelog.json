@@ -1,25 +1,25 @@
 {
  "schema_version": "1.0",
- "generated": "2026-11-28",
+ "generated": "2026-11-29",
  "summary": {
-  "from": "2026-11-24",
-  "to": "2026-11-28",
+  "from": "2026-11-28",
+  "to": "2026-11-29",
   "eia_source_month": "october_generator2026",
-  "eia_source_month_prev": "september_generator2026",
-  "added": 17,
-  "removed": 18,
-  "changed": 29,
-  "status_changes": 14,
-  "capacity_changes": 7,
-  "newly_operating": 7,
-  "added_mw": 2274,
-  "total_projects": 1771,
-  "total_mw": 219953,
-  "net_mw": 285,
+  "eia_source_month_prev": "october_generator2026",
+  "added": 24,
+  "removed": 1,
+  "changed": 0,
+  "status_changes": 0,
+  "capacity_changes": 0,
+  "newly_operating": 0,
+  "added_mw": 1203,
+  "total_projects": 1794,
+  "total_mw": 220656,
+  "net_mw": 703,
   "by_type": {
    "bess": {
-    "added": 17,
-    "changed": 29
+    "added": 24,
+    "changed": 0
    },
    "data_center": {
     "added": 0,
@@ -30,108 +30,91 @@
  "highlights": {
   "top_added": [
    {
-    "name": "Potentia Viridi BESS",
+    "name": "Mule Shoe Energy Storage",
+    "type": "bess",
+    "state": "TX",
+    "capacity_mw": 207,
+    "operator": "Mule Shoe Energy Storage LLC"
+   },
+   {
+    "name": "Mammoth Plains Energy Storage",
+    "type": "bess",
+    "state": "OK",
+    "capacity_mw": 150,
+    "operator": "Mammoth Plains Energy Storage, LLC"
+   },
+   {
+    "name": "Project Lynx",
+    "type": "bess",
+    "state": "TX",
+    "capacity_mw": 125,
+    "operator": "Project Lynx - Giga Texas Energy"
+   },
+   {
+    "name": "Wildcat Ranch Energy Storage",
+    "type": "bess",
+    "state": "TX",
+    "capacity_mw": 120,
+    "operator": "Wildcat Ranch Energy Storage, LLC"
+   },
+   {
+    "name": "Mammoth Plains Energy Storage II",
+    "type": "bess",
+    "state": "OK",
+    "capacity_mw": 101,
+    "operator": "Mammoth Plains Energy Center, LLC"
+   },
+   {
+    "name": "Acid BESS",
     "type": "bess",
     "state": "CA",
-    "capacity_mw": 400,
-    "operator": "Levy Alameda, LLC"
+    "capacity_mw": 97,
+    "operator": "Malaga BESS LLC"
    },
    {
-    "name": "Mesa View",
+    "name": "Johanna Energy Center, LLC",
     "type": "bess",
-    "state": "TX",
-    "capacity_mw": 250,
-    "operator": "Mesa View Storage LLC"
+    "state": "CA",
+    "capacity_mw": 80,
+    "operator": "Johanna Energy Center, LLC"
    },
    {
-    "name": "Meridian Wind Park",
+    "name": "Boot Hill Energy Storage",
     "type": "bess",
-    "state": "MI",
-    "capacity_mw": 225,
-    "operator": "DTE Electric Company"
-   },
-   {
-    "name": "Pine River Solar Park",
-    "type": "bess",
-    "state": "MI",
-    "capacity_mw": 225,
-    "operator": "DTE Electric Company"
-   },
-   {
-    "name": "Whispering Willow North",
-    "type": "bess",
-    "state": "IA",
-    "capacity_mw": 200,
-    "operator": "Interstate Power and Light Co"
-   },
-   {
-    "name": "English Farms",
-    "type": "bess",
-    "state": "IA",
-    "capacity_mw": 170,
-    "operator": "Interstate Power and Light Co"
-   },
-   {
-    "name": "Lansing",
-    "type": "bess",
-    "state": "IA",
-    "capacity_mw": 150,
-    "operator": "Interstate Power and Light Co"
-   },
-   {
-    "name": "Plant X Solar",
-    "type": "bess",
-    "state": "TX",
-    "capacity_mw": 150,
-    "operator": "Southwestern Public Service Co"
+    "state": "KS",
+    "capacity_mw": 75,
+    "operator": "Boot Hill Energy Storage LLC"
    }
   ],
-  "newly_operating": [
-   {
-    "name": "Padua 3",
-    "type": "bess",
-    "state": "TX",
-    "capacity_mw": 200
-   },
-   {
-    "name": "Santa Teresa Solar",
-    "type": "bess",
-    "state": "NM",
-    "capacity_mw": 150
-   },
-   {
-    "name": "Raven Storage",
-    "type": "bess",
-    "state": "TX",
-    "capacity_mw": 100
-   },
-   {
-    "name": "Hermes Storage BESS",
-    "type": "bess",
-    "state": "TX",
-    "capacity_mw": 100
-   },
-   {
-    "name": "Hammond",
-    "type": "bess",
-    "state": "GA",
-    "capacity_mw": 58
-   },
-   {
-    "name": "MCCo BESS Generating Facility",
-    "type": "bess",
-    "state": "OH",
-    "capacity_mw": 16
-   },
-   {
-    "name": "Regis Leakey",
-    "type": "bess",
-    "state": "TX",
-    "capacity_mw": 10
-   }
-  ]
+  "newly_operating": []
  },
  "history": [
+  {
+   "from": "2026-11-24",
+   "to": "2026-11-28",
+   "eia_source_month": "october_generator2026",
+   "eia_source_month_prev": "september_generator2026",
+   "added": 17,
+   "removed": 18,
+   "changed": 29,
+   "status_changes": 14,
+   "capacity_changes": 7,
+   "newly_operating": 7,
+   "added_mw": 2274,
+   "total_projects": 1771,
+   "total_mw": 219953,
+   "net_mw": 285,
+   "by_type": {
+    "bess": {
+     "added": 17,
+     "changed": 29
+    },
+    "data_center": {
+     "added": 0,
+     "changed": 0
+    }
+   }
+  },
   {
    "from": "2026-11-24",
    "to": "2026-11-24",
@@ -338,292 +321,149 @@
  "changes": [
   {
    "kind": "added",
-   "id": "eia-1047",
-   "name": "Lansing",
+   "id": "eia-61722",
+   "name": "HEBT Irvine 1",
    "type": "bess",
-   "operator": "Interstate Power and Light Co",
-   "city": "Allamakee",
-   "state": "IA",
-   "status": "under_construction",
-   "capacity_mw": 150,
-   "capacity_mwh": null,
-   "year_online": 2027
-  },
-  {
-   "kind": "added",
-   "id": "eia-61565",
-   "name": "English Farms",
-   "type": "bess",
-   "operator": "Interstate Power and Light Co",
-   "city": "Poweshiek",
-   "state": "IA",
-   "status": "planned",
-   "capacity_mw": 170,
-   "capacity_mwh": null,
-   "year_online": 2028
-  },
-  {
-   "kind": "added",
-   "id": "eia-62079",
-   "name": "Whispering Willow North",
-   "type": "bess",
-   "operator": "Interstate Power and Light Co",
-   "city": "Franklin",
-   "state": "IA",
-   "status": "under_construction",
-   "capacity_mw": 200,
-   "capacity_mwh": null,
-   "year_online": 2027
-  },
-  {
-   "kind": "added",
-   "id": "eia-65328",
-   "name": "Meridian Wind Park",
-   "type": "bess",
-   "operator": "DTE Electric Company",
-   "city": "Gratiot",
-   "state": "MI",
-   "status": "under_construction",
-   "capacity_mw": 225,
-   "capacity_mwh": null,
-   "year_online": 2027
-  },
-  {
-   "kind": "added",
-   "id": "eia-67536",
-   "name": "Creston Solar (50 MW)",
-   "type": "bess",
-   "operator": "Interstate Power and Light Co",
-   "city": "Union",
-   "state": "IA",
-   "status": "under_construction",
-   "capacity_mw": 25,
-   "capacity_mwh": null,
-   "year_online": 2027
-  },
-  {
-   "kind": "added",
-   "id": "eia-67754",
-   "name": "Fish Creek Solar Park",
-   "type": "bess",
-   "operator": "DTE Electric Company",
-   "city": "Montcalm",
-   "state": "MI",
-   "status": "under_construction",
-   "capacity_mw": 132,
-   "capacity_mwh": null,
-   "year_online": 2027
-  },
-  {
-   "kind": "added",
-   "id": "eia-67941",
-   "name": "Pine River Solar Park",
-   "type": "bess",
-   "operator": "DTE Electric Company",
-   "city": "Gratiot",
-   "state": "MI",
-   "status": "under_construction",
-   "capacity_mw": 225,
-   "capacity_mwh": null,
-   "year_online": 2027
-  },
-  {
-   "kind": "added",
-   "id": "eia-69435",
-   "name": "Plant X Solar",
-   "type": "bess",
-   "operator": "Southwestern Public Service Co",
-   "city": "Lamb",
-   "state": "TX",
-   "status": "under_construction",
-   "capacity_mw": 150,
-   "capacity_mwh": null,
-   "year_online": 2027
-  },
-  {
-   "kind": "added",
-   "id": "eia-69471",
-   "name": "Cold Creek Solar Park",
-   "type": "bess",
-   "operator": "DTE Electric Company",
-   "city": "Branch",
-   "state": "MI",
-   "status": "under_construction",
-   "capacity_mw": 100,
-   "capacity_mwh": null,
-   "year_online": 2027
-  },
-  {
-   "kind": "added",
-   "id": "eia-70604",
-   "name": "Bexar Martinez BESS",
-   "type": "bess",
-   "operator": "Bexar Martinez LLC",
-   "city": "Bexar",
-   "state": "TX",
-   "status": "under_construction",
-   "capacity_mw": 10,
-   "capacity_mwh": null,
-   "year_online": 2026
-  },
-  {
-   "kind": "added",
-   "id": "eia-70606",
-   "name": "Janus Solar PV, LLC",
-   "type": "bess",
-   "operator": "RWE Americas, LLC",
-   "city": "Colusa",
+   "operator": "Electrodes",
+   "city": "Orange",
    "state": "CA",
-   "status": "under_construction",
-   "capacity_mw": 106,
-   "capacity_mwh": null,
-   "year_online": 2027
-  },
-  {
-   "kind": "added",
-   "id": "eia-70614",
-   "name": "Westport Solar and Storage",
-   "type": "bess",
-   "operator": "Westport Route 88 Solar 1 LLC",
-   "city": "Bristol",
-   "state": "MA",
-   "status": "under_construction",
-   "capacity_mw": 1,
-   "capacity_mwh": null,
-   "year_online": 2026
-  },
-  {
-   "kind": "added",
-   "id": "eia-70905",
-   "name": "Potentia Viridi BESS",
-   "type": "bess",
-   "operator": "Levy Alameda, LLC",
-   "city": "Alameda",
-   "state": "CA",
-   "status": "under_construction",
-   "capacity_mw": 400,
-   "capacity_mwh": null,
-   "year_online": 2028
-  },
-  {
-   "kind": "added",
-   "id": "eia-70909",
-   "name": "Mesa View",
-   "type": "bess",
-   "operator": "Mesa View Storage LLC",
-   "city": "Upton",
-   "state": "TX",
-   "status": "under_construction",
-   "capacity_mw": 250,
-   "capacity_mwh": null,
-   "year_online": 2027
-  },
-  {
-   "kind": "added",
-   "id": "eia-70910",
-   "name": "Willard ZPB 414",
-   "type": "bess",
-   "operator": "Madison Energy Investments LLC",
-   "city": "Worcester",
-   "state": "MA",
    "status": "operating",
-   "capacity_mw": 5,
-   "capacity_mwh": null,
+   "capacity_mw": 6,
+   "capacity_mwh": 34,
+   "year_online": 2018
+  },
+  {
+   "kind": "added",
+   "id": "eia-61723",
+   "name": "HEBT Irvine 2",
+   "type": "bess",
+   "operator": "Electrodes",
+   "city": "Orange",
+   "state": "CA",
+   "status": "operating",
+   "capacity_mw": 6,
+   "capacity_mwh": 35,
+   "year_online": 2018
+  },
+  {
+   "kind": "added",
+   "id": "eia-62497",
+   "name": "Orange County Energy Storage 2",
+   "type": "bess",
+   "operator": "Convergent Energy and Power LP",
+   "city": "Orange",
+   "state": "CA",
+   "status": "operating",
+   "capacity_mw": 9,
+   "capacity_mwh": 36,
+   "year_online": 2021
+  },
+  {
+   "kind": "added",
+   "id": "eia-62499",
+   "name": "Orange County Energy Storage 3",
+   "type": "bess",
+   "operator": "Convergent Energy and Power LP",
+   "city": "Orange",
+   "state": "CA",
+   "status": "operating",
+   "capacity_mw": 6,
+   "capacity_mwh": 24,
+   "year_online": 2021
+  },
+  {
+   "kind": "added",
+   "id": "eia-62889",
+   "name": "Hecate Energy Johanna Facility",
+   "type": "bess",
+   "operator": "Hecate Energy Johanna Facility LLC",
+   "city": "Orange",
+   "state": "CA",
+   "status": "operating",
+   "capacity_mw": 20,
+   "capacity_mwh": 80,
+   "year_online": 2021
+  },
+  {
+   "kind": "added",
+   "id": "eia-63609",
+   "name": "Allergan",
+   "type": "bess",
+   "operator": "Hybrid-Electric Building Technologies West Los Angeles 1, LLC",
+   "city": "Orange",
+   "state": "CA",
+   "status": "operating",
+   "capacity_mw": 2,
+   "capacity_mwh": 9,
+   "year_online": 2019
+  },
+  {
+   "kind": "added",
+   "id": "eia-63610",
+   "name": "Baker",
+   "type": "bess",
+   "operator": "Hybrid-Electric Building Technologies West Los Angeles 1, LLC",
+   "city": "Orange",
+   "state": "CA",
+   "status": "operating",
+   "capacity_mw": 1,
+   "capacity_mwh": 6,
+   "year_online": 2019
+  },
+  {
+   "kind": "added",
+   "id": "eia-63614",
+   "name": "LAWRP",
+   "type": "bess",
+   "operator": "Hybrid-Electric Building Technologies West Los Angeles 1, LLC",
+   "city": "Orange",
+   "state": "CA",
+   "status": "operating",
+   "capacity_mw": 1,
+   "capacity_mwh": 5,
+   "year_online": 2019
+  },
+  {
+   "kind": "added",
+   "id": "eia-63617",
+   "name": "SOCCD",
+   "type": "bess",
+   "operator": "Hybrid-Electric Building Technologies West Los Angeles 1, LLC",
+   "city": "Orange",
+   "state": "CA",
+   "status": "operating",
+   "capacity_mw": 1,
+   "capacity_mwh": 7,
+   "year_online": 2019
+  },
+  {
+   "kind": "added",
+   "id": "eia-63843",
+   "name": "Johanna Energy Center, LLC",
+   "type": "bess",
+   "operator": "Johanna Energy Center, LLC",
+   "city": "Orange",
+   "state": "CA",
+   "status": "operating",
+   "capacity_mw": 80,
+   "capacity_mwh": 320,
+   "year_online": 2021
+  },
+  {
+   "kind": "added",
+   "id": "eia-66659",
+   "name": "Acid BESS",
+   "type": "bess",
+   "operator": "Malaga BESS LLC",
+   "city": "Fresno",
+   "state": "CA",
+   "status": "operating",
+   "capacity_mw": 97,
+   "capacity_mwh": 97,
    "year_online": 2025
   },
   {
    "kind": "added",
-   "id": "eia-70912",
-   "name": "Dawn Harvest Solar Energy Center LLC",
-   "type": "bess",
-   "operator": "Invenergy Services LLC",
-   "city": "Rock",
-   "state": "WI",
-   "status": "planned",
-   "capacity_mw": 50,
-   "capacity_mwh": null,
-   "year_online": 2028
-  },
-  {
-   "kind": "added",
-   "id": "eia-70913",
-   "name": "Elk Creek Solar",
-   "type": "bess",
-   "operator": "Northern States Power Co - Minnesota",
-   "city": "Dunn",
-   "state": "WI",
-   "status": "planned",
-   "capacity_mw": 75,
-   "capacity_mwh": null,
-   "year_online": 2028
-  },
-  {
-   "kind": "removed",
-   "id": "eia-65853",
-   "name": "Banita Creek- Spindlepop Solar",
-   "type": "bess",
-   "operator": "Parliament Energy Holdings LLC",
-   "city": "Nacogdoches",
-   "state": "TX",
-   "status": "planned",
-   "capacity_mw": 303,
-   "capacity_mwh": null,
-   "year_online": 2027
-  },
-  {
-   "kind": "removed",
-   "id": "eia-65854",
-   "name": "Rowdy Creek Solar and BESS",
-   "type": "bess",
-   "operator": "Parliament Energy Holdings LLC",
-   "city": "Lamar",
-   "state": "TX",
-   "status": "planned",
-   "capacity_mw": 350,
-   "capacity_mwh": null,
-   "year_online": 2027
-  },
-  {
-   "kind": "removed",
-   "id": "eia-65855",
-   "name": "Tehuacana Creek Solar",
-   "type": "bess",
-   "operator": "Parliament Energy Holdings LLC",
-   "city": "Navarro",
-   "state": "TX",
-   "status": "under_construction",
-   "capacity_mw": 418,
-   "capacity_mwh": null,
-   "year_online": 2026
-  },
-  {
-   "kind": "removed",
-   "id": "eia-66475",
-   "name": "CA Bloomington 2551 S Lilac Avenue Micro",
-   "type": "bess",
-   "operator": "Catalyze Bloomington 2551 S Lilac Avenue Microgrid LLC",
-   "city": "San Bernardino",
-   "state": "CA",
-   "status": "under_construction",
-   "capacity_mw": 2,
-   "capacity_mwh": null,
-   "year_online": 2026
-  },
-  {
-   "kind": "removed",
-   "id": "eia-66511",
-   "name": "CA Riverside 2356 Fleetwood Dr.",
-   "type": "bess",
-   "operator": "Catalyze Riverside 2356 Fleetwood Drive Microgrid LLC",
-   "city": "Riverside",
-   "state": "CA",
-   "status": "under_construction",
-   "capacity_mw": 2,
-   "capacity_mwh": null,
-   "year_online": 2026
-  },
-  {
-   "kind": "removed",
    "id": "eia-67122",
    "name": "BRIGHT Battery",
    "type": "bess",
@@ -636,33 +476,20 @@
    "year_online": 2023
   },
   {
-   "kind": "removed",
-   "id": "eia-67283",
-   "name": "Six Flags Magic Mountain",
+   "kind": "added",
+   "id": "eia-67983",
+   "name": "Aurora Renewable Energy (Hybrid)",
    "type": "bess",
-   "operator": "Magic Mountain Parkway Solar Project 2023, LLC",
-   "city": "Los Angeles",
+   "operator": "Vesper Energy Development LLC",
+   "city": "Stanislaus",
    "state": "CA",
-   "status": "under_construction",
-   "capacity_mw": 2,
+   "status": "planned",
+   "capacity_mw": 50,
    "capacity_mwh": null,
-   "year_online": 2026
+   "year_online": 2028
   },
   {
-   "kind": "removed",
-   "id": "eia-68334",
-   "name": "Evans Creek Energy Storage Project",
-   "type": "bess",
-   "operator": "Evans Creek Energy Storage LLC",
-   "city": "Val Verde",
-   "state": "TX",
-   "status": "under_construction",
-   "capacity_mw": 103,
-   "capacity_mwh": null,
-   "year_online": 2026
-  },
-  {
-   "kind": "removed",
+   "kind": "added",
    "id": "eia-68577",
    "name": "Woodward Energy Storage",
    "type": "bess",
@@ -675,7 +502,7 @@
    "year_online": 2025
   },
   {
-   "kind": "removed",
+   "kind": "added",
    "id": "eia-68802",
    "name": "Minco II Energy Storage",
    "type": "bess",
@@ -688,7 +515,7 @@
    "year_online": 2025
   },
   {
-   "kind": "removed",
+   "kind": "added",
    "id": "eia-68877",
    "name": "Wildcat Ranch Energy Storage",
    "type": "bess",
@@ -701,7 +528,20 @@
    "year_online": 2027
   },
   {
-   "kind": "removed",
+   "kind": "added",
+   "id": "eia-68997",
+   "name": "Thermo Fisher Pleasanton",
+   "type": "bess",
+   "operator": "TotalEnergies Renewables USA LLC",
+   "city": "Alameda",
+   "state": "CA",
+   "status": "operating",
+   "capacity_mw": 1,
+   "capacity_mwh": 3,
+   "year_online": 2025
+  },
+  {
+   "kind": "added",
    "id": "eia-69258",
    "name": "Cunningham Solar I & BESS",
    "type": "bess",
@@ -714,20 +554,20 @@
    "year_online": 2026
   },
   {
-   "kind": "removed",
-   "id": "eia-69552",
-   "name": "Danville VA BESS 2",
+   "kind": "added",
+   "id": "eia-69286",
+   "name": "Project Lynx",
    "type": "bess",
-   "operator": "Danville VA BESS 2 LLC",
-   "city": "Pittsylvania",
-   "state": "VA",
-   "status": "under_construction",
-   "capacity_mw": 11,
-   "capacity_mwh": null,
+   "operator": "Project Lynx - Giga Texas Energy",
+   "city": "Nueces",
+   "state": "TX",
+   "status": "operating",
+   "capacity_mw": 125,
+   "capacity_mwh": 250,
    "year_online": 2026
   },
   {
-   "kind": "removed",
+   "kind": "added",
    "id": "eia-70195",
    "name": "Mammoth Plains Energy Storage",
    "type": "bess",
@@ -740,7 +580,7 @@
    "year_online": 2027
   },
   {
-   "kind": "removed",
+   "kind": "added",
    "id": "eia-70226",
    "name": "2nd & N BESS",
    "type": "bess",
@@ -753,7 +593,7 @@
    "year_online": 2026
   },
   {
-   "kind": "removed",
+   "kind": "added",
    "id": "eia-70237",
    "name": "Mule Shoe Energy Storage",
    "type": "bess",
@@ -766,7 +606,7 @@
    "year_online": 2028
   },
   {
-   "kind": "removed",
+   "kind": "added",
    "id": "eia-70366",
    "name": "Boot Hill Energy Storage",
    "type": "bess",
@@ -779,7 +619,7 @@
    "year_online": 2028
   },
   {
-   "kind": "removed",
+   "kind": "added",
    "id": "eia-70443",
    "name": "Mammoth Plains Energy Storage II",
    "type": "bess",
@@ -792,619 +632,17 @@
    "year_online": 2029
   },
   {
-   "kind": "changed",
-   "id": "eia-64255",
-   "name": "Vonore Battery Energy Storage System",
+   "kind": "removed",
+   "id": "iso-ercot-21inr0505",
+   "name": "Ramsey Storage",
    "type": "bess",
-   "operator": "Tennessee Valley Authority",
-   "city": "Monroe",
-   "state": "TN",
-   "status": "under_construction",
-   "capacity_mw": 20,
-   "capacity_mwh": null,
-   "year_online": 2027,
-   "fields": [
-    {
-     "field": "year_online",
-     "from": 2026,
-     "to": 2027
-    }
-   ]
-  },
-  {
-   "kind": "changed",
-   "id": "eia-67768",
-   "name": "Cumbia Energy Center",
-   "type": "bess",
-   "operator": "Mission Clean Energy Devco LLC",
-   "city": "Nueces",
-   "state": "TX",
-   "status": "planned",
-   "capacity_mw": 200,
-   "capacity_mwh": null,
-   "year_online": 2030,
-   "fields": [
-    {
-     "field": "year_online",
-     "from": 2027,
-     "to": 2030
-    }
-   ]
-  },
-  {
-   "kind": "changed",
-   "id": "eia-67798",
-   "name": "Steelhead Energy Storage",
-   "type": "bess",
-   "operator": "GRS BESS Texas Seven, LLC",
-   "city": "Fannin",
-   "state": "TX",
-   "status": "planned",
-   "capacity_mw": 194,
-   "capacity_mwh": null,
-   "year_online": 2028,
-   "fields": [
-    {
-     "field": "year_online",
-     "from": 2027,
-     "to": 2028
-    }
-   ]
-  },
-  {
-   "kind": "changed",
-   "id": "eia-68030",
-   "name": "Red Hollow Renewable Energy",
-   "type": "bess",
-   "operator": "Vesper Energy Development LLC",
-   "city": "Archer",
-   "state": "TX",
-   "status": "planned",
-   "capacity_mw": 300,
-   "capacity_mwh": null,
-   "year_online": 2029,
-   "fields": [
-    {
-     "field": "year_online",
-     "from": 2027,
-     "to": 2029
-    }
-   ]
-  },
-  {
-   "kind": "changed",
-   "id": "eia-68149",
-   "name": "Raven Storage",
-   "type": "bess",
-   "operator": "Raven Storage, LLC",
+   "operator": null,
    "city": "Wharton",
    "state": "TX",
-   "status": "operating",
-   "capacity_mw": 100,
-   "capacity_mwh": 291,
-   "year_online": 2026,
-   "fields": [
-    {
-     "field": "status",
-     "from": "under_construction",
-     "to": "operating"
-    },
-    {
-     "field": "capacity_mwh",
-     "from": null,
-     "to": 291
-    }
-   ]
-  },
-  {
-   "kind": "changed",
-   "id": "eia-68216",
-   "name": "Cushman Road Solar",
-   "type": "bess",
-   "operator": "Agilitas Energy, Inc.",
-   "city": "Plymouth",
-   "state": "MA",
-   "status": "planned",
-   "capacity_mw": 3,
+   "status": "queued",
+   "capacity_mw": 500,
    "capacity_mwh": null,
-   "year_online": 2027,
-   "fields": [
-    {
-     "field": "operator",
-     "from": "ReWild Renewables, LLC",
-     "to": "Agilitas Energy, Inc."
-    }
-   ]
-  },
-  {
-   "kind": "changed",
-   "id": "eia-68341",
-   "name": "Greenwater BESS",
-   "type": "bess",
-   "operator": "GREE bn, LLC",
-   "city": "Pierce",
-   "state": "WA",
-   "status": "under_construction",
-   "capacity_mw": 200,
-   "capacity_mwh": null,
-   "year_online": 2027,
-   "fields": [
-    {
-     "field": "year_online",
-     "from": 2026,
-     "to": 2027
-    }
-   ]
-  },
-  {
-   "kind": "changed",
-   "id": "eia-68452",
-   "name": "Kitt Solar",
-   "type": "bess",
-   "operator": "301AK 8me LLC",
-   "city": "Pinal",
-   "state": "AZ",
-   "status": "planned",
-   "capacity_mw": 100,
-   "capacity_mwh": null,
-   "year_online": 2026,
-   "fields": [
-    {
-     "field": "status",
-     "from": "under_construction",
-     "to": "planned"
-    }
-   ]
-  },
-  {
-   "kind": "changed",
-   "id": "eia-68852",
-   "name": "Hermes Storage BESS",
-   "type": "bess",
-   "operator": "Bell 1 Storage, LLC",
-   "city": "Bell",
-   "state": "TX",
-   "status": "operating",
-   "capacity_mw": 100,
-   "capacity_mwh": 200,
-   "year_online": 2026,
-   "fields": [
-    {
-     "field": "status",
-     "from": "under_construction",
-     "to": "operating"
-    },
-    {
-     "field": "capacity_mwh",
-     "from": null,
-     "to": 200
-    }
-   ]
-  },
-  {
-   "kind": "changed",
-   "id": "eia-68866",
-   "name": "Santa Teresa Solar",
-   "type": "bess",
-   "operator": "Santa Teresa Solar",
-   "city": "Dona Ana",
-   "state": "NM",
-   "status": "operating",
-   "capacity_mw": 150,
-   "capacity_mwh": 600,
-   "year_online": 2026,
-   "fields": [
-    {
-     "field": "status",
-     "from": "under_construction",
-     "to": "operating"
-    },
-    {
-     "field": "capacity_mwh",
-     "from": null,
-     "to": 600
-    }
-   ]
-  },
-  {
-   "kind": "changed",
-   "id": "eia-68909",
-   "name": "Imperial Sun Solar",
-   "type": "bess",
-   "operator": "Imperial Sun Solar LLC",
-   "city": "Imperial",
-   "state": "CA",
-   "status": "under_construction",
-   "capacity_mw": 100,
-   "capacity_mwh": null,
-   "year_online": 2027,
-   "fields": [
-    {
-     "field": "status",
-     "from": "planned",
-     "to": "under_construction"
-    }
-   ]
-  },
-  {
-   "kind": "changed",
-   "id": "eia-68914",
-   "name": "Padua 3",
-   "type": "bess",
-   "operator": "Padua 3",
-   "city": "Bexar",
-   "state": "TX",
-   "status": "operating",
-   "capacity_mw": 200,
-   "capacity_mwh": 800,
-   "year_online": 2026,
-   "fields": [
-    {
-     "field": "status",
-     "from": "under_construction",
-     "to": "operating"
-    },
-    {
-     "field": "capacity_mwh",
-     "from": null,
-     "to": 800
-    }
-   ]
-  },
-  {
-   "kind": "changed",
-   "id": "eia-68940",
-   "name": "Country Acres Clean Power LLC",
-   "type": "bess",
-   "operator": "Clenera DevCo LLC",
-   "city": "Placer",
-   "state": "CA",
-   "status": "under_construction",
-   "capacity_mw": 172,
-   "capacity_mwh": null,
-   "year_online": 2026,
-   "fields": [
-    {
-     "field": "year_online",
-     "from": 2027,
-     "to": 2026
-    }
-   ]
-  },
-  {
-   "kind": "changed",
-   "id": "eia-69058",
-   "name": "CO Bar C Solar and BESS",
-   "type": "bess",
-   "operator": "Clenera DevCo LLC",
-   "city": "Coconino",
-   "state": "AZ",
-   "status": "under_construction",
-   "capacity_mw": 206,
-   "capacity_mwh": null,
-   "year_online": 2027,
-   "fields": [
-    {
-     "field": "status",
-     "from": "planned",
-     "to": "under_construction"
-    }
-   ]
-  },
-  {
-   "kind": "changed",
-   "id": "eia-69059",
-   "name": "Crimson Orchard Solar and BESS",
-   "type": "bess",
-   "operator": "Clenera DevCo LLC",
-   "city": "Elmore",
-   "state": "ID",
-   "status": "under_construction",
-   "capacity_mw": 100,
-   "capacity_mwh": null,
-   "year_online": 2027,
-   "fields": [
-    {
-     "field": "status",
-     "from": "planned",
-     "to": "under_construction"
-    }
-   ]
-  },
-  {
-   "kind": "changed",
-   "id": "eia-69060",
-   "name": "Snowflake A Solar and BESS",
-   "type": "bess",
-   "operator": "Clenera DevCo LLC",
-   "city": "Navajo",
-   "state": "AZ",
-   "status": "under_construction",
-   "capacity_mw": 475,
-   "capacity_mwh": null,
-   "year_online": 2027,
-   "fields": [
-    {
-     "field": "status",
-     "from": "planned",
-     "to": "under_construction"
-    }
-   ]
-  },
-  {
-   "kind": "changed",
-   "id": "eia-69295",
-   "name": "Duffy BESS",
-   "type": "bess",
-   "operator": "Duffy Energy Storage LLC",
-   "city": "Matagorda",
-   "state": "TX",
-   "status": "under_construction",
-   "capacity_mw": 236,
-   "capacity_mwh": null,
-   "year_online": 2027,
-   "fields": [
-    {
-     "field": "year_online",
-     "from": 2026,
-     "to": 2027
-    }
-   ]
-  },
-  {
-   "kind": "changed",
-   "id": "eia-69338",
-   "name": "Regis Leakey",
-   "type": "bess",
-   "operator": "Regis Leakey LLC",
-   "city": "Real",
-   "state": "TX",
-   "status": "operating",
-   "capacity_mw": 10,
-   "capacity_mwh": 10,
-   "year_online": 2026,
-   "fields": [
-    {
-     "field": "status",
-     "from": "under_construction",
-     "to": "operating"
-    },
-    {
-     "field": "capacity_mwh",
-     "from": null,
-     "to": 10
-    }
-   ]
-  },
-  {
-   "kind": "changed",
-   "id": "eia-69593",
-   "name": "MCCo BESS Generating Facility",
-   "type": "bess",
-   "operator": "The Medical Center Company",
-   "city": "Cuyahoga",
-   "state": "OH",
-   "status": "operating",
-   "capacity_mw": 16,
-   "capacity_mwh": 31,
-   "year_online": 2026,
-   "fields": [
-    {
-     "field": "status",
-     "from": "under_construction",
-     "to": "operating"
-    },
-    {
-     "field": "capacity_mwh",
-     "from": null,
-     "to": 31
-    }
-   ]
-  },
-  {
-   "kind": "changed",
-   "id": "eia-69665",
-   "name": "Orchard BESS",
-   "type": "bess",
-   "operator": "IEP Tejas Verde, LLC",
-   "city": "Fort Bend",
-   "state": "TX",
-   "status": "under_construction",
-   "capacity_mw": 10,
-   "capacity_mwh": null,
-   "year_online": 2027,
-   "fields": [
-    {
-     "field": "year_online",
-     "from": 2026,
-     "to": 2027
-    }
-   ]
-  },
-  {
-   "kind": "changed",
-   "id": "eia-69681",
-   "name": "Mallard Energy Storage",
-   "type": "bess",
-   "operator": "Mallard Energy Storage, LLC",
-   "city": "Collin",
-   "state": "TX",
-   "status": "under_construction",
-   "capacity_mw": 250,
-   "capacity_mwh": null,
-   "year_online": 2027,
-   "fields": [
-    {
-     "field": "year_online",
-     "from": 2026,
-     "to": 2027
-    }
-   ]
-  },
-  {
-   "kind": "changed",
-   "id": "eia-69872",
-   "name": "Windsor BESS",
-   "type": "bess",
-   "operator": "North Carolina El Member Corp",
-   "city": "Bertie",
-   "state": "NC",
-   "status": "under_construction",
-   "capacity_mw": 4,
-   "capacity_mwh": null,
-   "year_online": 2027,
-   "fields": [
-    {
-     "field": "year_online",
-     "from": 2026,
-     "to": 2027
-    }
-   ]
-  },
-  {
-   "kind": "changed",
-   "id": "eia-69903",
-   "name": "East Bernard",
-   "type": "bess",
-   "operator": "East Bernard LLC",
-   "city": "Wharton",
-   "state": "TX",
-   "status": "under_construction",
-   "capacity_mw": 10,
-   "capacity_mwh": null,
-   "year_online": 2027,
-   "fields": [
-    {
-     "field": "year_online",
-     "from": 2026,
-     "to": 2027
-    }
-   ]
-  },
-  {
-   "kind": "changed",
-   "id": "eia-70012",
-   "name": "Redlands DC 9 - sline609",
-   "type": "bess",
-   "operator": "Prologis Logistics Services Incorporated",
-   "city": "San Bernardino",
-   "state": "CA",
-   "status": "under_construction",
-   "capacity_mw": 2,
-   "capacity_mwh": null,
-   "year_online": 2027,
-   "fields": [
-    {
-     "field": "year_online",
-     "from": 2026,
-     "to": 2027
-    }
-   ]
-  },
-  {
-   "kind": "changed",
-   "id": "eia-70020",
-   "name": "Pinopolis BESS",
-   "type": "bess",
-   "operator": "Pinopolis BESS LLC",
-   "city": "Berkeley",
-   "state": "SC",
-   "status": "under_construction",
-   "capacity_mw": 300,
-   "capacity_mwh": null,
-   "year_online": 2027,
-   "fields": [
-    {
-     "field": "status",
-     "from": "planned",
-     "to": "under_construction"
-    }
-   ]
-  },
-  {
-   "kind": "changed",
-   "id": "eia-70327",
-   "name": "Heron Clean Energy, LLC",
-   "type": "bess",
-   "operator": "NineDot Holdings, LLC",
-   "city": "Kings",
-   "state": "NY",
-   "status": "under_construction",
-   "capacity_mw": 5,
-   "capacity_mwh": null,
-   "year_online": 2027,
-   "fields": [
-    {
-     "field": "year_online",
-     "from": 2026,
-     "to": 2027
-    }
-   ]
-  },
-  {
-   "kind": "changed",
-   "id": "eia-70395",
-   "name": "Pace Road Battery Storage",
-   "type": "bess",
-   "operator": "Tampa Electric Co",
-   "city": "Polk",
-   "state": "FL",
-   "status": "under_construction",
-   "capacity_mw": 20,
-   "capacity_mwh": null,
-   "year_online": 2027,
-   "fields": [
-    {
-     "field": "status",
-     "from": "planned",
-     "to": "under_construction"
-    }
-   ]
-  },
-  {
-   "kind": "changed",
-   "id": "eia-70464",
-   "name": "Blackman Battery Energy Storage System",
-   "type": "bess",
-   "operator": "City Utilities of Springfield - (MO)",
-   "city": "Greene",
-   "state": "MO",
-   "status": "planned",
-   "capacity_mw": 5,
-   "capacity_mwh": null,
-   "year_online": 2027,
-   "fields": [
-    {
-     "field": "year_online",
-     "from": 2026,
-     "to": 2027
-    }
-   ]
-  },
-  {
-   "kind": "changed",
-   "id": "eia-708",
-   "name": "Hammond",
-   "type": "bess",
-   "operator": "Georgia Power Co",
-   "city": "Floyd",
-   "state": "GA",
-   "status": "operating",
-   "capacity_mw": 58,
-   "capacity_mwh": 260,
-   "year_online": 2026,
-   "fields": [
-    {
-     "field": "status",
-     "from": "under_construction",
-     "to": "operating"
-    },
-    {
-     "field": "capacity_mwh",
-     "from": null,
-     "to": 260
-    }
-   ]
+   "year_online": 2028
   }
  ]
 }

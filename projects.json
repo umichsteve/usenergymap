@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "last_updated": "2026-11-28",
+  "last_updated": "2026-11-29",
   "notes": "Coordinates approximate to city/county centroid where exact site is not publicly disclosed. Capacity in MW (power). For BESS, capacity_mwh is duration when known. Status: operating | under_construction | planned | announced. | BESS entries with id prefix 'eia-' are auto-ingested monthly from EIA-860M; others are hand-curated.",
   "projects": [
     {
@@ -5028,27 +5028,6 @@
       "current_status": "ACTIVE, IA Executed"
     },
     {
-      "id": "iso-ercot-21inr0505",
-      "type": "bess",
-      "name": "Ramsey Storage",
-      "city": "Wharton",
-      "state": "TX",
-      "county_name": "Wharton County",
-      "county_fips": "48481",
-      "lat": 29.2779,
-      "lng": -96.2221,
-      "capacity_mw": 500,
-      "status": "queued",
-      "year_online": 2028,
-      "source": "https://www.ercotqueue.com/project/21INR0505",
-      "source_label": "ERCOTQueue (ERCOT GIS Report)",
-      "queue_id": "21INR0505",
-      "iso": "ERCOT",
-      "queue_asof": "2026-11-05",
-      "location_approximate": true,
-      "ia_signed_date": "2022-08-11"
-    },
-    {
       "id": "iso-ercot-25inr0557",
       "type": "bess",
       "name": "McCamey's Castle Battery",
@@ -9637,6 +9616,40 @@
       "year_online": 2019
     },
     {
+      "id": "eia-61722",
+      "type": "bess",
+      "name": "HEBT Irvine 1",
+      "operator": "Electrodes",
+      "city": "Orange",
+      "state": "CA",
+      "county_name": "Orange County",
+      "county_fips": "06059",
+      "lat": 33.7135,
+      "lng": -117.8521,
+      "capacity_mw": 6,
+      "status": "operating",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "capacity_mwh": 34,
+      "year_online": 2018
+    },
+    {
+      "id": "eia-61723",
+      "type": "bess",
+      "name": "HEBT Irvine 2",
+      "operator": "Electrodes",
+      "city": "Orange",
+      "state": "CA",
+      "county_name": "Orange County",
+      "county_fips": "06059",
+      "lat": 33.6652,
+      "lng": -117.7682,
+      "capacity_mw": 6,
+      "status": "operating",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "capacity_mwh": 35,
+      "year_online": 2018
+    },
+    {
       "id": "eia-61730",
       "type": "bess",
       "name": "MA Solar Storage 1 Hybrid",
@@ -10181,6 +10194,40 @@
       "year_online": 2025
     },
     {
+      "id": "eia-62497",
+      "type": "bess",
+      "name": "Orange County Energy Storage 2",
+      "operator": "Convergent Energy and Power LP",
+      "city": "Orange",
+      "state": "CA",
+      "county_name": "Orange County",
+      "county_fips": "06059",
+      "lat": 33.7155,
+      "lng": -117.8543,
+      "capacity_mw": 9,
+      "status": "operating",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "capacity_mwh": 36,
+      "year_online": 2021
+    },
+    {
+      "id": "eia-62499",
+      "type": "bess",
+      "name": "Orange County Energy Storage 3",
+      "operator": "Convergent Energy and Power LP",
+      "city": "Orange",
+      "state": "CA",
+      "county_name": "Orange County",
+      "county_fips": "06059",
+      "lat": 33.7149,
+      "lng": -117.8543,
+      "capacity_mw": 6,
+      "status": "operating",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "capacity_mwh": 24,
+      "year_online": 2021
+    },
+    {
       "id": "eia-62529",
       "type": "bess",
       "name": "Hale Kuawehi Solar Hybrid",
@@ -10637,6 +10684,23 @@
       "status": "operating",
       "source": "https://www.eia.gov/electricity/data/eia860m/",
       "capacity_mwh": 6,
+      "year_online": 2021
+    },
+    {
+      "id": "eia-62889",
+      "type": "bess",
+      "name": "Hecate Energy Johanna Facility",
+      "operator": "Hecate Energy Johanna Facility LLC",
+      "city": "Orange",
+      "state": "CA",
+      "county_name": "Orange County",
+      "county_fips": "06059",
+      "lat": 33.7147,
+      "lng": -117.8531,
+      "capacity_mw": 20,
+      "status": "operating",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "capacity_mwh": 80,
       "year_online": 2021
     },
     {
@@ -11541,6 +11605,40 @@
       "year_online": 2020
     },
     {
+      "id": "eia-63609",
+      "type": "bess",
+      "name": "Allergan",
+      "operator": "Hybrid-Electric Building Technologies West Los Angeles 1, LLC",
+      "city": "Orange",
+      "state": "CA",
+      "county_name": "Orange County",
+      "county_fips": "06059",
+      "lat": 33.6724,
+      "lng": -117.8538,
+      "capacity_mw": 2,
+      "status": "operating",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "capacity_mwh": 9,
+      "year_online": 2019
+    },
+    {
+      "id": "eia-63610",
+      "type": "bess",
+      "name": "Baker",
+      "operator": "Hybrid-Electric Building Technologies West Los Angeles 1, LLC",
+      "city": "Orange",
+      "state": "CA",
+      "county_name": "Orange County",
+      "county_fips": "06059",
+      "lat": 33.6565,
+      "lng": -117.6841,
+      "capacity_mw": 1,
+      "status": "operating",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "capacity_mwh": 6,
+      "year_online": 2019
+    },
+    {
       "id": "eia-63612",
       "type": "bess",
       "name": "DATS",
@@ -11575,6 +11673,23 @@
       "year_online": 2019
     },
     {
+      "id": "eia-63614",
+      "type": "bess",
+      "name": "LAWRP",
+      "operator": "Hybrid-Electric Building Technologies West Los Angeles 1, LLC",
+      "city": "Orange",
+      "state": "CA",
+      "county_name": "Orange County",
+      "county_fips": "06059",
+      "lat": 33.6378,
+      "lng": -117.7138,
+      "capacity_mw": 1,
+      "status": "operating",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "capacity_mwh": 5,
+      "year_online": 2019
+    },
+    {
       "id": "eia-63616",
       "type": "bess",
       "name": "OCSD",
@@ -11589,6 +11704,23 @@
       "status": "operating",
       "source": "https://www.eia.gov/electricity/data/eia860m/",
       "capacity_mwh": 33,
+      "year_online": 2019
+    },
+    {
+      "id": "eia-63617",
+      "type": "bess",
+      "name": "SOCCD",
+      "operator": "Hybrid-Electric Building Technologies West Los Angeles 1, LLC",
+      "city": "Orange",
+      "state": "CA",
+      "county_name": "Orange County",
+      "county_fips": "06059",
+      "lat": 33.6764,
+      "lng": -117.7773,
+      "capacity_mw": 1,
+      "status": "operating",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "capacity_mwh": 7,
       "year_online": 2019
     },
     {
@@ -11811,6 +11943,23 @@
       "source": "https://www.eia.gov/electricity/data/eia860m/",
       "capacity_mwh": 1000,
       "year_online": 2020
+    },
+    {
+      "id": "eia-63843",
+      "type": "bess",
+      "name": "Johanna Energy Center, LLC",
+      "operator": "Johanna Energy Center, LLC",
+      "city": "Orange",
+      "state": "CA",
+      "county_name": "Orange County",
+      "county_fips": "06059",
+      "lat": 33.715,
+      "lng": -117.854,
+      "capacity_mw": 80,
+      "status": "operating",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "capacity_mwh": 320,
+      "year_online": 2021
     },
     {
       "id": "eia-63848",
@@ -17185,6 +17334,23 @@
       "year_online": 2024
     },
     {
+      "id": "eia-66659",
+      "type": "bess",
+      "name": "Acid BESS",
+      "operator": "Malaga BESS LLC",
+      "city": "Fresno",
+      "state": "CA",
+      "county_name": "Fresno County",
+      "county_fips": "06019",
+      "lat": 36.6905,
+      "lng": -119.7404,
+      "capacity_mw": 97,
+      "status": "operating",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "capacity_mwh": 97,
+      "year_online": 2025
+    },
+    {
       "id": "eia-66660",
       "type": "bess",
       "name": "Lead BESS 1",
@@ -18475,6 +18641,23 @@
       "source": "https://www.eia.gov/electricity/data/eia860m/",
       "capacity_mwh": 10,
       "year_online": 2026
+    },
+    {
+      "id": "eia-67122",
+      "type": "bess",
+      "name": "BRIGHT Battery",
+      "operator": "Omaha Public Power District",
+      "city": "Cass",
+      "state": "NE",
+      "county_name": "Cass County",
+      "county_fips": "31025",
+      "lat": 40.8714,
+      "lng": -96.179,
+      "capacity_mw": 1,
+      "status": "operating",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "capacity_mwh": 2,
+      "year_online": 2023
     },
     {
       "id": "eia-67162",
@@ -20857,6 +21040,23 @@
       "year_online": 2025
     },
     {
+      "id": "eia-68577",
+      "type": "bess",
+      "name": "Woodward Energy Storage",
+      "operator": "Woodward Energy Storage, LLC",
+      "city": "Woodward",
+      "state": "OK",
+      "county_name": "Woodward County",
+      "county_fips": "40153",
+      "lat": 36.5728,
+      "lng": -99.3,
+      "capacity_mw": 40,
+      "status": "operating",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "capacity_mwh": 160,
+      "year_online": 2025
+    },
+    {
       "id": "eia-68580",
       "type": "bess",
       "name": "Headcamp BESS",
@@ -21248,6 +21448,23 @@
       "year_online": 2025
     },
     {
+      "id": "eia-68802",
+      "type": "bess",
+      "name": "Minco II Energy Storage",
+      "operator": "Minco II Energy Storage LLC",
+      "city": "Grady",
+      "state": "OK",
+      "county_name": "Grady County",
+      "county_fips": "40051",
+      "lat": 35.3053,
+      "lng": -97.8912,
+      "capacity_mw": 65,
+      "status": "operating",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "capacity_mwh": 65,
+      "year_online": 2025
+    },
+    {
       "id": "eia-68809",
       "type": "bess",
       "name": "Hidden Lakes Reliability Project",
@@ -21603,6 +21820,23 @@
       "source": "https://www.eia.gov/electricity/data/eia860m/",
       "capacity_mwh": 200,
       "year_online": 2026
+    },
+    {
+      "id": "eia-68997",
+      "type": "bess",
+      "name": "Thermo Fisher Pleasanton",
+      "operator": "TotalEnergies Renewables USA LLC",
+      "city": "Alameda",
+      "state": "CA",
+      "county_name": "Alameda County",
+      "county_fips": "06001",
+      "lat": 37.6452,
+      "lng": -121.8842,
+      "capacity_mw": 1,
+      "status": "operating",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "capacity_mwh": 3,
+      "year_online": 2025
     },
     {
       "id": "eia-69023",
@@ -22112,6 +22346,40 @@
       "status": "operating",
       "source": "https://www.eia.gov/electricity/data/eia860m/",
       "capacity_mwh": 200,
+      "year_online": 2026
+    },
+    {
+      "id": "eia-69258",
+      "type": "bess",
+      "name": "Cunningham Solar I & BESS",
+      "operator": "Southwestern Public Service Co",
+      "city": "Lea",
+      "state": "NM",
+      "county_name": "Lea County",
+      "county_fips": "35025",
+      "lat": 32.7846,
+      "lng": -103.3374,
+      "capacity_mw": 36,
+      "status": "operating",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "capacity_mwh": 36,
+      "year_online": 2026
+    },
+    {
+      "id": "eia-69286",
+      "type": "bess",
+      "name": "Project Lynx",
+      "operator": "Project Lynx - Giga Texas Energy",
+      "city": "Nueces",
+      "state": "TX",
+      "county_name": "Nueces County",
+      "county_fips": "48355",
+      "lat": 27.7292,
+      "lng": -97.7331,
+      "capacity_mw": 125,
+      "status": "operating",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "capacity_mwh": 250,
       "year_online": 2026
     },
     {
@@ -23609,6 +23877,23 @@
       "source": "https://www.eia.gov/electricity/data/eia860m/",
       "capacity_mwh": 2,
       "year_online": 2025
+    },
+    {
+      "id": "eia-70226",
+      "type": "bess",
+      "name": "2nd & N BESS",
+      "operator": "Lincoln Electric System",
+      "city": "Lancaster",
+      "state": "NE",
+      "county_name": "Lancaster County",
+      "county_fips": "31109",
+      "lat": 40.8126,
+      "lng": -96.7188,
+      "capacity_mw": 3,
+      "status": "operating",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "capacity_mwh": 12,
+      "year_online": 2026
     },
     {
       "id": "eia-70307",
@@ -25886,6 +26171,22 @@
       "year_online": 2028
     },
     {
+      "id": "eia-67983",
+      "type": "bess",
+      "name": "Aurora Renewable Energy (Hybrid)",
+      "operator": "Vesper Energy Development LLC",
+      "city": "Stanislaus",
+      "state": "CA",
+      "county_name": "Stanislaus County",
+      "county_fips": "06099",
+      "lat": 37.6288,
+      "lng": -121.0714,
+      "capacity_mw": 50,
+      "status": "planned",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "year_online": 2028
+    },
+    {
       "id": "eia-67985",
       "type": "bess",
       "name": "Hornet Solar II (TX) (Hybrid)",
@@ -27404,6 +27705,22 @@
       "status": "planned",
       "source": "https://www.eia.gov/electricity/data/eia860m/",
       "year_online": 2028
+    },
+    {
+      "id": "eia-68877",
+      "type": "bess",
+      "name": "Wildcat Ranch Energy Storage",
+      "operator": "Wildcat Ranch Energy Storage, LLC",
+      "city": "Cochran",
+      "state": "TX",
+      "county_name": "Cochran County",
+      "county_fips": "48079",
+      "lat": 33.5242,
+      "lng": -102.8773,
+      "capacity_mw": 120,
+      "status": "planned",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "year_online": 2027
     },
     {
       "id": "eia-68883",
@@ -29470,6 +29787,22 @@
       "year_online": 2028
     },
     {
+      "id": "eia-70195",
+      "type": "bess",
+      "name": "Mammoth Plains Energy Storage",
+      "operator": "Mammoth Plains Energy Storage, LLC",
+      "city": "Dewey",
+      "state": "OK",
+      "county_name": "Dewey County",
+      "county_fips": "40043",
+      "lat": 35.9818,
+      "lng": -98.7067,
+      "capacity_mw": 150,
+      "status": "planned",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "year_online": 2027
+    },
+    {
       "id": "eia-70197",
       "type": "bess",
       "name": "Lorenzo Energy Storage",
@@ -29612,6 +29945,22 @@
       "status": "under_construction",
       "source": "https://www.eia.gov/electricity/data/eia860m/",
       "year_online": 2026
+    },
+    {
+      "id": "eia-70237",
+      "type": "bess",
+      "name": "Mule Shoe Energy Storage",
+      "operator": "Mule Shoe Energy Storage LLC",
+      "city": "Yoakum",
+      "state": "TX",
+      "county_name": "Yoakum County",
+      "county_fips": "48501",
+      "lat": 33.1259,
+      "lng": -102.76,
+      "capacity_mw": 207,
+      "status": "planned",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "year_online": 2028
     },
     {
       "id": "eia-70240",
@@ -29832,6 +30181,22 @@
       "county_fips": "48039",
       "lat": 29.292,
       "lng": -95.301,
+      "capacity_mw": 75,
+      "status": "planned",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "year_online": 2028
+    },
+    {
+      "id": "eia-70366",
+      "type": "bess",
+      "name": "Boot Hill Energy Storage",
+      "operator": "Boot Hill Energy Storage LLC",
+      "city": "Ford",
+      "state": "KS",
+      "county_name": "Ford County",
+      "county_fips": "20057",
+      "lat": 37.704,
+      "lng": -99.977,
       "capacity_mw": 75,
       "status": "planned",
       "source": "https://www.eia.gov/electricity/data/eia860m/",
@@ -30089,6 +30454,22 @@
       "lat": 36.4107,
       "lng": -101.0149,
       "capacity_mw": 166,
+      "status": "planned",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "year_online": 2029
+    },
+    {
+      "id": "eia-70443",
+      "type": "bess",
+      "name": "Mammoth Plains Energy Storage II",
+      "operator": "Mammoth Plains Energy Center, LLC",
+      "city": "Dewey",
+      "state": "OK",
+      "county_name": "Dewey County",
+      "county_fips": "40043",
+      "lat": 35.9797,
+      "lng": -98.7061,
+      "capacity_mw": 101,
       "status": "planned",
       "source": "https://www.eia.gov/electricity/data/eia860m/",
       "year_online": 2029
@@ -30480,5 +30861,5 @@
   ],
   "eia_source_month": "october_generator2026",
   "eia_source_url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
-  "eia_ingested_at": "2026-11-28T13:08:48Z"
+  "eia_ingested_at": "2026-11-29T18:36:05Z"
 }

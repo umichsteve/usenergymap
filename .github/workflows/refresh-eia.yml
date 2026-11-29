@@ -80,6 +80,7 @@ jobs:
           add-paths: |
             projects.json
             changelog.json
+            logs/eia_dedupe.log
             state/
             operator/
             explore.html
