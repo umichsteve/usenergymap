@@ -3,6 +3,7 @@
 //
 //   node scripts/apply-record-fixes.mjs            # apply and write
 //   node scripts/apply-record-fixes.mjs --check    # dry run — print the before/after diff only
+//   node scripts/apply-record-fixes.mjs --fixes data/staging/verification_fixes.json [--check]
 //
 // Same text-edit approach as add-county.mjs so projects.json keeps Python's json.dumps byte
 // layout (ASCII \uXXXX escapes, trailing-newline-free, exact float repr) — the ingest and
@@ -23,7 +24,12 @@ import { stampLastUpdated, todayUtc } from "./_last-updated.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PROJECTS = join(ROOT, "projects.json");
-const FIXES = join(ROOT, "data", "research", "record_fixes.json");
+// --fixes <path> applies another fixes file (e.g. data/staging/verification_fixes.json);
+// default is data/research/record_fixes.json.
+const FIXES_ARG = process.argv.indexOf("--fixes");
+const FIXES = FIXES_ARG > -1 && process.argv[FIXES_ARG + 1]
+  ? join(ROOT, process.argv[FIXES_ARG + 1])
+  : join(ROOT, "data", "research", "record_fixes.json");
 const CHECK = process.argv.includes("--check");
 
 // Python json.dumps(indent=2) ASCII-safe string encoding, matching ingest_eia.py.
