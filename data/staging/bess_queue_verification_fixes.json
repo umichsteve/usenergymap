@@ -1,0 +1,307 @@
+[
+  {
+    "id": "bess-moss-landing",
+    "action": "FIX",
+    "new_id": null,
+    "fields": {
+      "capacity_mw": 350,
+      "capacity_mwh": 1400,
+      "source": "https://www.sec.gov/Archives/edgar/data/1692819/000169281926000006/vistra-20251231.htm"
+    },
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/1692819/000169281926000006/vistra-20251231.htm"
+    ],
+    "rationale": "Verification 2026-12-04 (developer_release, 2026-02-26): Vistra's FY2025 10-K says it owned only 350 MW of battery ESS in California at Dec 31 2025, and EPA (epa.gov/ca/september-2026-fire, updated 2026-10-20) says the Moss Landing 300 building has no active storage operations, is being demolished, and had a second fire on 2026-09-18. Whether the remaining 350 MW/1,400 MWh phase is currently dispatching could not be confirmed (Energy-Storage.news reported it offline in 2025), so status is left as operating for reviewer judgment; 10-K filing date approximate."
+  },
+  {
+    "id": "bess-menifee",
+    "action": "FIX",
+    "new_id": null,
+    "fields": {
+      "name": "Nova Power Bank",
+      "source": "https://calpine.com/?p=1675"
+    },
+    "sources": [
+      "https://calpine.com/?p=1675"
+    ],
+    "rationale": "Verification 2026-12-04 (developer_release, 2026-10-06): Calpine's own project page (modified 2026-10-06) and Aug 2024 fact sheet name the Menifee facility the Nova Power Bank / Nova Energy Center, 680 MW / 2,720 MWh, five phases; capacity, location and operator match. Total covers all five phases; first 620 MW online 2024 so year_online 2024 kept."
+  },
+  {
+    "id": "bess-roadhouse",
+    "action": "FIX",
+    "new_id": null,
+    "fields": {
+      "status": "planned",
+      "capacity_mw": 300,
+      "capacity_mwh": 1200,
+      "year_online": 2027,
+      "source": "https://www.project.nexteraenergyresources.com/roadhouse-energy-storage"
+    },
+    "sources": [
+      "https://www.project.nexteraenergyresources.com/roadhouse-energy-storage"
+    ],
+    "rationale": "Verification 2026-12-04 (developer_release, undated page): NextEra's current project page (c. 2026) describes a 300 MW project in Ontario, CA still pending permits; Energy-Storage.news (2024) reported 600 MW originally planned, with a 300 MW/1,200 MWh APU contract and CAISO interconnection for 300 MW only, construction start by 2026-04-01 and COD by 2027-10-01. MWh and year are from the APU contract terms, not the project page."
+  },
+  {
+    "id": "bess-manatee",
+    "action": "FIX",
+    "new_id": null,
+    "fields": {
+      "year_online": 2021,
+      "source": "https://newsroom.fpl.com/FPL-unveils-worlds-largest-solar-powered-battery"
+    },
+    "sources": [
+      "https://newsroom.fpl.com/FPL-unveils-worlds-largest-solar-powered-battery"
+    ],
+    "rationale": "Verification 2026-12-04 (utility_filing, 2021-12-13): FPL's Dec 13 2021 release confirms 409 MW / 900 MWh and calls the Manatee Energy Storage Center newly operational, so year_online should be 2021. Source is a utility news release (typed utility_filing as the closest category)."
+  },
+  {
+    "id": "bess-gemini",
+    "action": "FIX",
+    "new_id": null,
+    "fields": {
+      "operator": "Primergy Solar / Quinbrook",
+      "source": "https://businesswire.com/news/home/20240718110673/en/Historic-Gemini-Solar-Energy-Storage-Project-Reaches-Commercial-Operations-in-Nevada/"
+    },
+    "sources": [
+      "https://businesswire.com/news/home/20240718110673/en/Historic-Gemini-Solar-Energy-Storage-Project-Reaches-Commercial-Operations-in-Nevada/"
+    ],
+    "rationale": "Verification 2026-12-04 (developer_release, 2024-07-18): Primergy/Quinbrook release confirms 380 MW / ~1,400 MWh of 4-hour storage with 690 MW solar in Clark County, fully operational July 2024; capacity, status and year match. Arevia Power was the original developer, but Primergy developed and operates it, so operator updated."
+  },
+  {
+    "id": "bess-spearmint-revolution",
+    "action": "FIX",
+    "new_id": null,
+    "fields": {
+      "capacity_mw": 150,
+      "capacity_mwh": 300,
+      "source": "https://www.businesswire.com/news/home/20240104494094/en/Spearmint-Energy-Completes-300-MWh-Battery-Energy-Storage-System-in-ERCOT-Power-Market-Revolution-Commences-Commercial-Operation"
+    },
+    "sources": [
+      "https://www.businesswire.com/news/home/20240104494094/en/Spearmint-Energy-Completes-300-MWh-Battery-Energy-Storage-System-in-ERCOT-Power-Market-Revolution-Commences-Commercial-Operation"
+    ],
+    "rationale": "Verification 2026-12-04 (developer_release, 2024-01-04): Spearmint's own release says Revolution is 150 MW / 300 MWh (the record doubled both) and began commercial operation in Jan 2024. The release is datelined Crane, Texas but gives no county, so Borden County could not be confirmed and should be checked against EIA-860; the record's cited roundup does not mention Revolution."
+  },
+  {
+    "id": "bess-slate",
+    "action": "FIX",
+    "new_id": null,
+    "fields": {
+      "capacity_mw": 140,
+      "capacity_mwh": 561,
+      "year_online": 2022,
+      "operator": "Goldman Sachs Renewable Power",
+      "source": "https://recurrentenergy.com/es/project/slate-solar-storage/"
+    },
+    "sources": [
+      "https://recurrentenergy.com/es/project/slate-solar-storage/"
+    ],
+    "rationale": "Verification 2026-12-04 (developer_release, undated page): Recurrent's project page gives 140 MW / 561 MWh storage plus 390 MWp solar in Kings County and says the project was sold to Goldman Sachs Renewable Power in Jan 2021; offtaker Silicon Valley Clean Energy announced commercial operation on 2022-03-16. The record's 300 MW looks like the solar figure."
+  },
+  {
+    "id": "bess-soda-mountain",
+    "action": "FIX",
+    "new_id": null,
+    "fields": {
+      "status": "planned",
+      "capacity_mw": 300,
+      "capacity_mwh": 1200,
+      "operator": "VC Renewables",
+      "year_online": null,
+      "source": "https://www.energy.ca.gov/news/2026-04/cec-approves-soda-mountain-solar-and-battery-storage-project-san-bernardino"
+    },
+    "sources": [
+      "https://www.energy.ca.gov/news/2026-04/cec-approves-soda-mountain-solar-and-battery-storage-project-san-bernardino"
+    ],
+    "rationale": "Verification 2026-12-04 (state_puc_filing, 2026-04-27): The CEC approved Soda Mountain (up to 300 MW solar plus 300 MW / 1,200 MWh storage) on 2026-04-27 for VC Renewables' Soda Mountain Solar, LLC, still contingent on BLM approval; it is not operating and no Engie involvement was found. No in-service date stated; CEC is a state energy agency (typed state_puc_filing)."
+  },
+  {
+    "id": "bess-tep-roadrunner",
+    "action": "FIX",
+    "new_id": null,
+    "fields": {
+      "capacity_mw": 400,
+      "capacity_mwh": 1600,
+      "year_online": 2025,
+      "source": "https://www.tep.com/news/tep-celebrates-energy-storage-expansion-with-local-leaders/"
+    },
+    "sources": [
+      "https://www.tep.com/news/tep-celebrates-energy-storage-expansion-with-local-leaders/"
+    ],
+    "rationale": "Verification 2026-12-04 (utility_filing, 2026-08-17): TEP's Aug 2026 release and project page say Roadrunner Reserve is now 400 MW in southeast Tucson: Phase 1 (200 MW) online in 2025 and Phase 2 (200 MW) in June 2026; both phases operating. MWh is 4-hour (TEP says four hours; Energy-Storage.news gives 400 MW / 1,600 MWh)."
+  },
+  {
+    "id": "bess-engie-sunvalley",
+    "action": "FIX",
+    "new_id": null,
+    "fields": {
+      "capacity_mw": 100,
+      "capacity_mwh": 100,
+      "year_online": 2023,
+      "source": "https://www.engie-na.com/engie-announces-commissioning-of-its-100mw-sun-valley-utility-scale-battery-storage-project-in-us/"
+    },
+    "sources": [
+      "https://www.engie-na.com/engie-announces-commissioning-of-its-100mw-sun-valley-utility-scale-battery-storage-project-in-us/"
+    ],
+    "rationale": "Verification 2026-12-04 (developer_release, 2023-12-19): ENGIE's Dec 2023 release says Sun Valley Battery Storage is 100 MW / 100 MWh (one-hour) in Hill County, TX, already commissioned; the record doubled MW and overstated MWh eightfold. Cleanview lists COD January 2024, so 2023 vs 2024 is borderline; the release date supports 2023."
+  },
+  {
+    "id": "bess-sb-eland2",
+    "action": "FIX",
+    "new_id": null,
+    "fields": {
+      "capacity_mw": 150,
+      "capacity_mwh": 600,
+      "year_online": 2025,
+      "operator": "Arevon Energy",
+      "source": "https://arevonenergy.com/news/releases/arevon-reaches-full-operations-at-its-2-billion-eland-solar-plus-storage-project-in-california/"
+    },
+    "sources": [
+      "https://arevonenergy.com/news/releases/arevon-reaches-full-operations-at-its-2-billion-eland-solar-plus-storage-project-in-california/"
+    ],
+    "rationale": "Verification 2026-12-04 (developer_release, 2025-08-06): Eland 1+2 total 300 MW / 1,200 MWh; Arevon's Dec 9 2024 Eland 1 release gives Eland 1 as 150 MW / 600 MWh, so Eland 2 is the remaining 150 MW / 600 MWh, fully operating by Aug 2025. No SB Energy role stated; Arevon owns and operates."
+  },
+  {
+    "id": "bess-tep-wilmot2",
+    "action": "FIX",
+    "new_id": null,
+    "fields": {
+      "capacity_mw": 100,
+      "capacity_mwh": 400,
+      "operator": "NextEra Energy Resources (for TEP)",
+      "name": "Wilmot Energy Center II",
+      "source": "https://www.tep.com/news/work-begins-next-year-on-teps-largest-solar-plus-battery-system/"
+    },
+    "sources": [
+      "https://www.tep.com/news/work-begins-next-year-on-teps-largest-solar-plus-battery-system/"
+    ],
+    "rationale": "Verification 2026-12-04 (utility_filing, 2024-10-24): TEP release: Wilmot II is 100 MW solar + 100 MW/400 MWh battery, owned/operated by a NextEra affiliate; TEP's Jul 3 2025 release says it is expected online in 2026. The 200 MW/800 MWh figure matches TEP's separate Roadrunner Reserve II battery, which may have been conflated."
+  },
+  {
+    "id": "bess-jupiter-callisto",
+    "action": "FIX",
+    "new_id": null,
+    "fields": {
+      "year_online": 2024,
+      "city": "Houston",
+      "name": "Callisto I",
+      "source": "https://houston.org/news/jupiter-power-announces-commercial-operations-400mwh-dispatchable-power-houston-and-continued"
+    },
+    "sources": [
+      "https://houston.org/news/jupiter-power-announces-commercial-operations-400mwh-dispatchable-power-houston-and-continued"
+    ],
+    "rationale": "Verification 2026-12-04 (developer_release, 2024-08-20): Jupiter Power release (republished by Greater Houston Partnership) confirms 200 MW/400 MWh Callisto I in commercial operation as of Aug 2024, not 2023. Site can host an additional 400 MW/800 MWh (future Callisto expansion not included)."
+  },
+  {
+    "id": "bess-esvolta-sunstreams4",
+    "action": "FIX",
+    "new_id": null,
+    "fields": {
+      "operator": "Longroad Energy",
+      "capacity_mw": 300,
+      "capacity_mwh": 1200,
+      "year_online": 2025,
+      "source": "https://www.longroadenergy.com/portfolio/sun-streams-4/"
+    },
+    "sources": [
+      "https://www.longroadenergy.com/portfolio/sun-streams-4/"
+    ],
+    "rationale": "Verification 2026-12-04 (developer_release, undated page): Longroad Energy's project page gives Sun Streams 4 as 377 MWdc/300 MWac solar plus 300 MW/1,200 MWh BESS in Maricopa County, with commercial operations in 2025 and APS as offtaker under a PPA. esVolta's own projects page does not list it, so operator should be Longroad Energy."
+  },
+  {
+    "id": "bess-big-beau",
+    "action": "FIX",
+    "new_id": null,
+    "fields": {
+      "capacity_mw": 40,
+      "capacity_mwh": 160,
+      "year_online": 2021,
+      "operator": "EDF Power Solutions / Masdar",
+      "source": "https://masdar.ae/en/renewables/our-projects/big-beau"
+    },
+    "sources": [
+      "https://masdar.ae/en/renewables/our-projects/big-beau"
+    ],
+    "rationale": "Verification 2026-12-04 (developer_release, undated page): Masdar's project page gives Big Beau as 164 MWdc (128 MW) solar plus 40 MW/160 MWh battery, completed 2021, with EDF and Masdar as partners. The record's 128 MW is the solar AC rating, not the battery."
+  },
+  {
+    "id": "bess-saticoy",
+    "action": "FIX",
+    "new_id": null,
+    "fields": {
+      "operator": "Arevon Energy",
+      "source": "https://arevonenergy.com/?p=1895"
+    },
+    "sources": [
+      "https://arevonenergy.com/?p=1895"
+    ],
+    "rationale": "Verification 2026-12-04 (developer_release, 2021-06-29): Arevon release confirms 100 MW/400 MWh in Oxnard with a 20-year SCE contract, opened June 2021. Strata only conceived and developed it; Arevon completed and manages it, so operator should be Arevon."
+  },
+  {
+    "id": "bess-babcock",
+    "action": "FIX",
+    "new_id": null,
+    "fields": {
+      "capacity_mw": 10,
+      "capacity_mwh": 40,
+      "year_online": 2018,
+      "source": "https://newsroom.fpl.com/Florida-Power-Light-augments-FPL-Babcock-Ranch-Solar-Energy-Center-with-advanced-batteries,-creating-the-nations-largest-solar-plus-storage-system"
+    },
+    "sources": [
+      "https://newsroom.fpl.com/Florida-Power-Light-augments-FPL-Babcock-Ranch-Solar-Energy-Center-with-advanced-batteries,-creating-the-nations-largest-solar-plus-storage-system"
+    ],
+    "rationale": "Verification 2026-12-04 (utility_filing, 2018-03-09): FPL release: the battery at Babcock Ranch is 10 MW/40 MWh added in 2018 to the 74.5 MW solar plant; the record's 75 MW is the solar capacity. FPL's 2026-2035 Ten Year Site Plan lists Babcock only as 74.5 MW solar."
+  },
+  {
+    "id": "bess-georgia-power-mossy",
+    "action": "FIX",
+    "new_id": null,
+    "fields": {
+      "year_online": 2024,
+      "source": "https://www.georgiapower.com/news-hub/press-releases/georgia-powers-first-battery-energy-storage-system-reaches-comme.html"
+    },
+    "sources": [
+      "https://www.georgiapower.com/news-hub/press-releases/georgia-powers-first-battery-energy-storage-system-reaches-comme.html"
+    ],
+    "rationale": "Verification 2026-12-04 (utility_filing, 2024-11-08): Georgia Power confirms 65 MW, four-hour (implied 260 MWh) Mossy Branch Battery Facility in Talbot County reached commercial operation in November 2024, not 2023."
+  },
+  {
+    "id": "bess-aes-westoahu",
+    "action": "FIX",
+    "new_id": null,
+    "fields": {
+      "year_online": 2024,
+      "source": "https://www.hawaiianelectric.com/aes-hawaii-launches-companys-first-solar-plus-storage-facility-on-oahu"
+    },
+    "sources": [
+      "https://www.hawaiianelectric.com/aes-hawaii-launches-companys-first-solar-plus-storage-facility-on-oahu"
+    ],
+    "rationale": "Verification 2026-12-04 (utility_filing, 2024-04-09): Hawaiian Electric release: 12.5 MW solar with 50 MWh battery in Kapolei, commissioned April 9, 2024 (within 10% of record capacity); year online is 2024, not 2023."
+  },
+  {
+    "id": "iso-ercot-25inr0557",
+    "action": "FIX",
+    "new_id": null,
+    "fields": {
+      "status": "under_construction",
+      "source": "https://www.ercotqueue.com/project/25INR0557"
+    },
+    "sources": [
+      "https://www.ercotqueue.com/project/25INR0557"
+    ],
+    "rationale": "Verification 2026-12-04 (iso_rto, undated page): ercotqueue.com (independent tracker built from the ERCOT GIS report) lists McCamey's Castle Battery as Construction, about 410 MW battery, Upton County, TX (ERCOT West), developer Castle Storage, LLC. Project has moved to construction, so status changed from queued. Page shows no COD or as-of date, so year_online not checked."
+  },
+  {
+    "id": "iso-ercot-25inr0230",
+    "action": "FIX",
+    "new_id": null,
+    "fields": {
+      "status": "under_construction",
+      "source": "https://www.ercotqueue.com/project/25INR0230"
+    },
+    "sources": [
+      "https://www.ercotqueue.com/project/25INR0230"
+    ],
+    "rationale": "Verification 2026-12-04 (iso_rto, undated page): ercotqueue.com (independent tracker built from the ERCOT GIS report) lists Great Rock BESS as Construction, about 301 MW battery, Leon County, TX (ERCOT North), developer Great Rock Storage LLC. Project has moved to construction, so status changed from queued. Page shows no COD or as-of date, so year_online not checked."
+  }
+]
