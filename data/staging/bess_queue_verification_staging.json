@@ -3,6 +3,64 @@
   "generated": "2026-12-04",
   "rows": [
     {
+      "project_id": "eia-68396",
+      "project_type": "bess",
+      "name": "Sunstone Solar",
+      "current_status": "planned",
+      "current_capacity_mw": 1200,
+      "current_city": "Morrow",
+      "current_state": "OR",
+      "current_operator": "Sunstone Solar, LLC",
+      "current_year_online": 2027,
+      "current_source": "https://www.eia.gov/electricity/data/eia860m/",
+      "verdict": "changed",
+      "reason": null,
+      "source_status": "approved, not yet constructed (site certificate issued 2024-11-18; construction must begin by 2027-11-18)",
+      "source_capacity_mw": null,
+      "source_location": "Morrow County, OR (about 15 mi NE of Lexington)",
+      "source_developer": "Oregon Solar 1, LLC (wholly owned subsidiary of Amazon.com, Inc.); transferred from Sunstone Solar, LLC by Amendment 1",
+      "source_in_service": null,
+      "source_url": "https://www.oregon.gov/energy/facilities/Pages/esp.aspx",
+      "source_title": "Oregon Department of Energy - Sunstone Solar Project facility page",
+      "source_date": "2026-06-26",
+      "source_type": "county_or_state_gov",
+      "changes_json": "{\"operator\": {\"new\": \"Oregon Solar 1, LLC\", \"old\": \"Sunstone Solar, LLC\"}}",
+      "promote": "hold",
+      "hold_reason": "eia- rows are rewritten by the monthly EIA-860M refresh; fix upstream or override",
+      "notes": "Oregon EFSC record (a primary source) disagrees with EIA on the owner: Final Order on Amendment 1 (2026-06-26) transferred the certificate from Sunstone Solar, LLC to Oregon Solar 1, LLC (Amazon subsidiary). Status planned and 1,200 MW solar match; storage is up to 7,200 MWh with no separate MW rating, and no in-service date is given (construction deadline Nov 2027), so year_online 2027 is unconfirmed.",
+      "checked_at": "2026-12-04",
+      "method": "web research (EIA-860M file not reachable): federal, state commission, ISO, utility and developer sources"
+    },
+    {
+      "project_id": "eia-68763",
+      "project_type": "bess",
+      "name": "Deschutes Solar and BESS",
+      "current_status": "planned",
+      "current_capacity_mw": 1000,
+      "current_city": "Wasco",
+      "current_state": "OR",
+      "current_operator": "DECH bn, LLC",
+      "current_year_online": 2029,
+      "current_source": "https://www.eia.gov/electricity/data/eia860m/",
+      "verdict": "confirmed",
+      "reason": null,
+      "source_status": "planned; preliminary Application for Site Certificate filed 2026-01-09, under ODOE review",
+      "source_capacity_mw": 1000,
+      "source_location": "Wasco County, OR (about 10 mi SW of Maupin)",
+      "source_developer": "DECH bn, LLC (BrightNight subsidiary)",
+      "source_in_service": "Q4 2029 (construction targeted Q2 2027)",
+      "source_url": "https://www.oregon.gov/energy/facilities-safety/facilities/Facility%20Exhibits/DSB/2026-01-09-DSBAPP-pASC-01-Background-Information.pdf",
+      "source_title": "Deschutes Solar and BESS pASC Exhibit 01 Background Information",
+      "source_date": "2026-01-09",
+      "source_type": "state_puc_filing",
+      "changes_json": "{}",
+      "promote": "n/a",
+      "hold_reason": null,
+      "notes": "Oregon siting filing describes a 1,000 MW x 4-hour BESS (4,000 MWh) with 1,000 MW solar, COD expected by Q4 2029; matches EIA status, MW, owner and year.",
+      "checked_at": "2026-12-04",
+      "method": "web research (EIA-860M file not reachable): federal, state commission, ISO, utility and developer sources"
+    },
+    {
       "project_id": "bess-edwards-sanborn",
       "project_type": "bess",
       "name": "Edwards Sanborn Solar + Storage",
@@ -61,6 +119,35 @@
       "method": "web research: federal, state commission, ISO, utility and developer sources"
     },
     {
+      "project_id": "eia-69857",
+      "project_type": "bess",
+      "name": "Libra Solar",
+      "current_status": "under_construction",
+      "current_capacity_mw": 700,
+      "current_city": "Lyon",
+      "current_state": "NV",
+      "current_operator": "Libra Solar LLC",
+      "current_year_online": 2027,
+      "current_source": "https://www.eia.gov/electricity/data/eia860m/",
+      "verdict": "confirmed",
+      "reason": null,
+      "source_status": "approved; BLM amended decision record 2025-12-15, construction expected to start in 2026",
+      "source_capacity_mw": 700,
+      "source_location": "Mineral County, NV (gen-tie to Fort Churchill substation, Lyon County)",
+      "source_developer": "Libra Solar, LLC (Arevia Power)",
+      "source_in_service": "originally end of 2027",
+      "source_url": "https://solarbuildermag.com/projects/blm-unfreezes-libra-solar-to-allow-construction-start-in-2026/",
+      "source_title": "BLM unfreezes Libra Solar to allow construction start in 2026",
+      "source_date": null,
+      "source_type": "secondary_press",
+      "changes_json": "{}",
+      "promote": "n/a",
+      "hold_reason": null,
+      "notes": "BLM press release (2024-07-25) gives 700 MW solar + 700 MW BESS in Mineral County; trade press on BLM's Dec 2025 decision record says construction starts in 2026 with completion originally expected end of 2027, consistent with EIA under_construction/2027. Status evidence is secondary press (BLM decision record PDF was not available).",
+      "checked_at": "2026-12-04",
+      "method": "web research (EIA-860M file not reachable): federal, state commission, ISO, utility and developer sources"
+    },
+    {
       "project_id": "bess-menifee",
       "project_type": "bess",
       "name": "Menifee Power Bank",
@@ -88,6 +175,35 @@
       "notes": "Calpine's own project page (modified 2026-10-06) and Aug 2024 fact sheet name the Menifee facility the Nova Power Bank / Nova Energy Center, 680 MW / 2,720 MWh, five phases; capacity, location and operator match. Total covers all five phases; first 620 MW online 2024 so year_online 2024 kept.",
       "checked_at": "2026-12-04",
       "method": "web research: federal, state commission, ISO, utility and developer sources"
+    },
+    {
+      "project_id": "eia-68758",
+      "project_type": "bess",
+      "name": "Easley Solar",
+      "current_status": "planned",
+      "current_capacity_mw": 650,
+      "current_city": "Riverside",
+      "current_state": "CA",
+      "current_operator": "IPX Power USA, LLC",
+      "current_year_online": 2028,
+      "current_source": "https://www.eia.gov/electricity/data/eia860m/",
+      "verdict": "confirmed",
+      "reason": null,
+      "source_status": "approved by BLM (2024-12); no construction evidence found",
+      "source_capacity_mw": 650,
+      "source_location": "Riverside County, CA (near Desert Center; gen-tie to SCE Red Bluff substation)",
+      "source_developer": "Easley Solar, LLC / IP Easley, LLC (Intersect Power)",
+      "source_in_service": null,
+      "source_url": "https://www.blm.gov/press-release/blm-approves-easley-solar-project-riverside-county",
+      "source_title": "BLM approves Easley Solar Project in Riverside County",
+      "source_date": "2024-12-06",
+      "source_type": "county_or_state_gov",
+      "changes_json": "{}",
+      "promote": "n/a",
+      "hold_reason": null,
+      "notes": "BLM approval covers 390 MW solar and 650 MW battery storage in Riverside County; matches EIA's planned 650 MW. No MWh or in-service year in the primary source, so 1,400 MWh and 2028 are unverified.",
+      "checked_at": "2026-12-04",
+      "method": "web research (EIA-860M file not reachable): federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "bess-lunis-creek",
@@ -206,6 +322,93 @@
       "method": "web research: federal, state commission, ISO, utility and developer sources"
     },
     {
+      "project_id": "eia-70097",
+      "project_type": "bess",
+      "name": "Sherco BESS",
+      "current_status": "under_construction",
+      "current_capacity_mw": 600,
+      "current_city": "Sherburne",
+      "current_state": "MN",
+      "current_operator": "Northern States Power Co - Minnesota",
+      "current_year_online": 2027,
+      "current_source": "https://www.eia.gov/electricity/data/eia860m/",
+      "verdict": "confirmed",
+      "reason": null,
+      "source_status": "site permit approved (PUC news release 2026-05-26); construction to begin later in 2026",
+      "source_capacity_mw": 600,
+      "source_location": "Sherburne County Generating Station, City of Becker, Sherburne County, MN",
+      "source_developer": "Xcel Energy (Northern States Power Co - Minnesota)",
+      "source_in_service": "2027",
+      "source_url": "https://content.govdelivery.com/accounts/MNPUBUC/bulletins/418e6f0",
+      "source_title": "Minnesota PUC news release: Sherco South & West Battery Energy Storage Project site permit",
+      "source_date": "2026-05-26",
+      "source_type": "state_puc_filing",
+      "changes_json": "{}",
+      "promote": "n/a",
+      "hold_reason": null,
+      "notes": "MN PUC approved the 600 MW site permit (docket 25-319 lists ~2,400 MWh) with construction later in 2026 and online in 2027; a PUC pre-construction compliance review is dated 2026-07-30, consistent with EIA under_construction.",
+      "checked_at": "2026-12-04",
+      "method": "web research (EIA-860M file not reachable): federal, state commission, ISO, utility and developer sources"
+    },
+    {
+      "project_id": "eia-69684",
+      "project_type": "bess",
+      "name": "Maricopa Solar",
+      "current_status": "under_construction",
+      "current_capacity_mw": 550,
+      "current_city": "Maricopa",
+      "current_state": "AZ",
+      "current_operator": "Maricopa Solar",
+      "current_year_online": 2026,
+      "current_source": "https://www.eia.gov/electricity/data/eia860m/",
+      "verdict": "confirmed",
+      "reason": null,
+      "source_status": "construction financed (US$1.71bn debt closed), building in two phases",
+      "source_capacity_mw": null,
+      "source_location": "Maricopa County, AZ",
+      "source_developer": "Copia Power (Carlyle portfolio company); APS offtake",
+      "source_in_service": "2026-2027",
+      "source_url": "https://www.energy-storage.news/copia-closes-on-us171-billion-for-2200mwh-arizona-centre",
+      "source_title": "Copia Power closes on US$1.71 billion debt facility for 2,200MWh Arizona energy centre",
+      "source_date": "2025-03-13",
+      "source_type": "secondary_press",
+      "changes_json": "{}",
+      "promote": "n/a",
+      "hold_reason": null,
+      "notes": "Trade press reports Copia Power's Maricopa Energy Centre (550 MW solar, 2,200 MWh BESS, APS PPAs) closed construction financing in March 2025 with COD 2026-2027, consistent with EIA under_construction/2026. BESS MW rating not stated (2,200 MWh is consistent with 550 MW x 4 h); secondary press only.",
+      "checked_at": "2026-12-04",
+      "method": "web research (EIA-860M file not reachable): federal, state commission, ISO, utility and developer sources"
+    },
+    {
+      "project_id": "eia-68512",
+      "project_type": "bess",
+      "name": "McGrau Ford Battery Storage Facility",
+      "current_status": "operating",
+      "current_capacity_mw": 530,
+      "current_city": "Cherokee",
+      "current_state": "GA",
+      "current_operator": "Georgia Power Co",
+      "current_year_online": 2026,
+      "current_source": "https://www.eia.gov/electricity/data/eia860m/",
+      "verdict": "confirmed",
+      "reason": null,
+      "source_status": "operating; ribbon cutting 2026-11-06",
+      "source_capacity_mw": 530,
+      "source_location": "near Ball Ground, Cherokee County, GA",
+      "source_developer": "Georgia Power",
+      "source_in_service": "2026",
+      "source_url": "https://www.wsbtv.com/news/local/cherokee-county/georgia-power-opens-largest-battery-storage-facility-state/LSRG3RATKRDM5NDD6ENIGDYBRQ/",
+      "source_title": "Georgia Power opens largest battery storage facility in state",
+      "source_date": "2026-11-06",
+      "source_type": "secondary_press",
+      "changes_json": "{}",
+      "promote": "n/a",
+      "hold_reason": null,
+      "notes": "Local press covered the 2026-11-06 opening of Georgia Power's 530 MW Cherokee County battery facility; Power Engineering (2025-05-08) listed McGrau Ford Phases I and II totaling 530 MW with Sept/Oct 2026 CODs. Matches EIA; MWh not stated in sources read.",
+      "checked_at": "2026-12-04",
+      "method": "web research (EIA-860M file not reachable): federal, state commission, ISO, utility and developer sources"
+    },
+    {
       "project_id": "iso-ercot-24inr0442",
       "project_type": "bess",
       "name": "Midnight Sun Energy Storage",
@@ -232,7 +435,7 @@
       "hold_reason": null,
       "notes": "ercotqueue.com (independent tracker built from the ERCOT GIS report) lists Midnight Sun Energy Storage as IA, FIS pending, about 524 MW battery, Crockett County, TX (ERCOT West), developer Midnight Sun Energy Storage, LLC. Page shows no COD or as-of date, so year_online not checked.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-ercot-26inr0375",
@@ -261,7 +464,7 @@
       "hold_reason": null,
       "notes": "ercotqueue.com (independent tracker built from the ERCOT GIS report) lists Avalon BESS as IA + FIS complete, about 522 MW battery, Fort Bend County, TX (ERCOT Houston), developer Avalon BESS, LLC. Page shows no COD or as-of date, so year_online not checked.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-caiso-1962",
@@ -290,7 +493,7 @@
       "hold_reason": null,
       "notes": "CAISO public queue report (run 12/03/2026) lists Q1962 LOCK STORAGE as ACTIVE, Storage/Battery, IA Executed, study C14, current on-line date 12/15/2027. The .xlsx source returned binary, so the PDF version of the same report was used.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-caiso-1619",
@@ -319,7 +522,7 @@
       "hold_reason": null,
       "notes": "CAISO public queue report (run 12/03/2026) lists Q1619 GOLDBACK SOLAR CENTER as ACTIVE, Storage/Battery, IA Executed, study C12, current on-line date 4/1/2029. The .xlsx source returned binary, so the PDF version of the same report was used.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-caiso-1875",
@@ -348,7 +551,7 @@
       "hold_reason": null,
       "notes": "CAISO public queue report (run 12/03/2026) lists Q1875 DELILAH ENERGY STORAGE as ACTIVE, Storage/Battery, IA Executed, study C14, current on-line date 7/19/2032. The .xlsx source returned binary, so the PDF version of the same report was used.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-caiso-1881",
@@ -377,7 +580,7 @@
       "hold_reason": null,
       "notes": "CAISO public queue report (run 12/03/2026) lists Q1881 SPECTRUM ENERGY STORAGE as ACTIVE, Storage/Battery, IA Executed, study C14, current on-line date 2/29/2032. The .xlsx source returned binary, so the PDF version of the same report was used.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-caiso-2066",
@@ -406,7 +609,239 @@
       "hold_reason": null,
       "notes": "Q2066 fell past the truncated part of the CAISO report text; interconnection.fyi (aggregator of CAISO queue data) shows it active, 500 MW battery, proposed completion 2033-03-26. IA status not shown there.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
+    },
+    {
+      "project_id": "eia-64210",
+      "project_type": "bess",
+      "name": "Bellefield Solar and Energy Storage Farm",
+      "current_status": "operating",
+      "current_capacity_mw": 500,
+      "current_city": "Kern",
+      "current_state": "CA",
+      "current_operator": "50LW 8me LLC",
+      "current_year_online": 2025,
+      "current_source": "https://www.eia.gov/electricity/data/eia860m/",
+      "verdict": "confirmed",
+      "reason": null,
+      "source_status": "phase one construction complete, entering service 2H 2025",
+      "source_capacity_mw": 500,
+      "source_location": "Kern County, CA",
+      "source_developer": "AES Corporation (acquired from Avantus/8minute); Amazon 15-year PPA",
+      "source_in_service": "2H 2025",
+      "source_url": "https://www.energy-storage.news/aes-completes-phase-one-of-largest-solar-plus-storage-in-the-us/",
+      "source_title": "AES completes phase one construction of largest solar-plus-storage project in the US",
+      "source_date": null,
+      "source_type": "secondary_press",
+      "changes_json": "{}",
+      "promote": "n/a",
+      "hold_reason": null,
+      "notes": "Bellefield 1 is 500 MW solar plus 500 MW / 2,000 MWh BESS in Kern County, completed and slated for service in 2H 2025; matches EIA operating 500 MW / 2,000 MWh / 2025. Secondary press only.",
+      "checked_at": "2026-12-04",
+      "method": "web research (EIA-860M file not reachable): federal, state commission, ISO, utility and developer sources"
+    },
+    {
+      "project_id": "eia-64209",
+      "project_type": "bess",
+      "name": "Bellefield 2 Solar & Energy Storage Farm",
+      "current_status": "under_construction",
+      "current_capacity_mw": 500,
+      "current_city": "Kern",
+      "current_state": "CA",
+      "current_operator": "26SB 8me LLC",
+      "current_year_online": 2026,
+      "current_source": "https://www.eia.gov/electricity/data/eia860m/",
+      "verdict": "confirmed",
+      "reason": null,
+      "source_status": "under construction; on track for completion in November 2026",
+      "source_capacity_mw": 500,
+      "source_location": "Kern County, CA",
+      "source_developer": "AES Corporation (acquired from Avantus/8minute)",
+      "source_in_service": "November 2026 (target)",
+      "source_url": "https://gcn.com/battery-storage-aes-bellefield-phase-two/21206/",
+      "source_title": "AES Bellefield phase two targets 1 GW of battery storage in California by November as US grid hits 52 GW",
+      "source_date": "2026-08-29",
+      "source_type": "secondary_press",
+      "changes_json": "{}",
+      "promote": "n/a",
+      "hold_reason": null,
+      "notes": "AES's project page lists Bellefield phase 2 as 500 MW solar + 500 MW four-hour BESS with construction 2024-2026, and Aug 2026 press says it is on track to finish by November 2026; consistent with EIA under_construction/2026. No source yet confirms commercial operation.",
+      "checked_at": "2026-12-04",
+      "method": "web research (EIA-860M file not reachable): federal, state commission, ISO, utility and developer sources"
+    },
+    {
+      "project_id": "eia-66414",
+      "project_type": "bess",
+      "name": "Hecate Energy Ramsey Storage",
+      "current_status": "planned",
+      "current_capacity_mw": 500,
+      "current_city": "Wharton",
+      "current_state": "TX",
+      "current_operator": "Hecate Energy Ramsey Storage, LLC",
+      "current_year_online": 2027,
+      "current_source": "https://www.eia.gov/electricity/data/eia860m/",
+      "verdict": "could_not_verify",
+      "reason": "no_public_source",
+      "source_status": null,
+      "source_capacity_mw": null,
+      "source_location": null,
+      "source_developer": null,
+      "source_in_service": null,
+      "source_url": null,
+      "source_title": null,
+      "source_date": null,
+      "source_type": null,
+      "changes_json": "{}",
+      "promote": "n/a",
+      "hold_reason": null,
+      "notes": "Only aggregator pages found; the ERCOT GIS workbook could not be reached from here. An aggregator citing ERCOT GIS (INR 21INR0505) shows 201.1 MW and a June 2028 COD versus EIA's 500 MW/2027, which is worth checking against the ERCOT GIS report directly.",
+      "checked_at": "2026-12-04",
+      "method": "web research (EIA-860M file not reachable): federal, state commission, ISO, utility and developer sources"
+    },
+    {
+      "project_id": "eia-68034",
+      "project_type": "bess",
+      "name": "Sunscape Renewable Energy",
+      "current_status": "planned",
+      "current_capacity_mw": 500,
+      "current_city": "Nueces",
+      "current_state": "TX",
+      "current_operator": "Vesper Energy Development LLC",
+      "current_year_online": 2028,
+      "current_source": "https://www.eia.gov/electricity/data/eia860m/",
+      "verdict": "could_not_verify",
+      "reason": "no_public_source",
+      "source_status": null,
+      "source_capacity_mw": null,
+      "source_location": null,
+      "source_developer": null,
+      "source_in_service": null,
+      "source_url": null,
+      "source_title": null,
+      "source_date": null,
+      "source_type": null,
+      "changes_json": "{}",
+      "promote": "n/a",
+      "hold_reason": null,
+      "notes": "Only aggregator pages (citing ERCOT/EIA) and a chamber-of-commerce listing were found for Vesper Energy's Sunscape project in Nueces County; no primary source was readable here, and the ERCOT GIS workbook could not be reached.",
+      "checked_at": "2026-12-04",
+      "method": "web research (EIA-860M file not reachable): federal, state commission, ISO, utility and developer sources"
+    },
+    {
+      "project_id": "eia-68342",
+      "project_type": "bess",
+      "name": "Hop Hill Solar Generation and BESS",
+      "current_status": "planned",
+      "current_capacity_mw": 500,
+      "current_city": "Benton",
+      "current_state": "WA",
+      "current_operator": "HOHI bn, LLC",
+      "current_year_online": 2031,
+      "current_source": "https://www.eia.gov/electricity/data/eia860m/",
+      "verdict": "confirmed",
+      "reason": null,
+      "source_status": "planned; EFSEC application review in progress (land use inconsistency order 2023-11-15; applicant extension request 2025-10-28)",
+      "source_capacity_mw": 500,
+      "source_location": "Benton County, WA (about 11 mi north of Prosser)",
+      "source_developer": "BrightNight, LLC",
+      "source_in_service": null,
+      "source_url": "https://www.efsec.wa.gov/facilities/hop-hill-solar",
+      "source_title": "EFSEC - Hop Hill Solar facility page",
+      "source_date": "2025-10-28",
+      "source_type": "state_puc_filing",
+      "changes_json": "{}",
+      "promote": "n/a",
+      "hold_reason": null,
+      "notes": "Washington EFSEC lists 500 MW solar with up to 500 MW BESS in Benton County, application still in review; matches EIA planned 500 MW. No in-service date in the primary source, so 2031 is unverified.",
+      "checked_at": "2026-12-04",
+      "method": "web research (EIA-860M file not reachable): federal, state commission, ISO, utility and developer sources"
+    },
+    {
+      "project_id": "eia-68353",
+      "project_type": "bess",
+      "name": "La Salle ESS",
+      "current_status": "planned",
+      "current_capacity_mw": 500,
+      "current_city": "LaSalle",
+      "current_state": "TX",
+      "current_operator": "La Salle ESS LLC",
+      "current_year_online": 2029,
+      "current_source": "https://www.eia.gov/electricity/data/eia860m/",
+      "verdict": "could_not_verify",
+      "reason": "no_public_source",
+      "source_status": null,
+      "source_capacity_mw": null,
+      "source_location": null,
+      "source_developer": null,
+      "source_in_service": null,
+      "source_url": null,
+      "source_title": null,
+      "source_date": null,
+      "source_type": null,
+      "changes_json": "{}",
+      "promote": "n/a",
+      "hold_reason": null,
+      "notes": "Only aggregator pages found for La Salle ESS LLC; no developer, county or ERCOT primary document was readable here. Aggregators disagree on its ERCOT queue match and COD (2027 vs EIA 2029).",
+      "checked_at": "2026-12-04",
+      "method": "web research (EIA-860M file not reachable): federal, state commission, ISO, utility and developer sources"
+    },
+    {
+      "project_id": "eia-68317",
+      "project_type": "bess",
+      "name": "Dutchman Solar generation and BESS",
+      "current_status": "planned",
+      "current_capacity_mw": 499,
+      "current_city": "Converse",
+      "current_state": "WY",
+      "current_operator": "DUTC bn, LLC",
+      "current_year_online": 2029,
+      "current_source": "https://www.eia.gov/electricity/data/eia860m/",
+      "verdict": "confirmed",
+      "reason": null,
+      "source_status": "planned; construction delayed to Q3 2027, no offtaker or final interconnection yet; Industrial Siting Council review requested",
+      "source_capacity_mw": null,
+      "source_location": "Converse County, WY (north of Glenrock)",
+      "source_developer": "BrightNight, LLC",
+      "source_in_service": "2029",
+      "source_url": "https://cowboystatedaily.com/2026/08/06/huge-500-mw-solar-project-wants-to-build-natural-gas-power-plant-near-glenrock/",
+      "source_title": "Huge 500-MW Solar Project Wants To Build Natural Gas Power Plant Near Glenrock",
+      "source_date": "2026-08-06",
+      "source_type": "secondary_press",
+      "changes_json": "{}",
+      "promote": "n/a",
+      "hold_reason": null,
+      "notes": "BrightNight's project page lists 499 MW solar + storage in Converse County; Aug 2026 press says construction slipped to Q3 2027 with completion in 2029, matching EIA planned/2029. Battery MW is not stated in any source read.",
+      "checked_at": "2026-12-04",
+      "method": "web research (EIA-860M file not reachable): federal, state commission, ISO, utility and developer sources"
+    },
+    {
+      "project_id": "eia-69060",
+      "project_type": "bess",
+      "name": "Snowflake A Solar and BESS",
+      "current_status": "under_construction",
+      "current_capacity_mw": 475,
+      "current_city": "Navajo",
+      "current_state": "AZ",
+      "current_operator": "Clenera DevCo LLC",
+      "current_year_online": 2027,
+      "current_source": "https://www.eia.gov/electricity/data/eia860m/",
+      "verdict": "confirmed",
+      "reason": null,
+      "source_status": "financial close 2025-11-10 ($1.44bn debt); COD expected 2H 2027",
+      "source_capacity_mw": null,
+      "source_location": "near Holbrook, Navajo County, AZ",
+      "source_developer": "Clenera Holdings (Enlight Renewable Energy); APS 20-year PPA and storage agreement",
+      "source_in_service": "2H 2027",
+      "source_url": "https://www.marketscreener.com/news/clenera-holdings-announces-1-44-billion-debt-financing-for-flagship-snowflake-a-project-in-arizona-ce7d5fd9d98df220",
+      "source_title": "Clenera Holdings announces $1.44 billion debt financing for flagship Snowflake A project in Arizona",
+      "source_date": "2025-11-10",
+      "source_type": "developer_release",
+      "changes_json": "{}",
+      "promote": "n/a",
+      "hold_reason": null,
+      "notes": "Snowflake A is 600 MW solar with 1,900 MWh BESS (consistent with ~475 MW x 4 h), financed Nov 2025 with COD in 2H 2027; matches EIA under_construction/2027. Clenera's project page still says no major on-site activity, so construction progress is uncertain.",
+      "checked_at": "2026-12-04",
+      "method": "web research (EIA-860M file not reachable): federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2026-sr10",
@@ -435,7 +870,7 @@
       "hold_reason": null,
       "notes": "Active in SPP GI active request listing (last updated 12/2/2026) as IA PENDING, 457 MW Battery/Storage near Spearman, TX, COD 12/31/2027.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2020-057",
@@ -464,7 +899,65 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2020-057 Active In Queue, 424.5 MW battery, Finney County, KS, TO WERE, proposed completion 2030-11-30; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
+    },
+    {
+      "project_id": "eia-68759",
+      "project_type": "bess",
+      "name": "Quantum BESS",
+      "current_status": "under_construction",
+      "current_capacity_mw": 422,
+      "current_city": "Haskell",
+      "current_state": "TX",
+      "current_operator": "Intersect USA, LLC",
+      "current_year_online": 2026,
+      "current_source": "https://www.eia.gov/electricity/data/eia860m/",
+      "verdict": "changed",
+      "reason": null,
+      "source_status": "operating; operations began June 2026",
+      "source_capacity_mw": null,
+      "source_location": "Haskell County, TX",
+      "source_developer": "Intersect (acquired by Google, announced Dec 2025)",
+      "source_in_service": "June 2026",
+      "source_url": "https://www.intersect.com/portfolio/quantum",
+      "source_title": "Intersect - Quantum project page",
+      "source_date": null,
+      "source_type": "developer_release",
+      "changes_json": "{\"status\": {\"new\": \"operating\", \"old\": \"under_construction\"}}",
+      "promote": "hold",
+      "hold_reason": "eia- rows are rewritten by the monthly EIA-860M refresh; fix upstream or override",
+      "notes": "Intersect's own Quantum project page (a primary source) says the Haskell County project (640 MW solar, 1.3 GWh storage) has been in operation since June 2026, while EIA still lists Quantum BESS as under construction. The page gives no MW rating or phase split, so 422 MW is unverified.",
+      "checked_at": "2026-12-04",
+      "method": "web research (EIA-860M file not reachable): federal, state commission, ISO, utility and developer sources"
+    },
+    {
+      "project_id": "eia-68761",
+      "project_type": "bess",
+      "name": "Quantum II BESS",
+      "current_status": "under_construction",
+      "current_capacity_mw": 422,
+      "current_city": "Haskell",
+      "current_state": "TX",
+      "current_operator": "Intersect USA, LLC",
+      "current_year_online": 2026,
+      "current_source": "https://www.eia.gov/electricity/data/eia860m/",
+      "verdict": "changed",
+      "reason": null,
+      "source_status": "operating; operations began June 2026",
+      "source_capacity_mw": null,
+      "source_location": "Haskell County, TX",
+      "source_developer": "Intersect (acquired by Google, announced Dec 2025)",
+      "source_in_service": "June 2026",
+      "source_url": "https://www.intersect.com/portfolio/quantum",
+      "source_title": "Intersect - Quantum project page",
+      "source_date": null,
+      "source_type": "developer_release",
+      "changes_json": "{\"status\": {\"new\": \"operating\", \"old\": \"under_construction\"}}",
+      "promote": "hold",
+      "hold_reason": "eia- rows are rewritten by the monthly EIA-860M refresh; fix upstream or override",
+      "notes": "Intersect's Quantum page (primary) says the Haskell County Quantum project has operated since June 2026, disagreeing with EIA's under_construction; the page does not split Quantum I and II, so it is not certain this second phase is online. Its 1.3 GWh total and no MW rating leave the 422 MW per-phase figure unverified.",
+      "checked_at": "2026-12-04",
+      "method": "web research (EIA-860M file not reachable): federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "bess-tehuacana",
@@ -522,7 +1015,7 @@
       "hold_reason": null,
       "notes": "ercotqueue.com (independent tracker built from the ERCOT GIS report) lists McCamey's Castle Battery as Construction, about 410 MW battery, Upton County, TX (ERCOT West), developer Castle Storage, LLC. Project has moved to construction, so status changed from queued. Page shows no COD or as-of date, so year_online not checked.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "bess-manatee",
@@ -554,6 +1047,64 @@
       "method": "web research: federal, state commission, ISO, utility and developer sources"
     },
     {
+      "project_id": "eia-69200",
+      "project_type": "bess",
+      "name": "SAHARA BESS (SOHO BESS)",
+      "current_status": "operating",
+      "current_capacity_mw": 409,
+      "current_city": "Brazoria",
+      "current_state": "TX",
+      "current_operator": "ESTX-PLD-HOUSTON2, LLC",
+      "current_year_online": 2026,
+      "current_source": "https://www.eia.gov/electricity/data/eia860m/",
+      "verdict": "confirmed",
+      "reason": null,
+      "source_status": "under construction as of 2025-10 (ahead of schedule); energization Q1 2026, COD Q2 2026",
+      "source_capacity_mw": 400,
+      "source_location": "Brazoria County, TX (ERCOT)",
+      "source_developer": "Greenflash Infrastructure, L.P. (H.I.G. Capital-backed)",
+      "source_in_service": "Q2 2026",
+      "source_url": "https://www.businesswire.com/news/home/20251007100315/en",
+      "source_title": "Greenflash Infrastructure financing release for Project Soho",
+      "source_date": "2025-10-07",
+      "source_type": "developer_release",
+      "changes_json": "{}",
+      "promote": "n/a",
+      "hold_reason": null,
+      "notes": "Greenflash's release describes Project Soho as a 400 MW / 800 MWh standalone BESS in Brazoria County targeting COD in Q2 2026, consistent with EIA operating 409 MW / 817 MWh in 2026. No primary source read explicitly confirms commercial operation.",
+      "checked_at": "2026-12-04",
+      "method": "web research (EIA-860M file not reachable): federal, state commission, ISO, utility and developer sources"
+    },
+    {
+      "project_id": "eia-64290",
+      "project_type": "bess",
+      "name": "SE Athos II, LLC",
+      "current_status": "under_construction",
+      "current_capacity_mw": 402,
+      "current_city": "Riverside",
+      "current_state": "CA",
+      "current_operator": "SE Athos II, LLC",
+      "current_year_online": 2027,
+      "current_source": "https://www.eia.gov/electricity/data/eia860m/",
+      "verdict": "confirmed",
+      "reason": null,
+      "source_status": "approved by Riverside County; CEC DEBA funding approved 2025-10-08 for a 75 MW portion",
+      "source_capacity_mw": 402.3,
+      "source_location": "Riverside County, CA (near SR 177 and Capp Road, Desert Center)",
+      "source_developer": "SB US Development, LLC / SE U.S. Development LLC (SB Energy)",
+      "source_in_service": null,
+      "source_url": "https://ceqanet.lci.ca.gov/2018021021/11",
+      "source_title": "CEQAnet Notice of Determination - Athos Renewable Energy Project / Distributed Energy Backup Assets Award",
+      "source_date": "2025-10-10",
+      "source_type": "county_or_state_gov",
+      "changes_json": "{}",
+      "promote": "n/a",
+      "hold_reason": null,
+      "notes": "CEC Notice of Determination describes the Athos Storage B BESS as 402.3 MW / four-hour (about 1,609 MWh) at coordinates matching this record, applicant SB Energy affiliate; matches EIA's 402 MW. Construction status and the 2027 in-service year are not confirmed by the sources read.",
+      "checked_at": "2026-12-04",
+      "method": "web research (EIA-860M file not reachable): federal, state commission, ISO, utility and developer sources"
+    },
+    {
       "project_id": "iso-caiso-1783",
       "project_type": "bess",
       "name": "Shoals Energy Storage",
@@ -580,7 +1131,7 @@
       "hold_reason": null,
       "notes": "CAISO public queue report (run 12/03/2026) lists Q1783 SHOALS ENERGY STORAGE as ACTIVE, Storage/Battery, IA Executed, study C13, current on-line date 10/8/2030. The .xlsx source returned binary, so the PDF version of the same report was used.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-caiso-2032",
@@ -609,7 +1160,7 @@
       "hold_reason": null,
       "notes": "CAISO public queue report (run 12/03/2026) lists Q2032 TROLLEY as ACTIVE, Storage/Battery, IA Executed, study C14, current on-line date 2/26/2031. The .xlsx source returned binary, so the PDF version of the same report was used.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2025-sr1",
@@ -638,7 +1189,181 @@
       "hold_reason": null,
       "notes": "Active in SPP GI active request listing (last updated 12/2/2026) as IA FULLY EXECUTED/ON SCHEDULE, 400 MW Battery/Storage near Clinton, MO, COD 3/7/2027.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
+    },
+    {
+      "project_id": "eia-67501",
+      "project_type": "bess",
+      "name": "Green River Energy Center - Hybrid",
+      "current_status": "operating",
+      "current_capacity_mw": 400,
+      "current_city": "Emery",
+      "current_state": "UT",
+      "current_operator": "Green River Energy Center, LLC",
+      "current_year_online": 2026,
+      "current_source": "https://www.eia.gov/electricity/data/eia860m/",
+      "verdict": "confirmed",
+      "reason": null,
+      "source_status": "operating; commercial operation announced 2026-06-25 (commissioning ceremony 2026-06-22)",
+      "source_capacity_mw": 400,
+      "source_location": "Emery County, UT",
+      "source_developer": "rPlus Energies",
+      "source_in_service": "2026",
+      "source_url": "https://www.utahbusiness.com/press-releases/2026/06/25/rplus-energies-announces-commerical-operation-green-river-energy-center-utah/",
+      "source_title": "rPlus Energies announces commercial operation of Green River Energy Center in Utah",
+      "source_date": "2026-06-25",
+      "source_type": "developer_release",
+      "changes_json": "{}",
+      "promote": "n/a",
+      "hold_reason": null,
+      "notes": "rPlus Energies' release announces commercial operation of the 400 MW solar plus 400 MW / 1,600 MWh BESS in Emery County in June 2026; matches EIA exactly.",
+      "checked_at": "2026-12-04",
+      "method": "web research (EIA-860M file not reachable): federal, state commission, ISO, utility and developer sources"
+    },
+    {
+      "project_id": "eia-67680",
+      "project_type": "bess",
+      "name": "Kola Energy Center",
+      "current_status": "operating",
+      "current_capacity_mw": 400,
+      "current_city": "San Joaquin",
+      "current_state": "CA",
+      "current_operator": "Kola Energy Storage, LLC",
+      "current_year_online": 2025,
+      "current_source": "https://www.eia.gov/electricity/data/eia860m/",
+      "verdict": "could_not_verify",
+      "reason": "other: only a 2022 county CEQA notice found; no 2025-2026 primary source on operating status",
+      "source_status": "2022 CEQA Notice of Preparation for a CUP (Phase 1 400 MW of a 700 MW BESS)",
+      "source_capacity_mw": 400,
+      "source_location": "Alameda County, CA (Midway Rd and Patterson Pass Rd, near Tracy; gen-tie to PG&E Tesla substation)",
+      "source_developer": null,
+      "source_in_service": null,
+      "source_url": "https://ceqanet.lci.ca.gov/2022050170/2",
+      "source_title": "CEQAnet - Kola Battery Energy Storage System Project (SCH 2022050170)",
+      "source_date": "2022-05-09",
+      "source_type": "county_or_state_gov",
+      "changes_json": "{}",
+      "promote": "n/a",
+      "hold_reason": null,
+      "notes": "Alameda County's 2022 CEQA notice describes Kola as a 700 MW BESS with a 400 MW Phase 1, matching EIA's 400 MW, but it sits in unincorporated Alameda County, not San Joaquin County as the record's county field says. No primary source read confirms the EIA operating status (Aug 2025) or the 1,800 MWh figure.",
+      "checked_at": "2026-12-04",
+      "method": "web research (EIA-860M file not reachable): federal, state commission, ISO, utility and developer sources"
+    },
+    {
+      "project_id": "eia-67978",
+      "project_type": "bess",
+      "name": "Sierra Solar Hybrid",
+      "current_status": "operating",
+      "current_capacity_mw": 400,
+      "current_city": "Churchill",
+      "current_state": "NV",
+      "current_operator": "Sierra Pacific Power Co",
+      "current_year_online": 2026,
+      "current_source": "https://www.eia.gov/electricity/data/eia860m/",
+      "verdict": "confirmed",
+      "reason": null,
+      "source_status": "battery storage online since March 20, 2026; solar array still under construction (target April 2027 or earlier)",
+      "source_capacity_mw": null,
+      "source_location": "Churchill County, NV",
+      "source_developer": "NV Energy (Sierra Pacific Power Co); contractor Kiewit",
+      "source_in_service": "2026 (battery)",
+      "source_url": "https://www.iesna.com/news-insights/nv-energys-1-5b-churchill-county-solarstorage-project-on-target-for-early-delivery/",
+      "source_title": "NV Energy's $1.5B Churchill County Solar+Storage Project on Target for Early Delivery",
+      "source_date": "2026-06-21",
+      "source_type": "secondary_press",
+      "changes_json": "{}",
+      "promote": "n/a",
+      "hold_reason": null,
+      "notes": "June 2026 coverage says the Sierra Solar 1,600 MWh battery came online March 20, 2026 with the 400 MW solar array due by April 2027; matches EIA operating 400 MW / 1,600 MWh / 2026 for the BESS. Secondary press only; battery MW not stated.",
+      "checked_at": "2026-12-04",
+      "method": "web research (EIA-860M file not reachable): federal, state commission, ISO, utility and developer sources"
+    },
+    {
+      "project_id": "eia-68906",
+      "project_type": "bess",
+      "name": "Pine Forest Solar I",
+      "current_status": "under_construction",
+      "current_capacity_mw": 400,
+      "current_city": "Hopkins",
+      "current_state": "TX",
+      "current_operator": "Pine Forest Solar I, LLC",
+      "current_year_online": 2027,
+      "current_source": "https://www.eia.gov/electricity/data/eia860m/",
+      "verdict": "could_not_verify",
+      "reason": "other: could not match the EIA plant to a public project with confidence",
+      "source_status": "O&M building construction permitted Apr-Aug 2025",
+      "source_capacity_mw": null,
+      "source_location": "Pickton, Hopkins County, TX",
+      "source_developer": "Pine Forest Solar I, LLC (Scottsdale, AZ address)",
+      "source_in_service": null,
+      "source_url": "https://www.tdlr.texas.gov/TABS/Projects/TABS2025015428",
+      "source_title": "TDLR TABS2025015428 - Pine Forest Solar I, LLC O&M Building",
+      "source_date": "2025-04-07",
+      "source_type": "county_or_state_gov",
+      "changes_json": "{}",
+      "promote": "n/a",
+      "hold_reason": null,
+      "notes": "A state TDLR filing confirms Pine Forest Solar I, LLC building an O&M facility in Hopkins County in 2025. Clearway's nearby Pine Forest project (300 MW solar plus a separate 200 MW standalone BESS) came online Feb 2026, but that does not match EIA's 400 MW / 200 MWh BESS under construction for 2027, so neither MW nor status could be verified.",
+      "checked_at": "2026-12-04",
+      "method": "web research (EIA-860M file not reachable): federal, state commission, ISO, utility and developer sources"
+    },
+    {
+      "project_id": "eia-66805",
+      "project_type": "bess",
+      "name": "Lycan Solar Project",
+      "current_status": "planned",
+      "current_capacity_mw": 400,
+      "current_city": "Riverside",
+      "current_state": "CA",
+      "current_operator": "EDF Renewables Development, Inc.",
+      "current_year_online": 2030,
+      "current_source": "https://www.eia.gov/electricity/data/eia860m/",
+      "verdict": "could_not_verify",
+      "reason": "no_public_source",
+      "source_status": null,
+      "source_capacity_mw": null,
+      "source_location": null,
+      "source_developer": null,
+      "source_in_service": null,
+      "source_url": null,
+      "source_title": null,
+      "source_date": null,
+      "source_type": null,
+      "changes_json": "{}",
+      "promote": "n/a",
+      "hold_reason": null,
+      "notes": "Only aggregator pages were found for EDF's Lycan Solar Project in Riverside County; no BLM, county or developer document was located with two searches.",
+      "checked_at": "2026-12-04",
+      "method": "web research (EIA-860M file not reachable): federal, state commission, ISO, utility and developer sources"
+    },
+    {
+      "project_id": "eia-67059",
+      "project_type": "bess",
+      "name": "Iron Belt",
+      "current_status": "planned",
+      "current_capacity_mw": 400,
+      "current_city": "Borden",
+      "current_state": "TX",
+      "current_operator": "Iron Belt Energy Storage Project, LLC",
+      "current_year_online": 2027,
+      "current_source": "https://www.eia.gov/electricity/data/eia860m/",
+      "verdict": "could_not_verify",
+      "reason": "no_public_source",
+      "source_status": null,
+      "source_capacity_mw": null,
+      "source_location": null,
+      "source_developer": null,
+      "source_in_service": null,
+      "source_url": null,
+      "source_title": null,
+      "source_date": null,
+      "source_type": null,
+      "changes_json": "{}",
+      "promote": "n/a",
+      "hold_reason": null,
+      "notes": "Only aggregator pages (ERCOT INR 25INR0208 and EIA mirrors) were found for Iron Belt Energy Storage in Borden County; the ERCOT GIS workbook could not be reached from here.",
+      "checked_at": "2026-12-04",
+      "method": "web research (EIA-860M file not reachable): federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "bess-gemini",
@@ -725,7 +1450,7 @@
       "hold_reason": null,
       "notes": "CAISO public queue report (run 12/03/2026) lists Q1872 ALLEGHENY ENERGY STORAGE as ACTIVE, Storage/Battery, IA Executed, study C14, current on-line date 9/20/2032. The .xlsx source returned binary, so the PDF version of the same report was used.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "bess-ravenswood",
@@ -783,7 +1508,7 @@
       "hold_reason": null,
       "notes": "ercotqueue.com (independent tracker built from the ERCOT GIS report) lists Two Forks BESS as IA, FIS pending, about 310 MW battery, Cooke County, TX (ERCOT North), developer Two Forks LLC. Page shows no COD or as-of date, so year_online not checked.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-ercot-23inr0140",
@@ -812,7 +1537,7 @@
       "hold_reason": null,
       "notes": "ercotqueue.com (independent tracker built from the ERCOT GIS report) lists Seine BESS as IA + FIS complete, about 309 MW battery, Foard County, TX (ERCOT West), developer BRP Seine BESS LLC. Page shows no COD or as-of date, so year_online not checked.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-ercot-25inr0661",
@@ -841,7 +1566,7 @@
       "hold_reason": null,
       "notes": "ercotqueue.com (independent tracker built from the ERCOT GIS report) lists McCrae Energy Storage as IA + FIS complete, about 306 MW battery, Erath County, TX (ERCOT North), developer McCrae Energy Storage, LLC. Page shows no COD or as-of date, so year_online not checked.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-ercot-25inr0375",
@@ -870,7 +1595,7 @@
       "hold_reason": null,
       "notes": "ercotqueue.com (independent tracker built from the ERCOT GIS report) lists NavBoot BESS as IA, FIS pending, about 304 MW battery, Nueces County, TX (ERCOT Coastal), developer Navboot BESS LLC. Page shows no COD or as-of date, so year_online not checked.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-ercot-25inr0460",
@@ -899,7 +1624,7 @@
       "hold_reason": null,
       "notes": "ercotqueue.com (independent tracker built from the ERCOT GIS report) lists Acker BESS as IA, FIS pending, about 301 MW battery, Castro County, TX (ERCOT Panhandle), developer Ogallala BESS LLC. Page shows no COD or as-of date, so year_online not checked.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-ercot-25inr0230",
@@ -928,7 +1653,7 @@
       "hold_reason": null,
       "notes": "ercotqueue.com (independent tracker built from the ERCOT GIS report) lists Great Rock BESS as Construction, about 301 MW battery, Leon County, TX (ERCOT North), developer Great Rock Storage LLC. Project has moved to construction, so status changed from queued. Page shows no COD or as-of date, so year_online not checked.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "bess-rodeo-ranch",
@@ -1073,7 +1798,7 @@
       "hold_reason": null,
       "notes": "CAISO public queue report (run 12/03/2026) lists Q1270 CORBY as ACTIVE, Storage/Battery, IA Executed, study C09, current on-line date 6/1/2027. The .xlsx source returned binary, so the PDF version of the same report was used.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-caiso-1768",
@@ -1102,7 +1827,7 @@
       "hold_reason": null,
       "notes": "CAISO public queue report (run 12/03/2026) lists Q1768 ROADHOUSE STORAGE as ACTIVE, Storage/Battery, IA Executed, study C13, current on-line date 6/12/2027. The .xlsx source returned binary, so the PDF version of the same report was used.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-caiso-1903",
@@ -1131,7 +1856,7 @@
       "hold_reason": null,
       "notes": "CAISO public queue report (run 12/03/2026) lists Q1903 GOLDEN FLATS as ACTIVE, Storage/Battery, IA Executed, study C14, current on-line date 9/1/2031. The .xlsx source returned binary, so the PDF version of the same report was used.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-caiso-1912",
@@ -1160,7 +1885,7 @@
       "hold_reason": null,
       "notes": "CAISO public queue report (run 12/03/2026) lists Q1912 ESPRESSO as ACTIVE, Storage/Battery, IA Executed, study C14, current on-line date 8/18/2031. The .xlsx source returned binary, so the PDF version of the same report was used.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-caiso-2125",
@@ -1189,7 +1914,7 @@
       "hold_reason": null,
       "notes": "Q2125 fell past the truncated part of the CAISO report text; interconnection.fyi (aggregator of CAISO queue data) shows it active, 300 MW battery, proposed completion 2032-05-26. Queue date 2021-04-15. IA status not shown there.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2025-sr16",
@@ -1218,7 +1943,7 @@
       "hold_reason": null,
       "notes": "Active in SPP GI active request listing (last updated 12/2/2026) as IA PENDING, 300 MW Battery/Storage near Oxford, KS, COD 12/21/2026.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2024-sr15",
@@ -1247,7 +1972,7 @@
       "hold_reason": null,
       "notes": "Active in SPP GI active request listing (last updated 12/2/2026) as IA FULLY EXECUTED/ON SCHEDULE, 300 MW Battery/Storage near Yoakum, TX, COD 6/1/2028.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2022-139",
@@ -1276,7 +2001,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2022-139 Active In Queue, 300 MW battery, Harrison County, TX, TO AEP, proposed completion 2030-12-31; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2021-006",
@@ -1305,7 +2030,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2021-006 Active In Queue, 300 MW battery, Labette County, KS, TO WERE, proposed completion 2029-07-15; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2025-sr28",
@@ -1334,7 +2059,7 @@
       "hold_reason": null,
       "notes": "Active in SPP GI active request listing (last updated 12/2/2026) as IA PENDING, 263.13 MW Battery/Storage near Balko, OK, COD 11/22/2027.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2026-sr11",
@@ -1363,7 +2088,7 @@
       "hold_reason": null,
       "notes": "Active in SPP GI active request listing (last updated 12/2/2026) as IA PENDING, 258 MW Battery/Storage near Mill Creek, OK, COD 10/1/2028.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2021-029",
@@ -1392,7 +2117,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2021-029 Suspended, 253.8 MW battery, Linn County, KS, TO KCPL, proposed completion 2029-12-31; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2026-sr9",
@@ -1421,7 +2146,7 @@
       "hold_reason": null,
       "notes": "Active in SPP GI active request listing (last updated 12/2/2026) as IA PENDING, 252 MW Battery/Storage near Wright, KS, COD 12/1/2027.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "bess-sierra-estrella",
@@ -1653,7 +2378,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2021-043 Active In Queue, 250 MW battery, Lancaster County, NE, TO LES, proposed completion 2030-05-31; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-eras-2025-027",
@@ -1682,7 +2407,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows ERAS-2025-027 Active In Queue, 250 MW battery, Yoakum County, TX, TO SPS, proposed completion 2028-05-31; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "bess-mccoy",
@@ -1740,7 +2465,7 @@
       "hold_reason": null,
       "notes": "Active in SPP GI active request listing (last updated 12/2/2026) as IA FULLY EXECUTED/ON SCHEDULE, 219.96 MW Battery/Storage near Morrison, OK, COD 12/28/2026.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2025-sr30",
@@ -1769,7 +2494,7 @@
       "hold_reason": null,
       "notes": "Active in SPP GI active request listing (last updated 12/2/2026) as IA PENDING, 209 MW Battery/Storage near Oakwood, OK, COD 12/5/2027.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2026-sr13",
@@ -1798,7 +2523,7 @@
       "hold_reason": null,
       "notes": "Active in SPP GI active request listing (last updated 12/2/2026) as IA PENDING, 208 MW Battery/Storage near Gruver, TX, COD 4/28/2027.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2026-sr17",
@@ -1827,7 +2552,7 @@
       "hold_reason": null,
       "notes": "Active in SPP GI active request listing (last updated 12/2/2026) as IA PENDING, 204.3 MW Battery/Storage near Savonburg, KS, COD 12/31/2029.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2020-090",
@@ -1856,7 +2581,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2020-090 Active In Queue, 204.3 MW battery, Bourbon County, KS, TO NEETSW, proposed completion 2028-12-31; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2017-227",
@@ -1885,7 +2610,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2017-227 Active, 201.6 MW battery, Sedgwick County, KS, TO WERE, proposed completion 2030-05-15; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "bess-soda-mountain",
@@ -2436,7 +3161,7 @@
       "hold_reason": null,
       "notes": "Active in SPP GI active request listing (last updated 12/2/2026) as IA FULLY EXECUTED/ON SCHEDULE, 200 MW Battery/Storage near Logan County, CO, COD 9/30/2027.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2026-sr15",
@@ -2465,7 +3190,7 @@
       "hold_reason": null,
       "notes": "Active in SPP GI active request listing (last updated 12/2/2026) as IA PENDING, 200 MW Battery/Storage near Balko, OK, COD 2/14/2029.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2025-sr6",
@@ -2494,7 +3219,7 @@
       "hold_reason": null,
       "notes": "Active in SPP GI active request listing (last updated 12/2/2026) as IA FULLY EXECUTED/ON SCHEDULE, 200 MW Battery/Storage near Minco, OK, COD 11/30/2027.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2025-sr17",
@@ -2523,7 +3248,7 @@
       "hold_reason": null,
       "notes": "Active in SPP GI active request listing (last updated 12/2/2026) as IA FULLY EXECUTED/ON SCHEDULE, 200 MW Battery/Storage near Duncan, OK, COD 5/1/2027.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2024-sr6",
@@ -2552,7 +3277,7 @@
       "hold_reason": null,
       "notes": "Active in SPP GI active request listing (last updated 12/2/2026) as IA FULLY EXECUTED/ON SCHEDULE, 200 MW Battery/Storage near Johnston County, OK, COD 12/31/2027.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2023-sr8",
@@ -2581,7 +3306,7 @@
       "hold_reason": null,
       "notes": "Active in SPP GI active request listing (last updated 12/2/2026) as IA FULLY EXECUTED/ON SCHEDULE, 200 MW Battery/Storage near Gruver, TX; ISD 6/1/2026. Listed date has passed but the request is not marked in commercial operation.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2023-037",
@@ -2610,7 +3335,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2023-037 Active In Queue, 200 MW battery, Wyandotte County, KS, TO KACY, proposed completion 2029-08-30; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2023-033",
@@ -2639,7 +3364,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2023-033 Active In Queue, 200 MW battery, Clay County, MO, TO WERE, proposed completion 2029-12-01; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2022-155",
@@ -2668,7 +3393,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2022-155 Active In Queue, 200 MW battery, Oklahoma County, OK, TO OGE, proposed completion 2029-05-01; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2022-144",
@@ -2697,7 +3422,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2022-144 Suspended, 200 MW battery, Jackson County, MO, TO KCPL, proposed completion 2030-12-31; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2022-143",
@@ -2726,7 +3451,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2022-143 Active In Queue, 200 MW battery, Marshall County, OK, TO OGE, proposed completion 2028-11-15; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2022-142",
@@ -2755,7 +3480,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2022-142 Active In Queue, 200 MW battery, Clay County, MO, TO KCPL, proposed completion 2030-12-31; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2022-130",
@@ -2784,7 +3509,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2022-130 Active In Queue, 200 MW battery, Sebastian County, AR, TO OGE, proposed completion 2030-12-31; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2022-024",
@@ -2813,7 +3538,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2022-024 Active In Queue, 200 MW battery, Bourbon County, KS, TO WERE, proposed completion 2029-09-30; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2021-040",
@@ -2842,7 +3567,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2021-040 Active In Queue, 200 MW battery, Cass County, NE, TO OPPD, proposed completion 2029-11-30; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2021-038",
@@ -2871,7 +3596,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2021-038 Active In Queue, 200 MW battery, Titus County, TX, TO AEP, proposed completion 2029-05-01; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2020-081",
@@ -2900,7 +3625,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2020-081 Active In Queue, 200 MW battery, Rusk County, TX, TO AEP, proposed completion 2028-12-01; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2020-060",
@@ -2929,7 +3654,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2020-060 Active In Queue, 200 MW battery, Lubbock County, TX, TO SPS, proposed completion 2031-06-01; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2018-033",
@@ -2958,7 +3683,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2018-033 Active In Queue, 200 MW battery, Cass County, NE, TO OPPD, proposed completion 2031-08-31; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2018-028",
@@ -2987,7 +3712,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2018-028 Active In Queue, 200 MW battery, Tulsa County, OK, TO AEP, proposed completion 2028-11-30; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2018-025",
@@ -3016,7 +3741,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2018-025 Suspended; differences: year_online 2030 vs 2028 (proposed completion 2028-11-30); queue status IA FULLY EXECUTED/ON SCHEDULE vs 'Suspended'. Not marked changed because the aggregator's data date is unknown.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "bess-kapolei",
@@ -3074,7 +3799,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2022-136 Active In Queue; differences: year_online 2029 vs 2030 (proposed completion 2030-12-31). Not marked changed because the aggregator's data date is unknown.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2019-065",
@@ -3103,7 +3828,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2019-065 Suspended, 180 MW battery, Smith County, TX, TO AEP, proposed completion 2028-11-01; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2024-sr5",
@@ -3132,7 +3857,7 @@
       "hold_reason": null,
       "notes": "Active in SPP GI active request listing (last updated 12/2/2026) as IA FULLY EXECUTED/ON SCHEDULE, 176.9 MW Battery/Storage near Drumright, OK, COD 6/1/2026. Listed date has passed but the request is not marked in commercial operation.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "bess-cranberry-point",
@@ -3190,7 +3915,7 @@
       "hold_reason": null,
       "notes": "Active in SPP GI active request listing (last updated 12/2/2026) as IA PENDING, 170 MW Battery/Storage near Meadow Grove, NE, COD 12/31/2026.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2023-sr4",
@@ -3219,7 +3944,7 @@
       "hold_reason": null,
       "notes": "Active in SPP GI active request listing (last updated 12/2/2026) as IA FULLY EXECUTED/ON SCHEDULE, 170 MW Battery/Storage near Burke, ND; ISD 12/18/2026.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-eras-2025-029",
@@ -3248,7 +3973,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows ERAS-2025-029 Active In Queue, 170 MW battery, Wyandotte County, KS, TO KACY, proposed completion 2027-03-01; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2026-sr2",
@@ -3277,7 +4002,7 @@
       "hold_reason": null,
       "notes": "Active in SPP GI active request listing (last updated 12/2/2026) as IA PENDING, 165.6 MW Battery/Storage near Cimmaron, KS, COD 12/1/2027.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2026-sr14",
@@ -3306,7 +4031,7 @@
       "hold_reason": null,
       "notes": "Active in SPP GI active request listing (last updated 12/2/2026) as IA PENDING, 158 MW Battery/Storage near Panhandle, TX, COD 12/29/2028.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "bess-arevon-eland-2-arevon",
@@ -3364,7 +4089,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2017-221 Active In Queue, 152 MW battery, Sedgwick County, KS, TO WERE, proposed completion 2026-12-31; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2018-072",
@@ -3393,7 +4118,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2018-072 Active In Queue, 151 MW battery, Kay County, OK, TO OGE, proposed completion 2027-12-31; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2018-071",
@@ -3422,7 +4147,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2018-071 Active In Queue, 151 MW battery, Kay County, OK, TO OGE, proposed completion 2027-12-31; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "bess-sosa",
@@ -3857,7 +4582,7 @@
       "hold_reason": null,
       "notes": "Active in SPP GI active request listing (last updated 12/2/2026) as IA PENDING, 150 MW Battery/Storage near South Heart, ND, COD 12/31/2028.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2026-sr6",
@@ -3886,7 +4611,7 @@
       "hold_reason": null,
       "notes": "Active in SPP GI active request listing (last updated 12/2/2026) as IA PENDING, 150 MW Battery/Storage near South Heart, ND, COD 12/31/2028.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2025-sr4",
@@ -3915,7 +4640,7 @@
       "hold_reason": null,
       "notes": "Active in SPP GI active request listing (last updated 12/2/2026) as IA FULLY EXECUTED/ON SCHEDULE, 150 MW Battery/Storage near Kinsley, KS, COD 12/1/2028.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2025-sr3",
@@ -3944,7 +4669,7 @@
       "hold_reason": null,
       "notes": "Active in SPP GI active request listing (last updated 12/2/2026) as IA FULLY EXECUTED/ON SCHEDULE, 150 MW Battery/Storage near Minneola, KS, COD 3/31/2030.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2024-sr9",
@@ -3973,7 +4698,7 @@
       "hold_reason": null,
       "notes": "Active in SPP GI active request listing (last updated 12/2/2026) as IA FULLY EXECUTED/ON SCHEDULE, 150 MW Battery/Storage near Beaver County, OK, COD 12/31/2028.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2023-171",
@@ -4002,7 +4727,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2023-171 Active In Queue; differences: year_online 2031 vs 2028 (proposed completion 2028-06-01). Not marked changed because the aggregator's data date is unknown.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2023-170",
@@ -4031,7 +4756,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2023-170 Active In Queue, 150 MW battery, Chariton County, MO, TO WERE, proposed completion 2028-06-01; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2023-057",
@@ -4060,7 +4785,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2023-057 Active In Queue, 150 MW battery, Pawnee County, OK, TO GRDA, proposed completion 2028-05-31; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2022-238",
@@ -4089,7 +4814,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2022-238 Suspended, 150 MW battery, Pottawatomie County, OK, TO OGE, proposed completion 2029-12-31; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2022-235",
@@ -4118,7 +4843,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2022-235 Active In Queue, 150 MW battery, Canadian County, OK, TO WFEC, proposed completion 2029-07-31; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2022-017",
@@ -4147,7 +4872,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2022-017 Active In Queue, 150 MW battery, Woodward County, OK, TO OGE, proposed completion 2028-12-31; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2021-103",
@@ -4176,7 +4901,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2021-103 Active In Queue, 150 MW battery, Johnson County, KS, TO WERE, proposed completion 2030-03-31; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-eras-2025-036",
@@ -4205,7 +4930,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows ERAS-2025-036 Active In Queue, 140 MW battery, Potter County, TX, TO SPS, proposed completion 2029-12-31; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2023-sr7",
@@ -4234,7 +4959,7 @@
       "hold_reason": null,
       "notes": "Active in SPP GI active request listing (last updated 12/2/2026) as IA FULLY EXECUTED/ON SCHEDULE, 135 MW Battery/Storage near Wayne Co, NE; ISD 11/1/2027.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-24-03011",
@@ -4263,7 +4988,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows 24-03011 Active In Queue, 130 MW battery, Larimer County, CO, TO PRPA, proposed completion 2028-01-01; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "bess-big-beau",
@@ -4321,7 +5046,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2017-196 Active In Queue, 128 MW battery, Johnson County, KS, TO KCPL, proposed completion 2030-12-01; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-21-11157",
@@ -4350,7 +5075,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows 21-11157 Active In Queue, 125 MW battery, Larimer County, CO, TO PRPA, proposed completion 2026-12-01; matches the record. Proposed completion date has passed but the request is still listed active, not in service.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2023-sr20",
@@ -4379,7 +5104,7 @@
       "hold_reason": null,
       "notes": "Active in SPP GI active request listing (last updated 12/2/2026) as IA PENDING, 120 MW Battery/Storage near Custer/Washita, OK; ISD 6/1/2025. Listed date has passed but the request is not marked in commercial operation.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2023-sr12",
@@ -4408,7 +5133,7 @@
       "hold_reason": null,
       "notes": "Active in SPP GI active request listing (last updated 12/2/2026) as IA FULLY EXECUTED/ON SCHEDULE, 120 MW Battery/Storage near Whiteface, TX; ISD 9/30/2025. Listed date has passed but the request is not marked in commercial operation.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2025-sr7",
@@ -4437,7 +5162,7 @@
       "hold_reason": null,
       "notes": "Active in SPP GI active request listing (last updated 12/2/2026) as IA FULLY EXECUTED/ON SCHEDULE, 102 MW Battery/Storage near Fort Gibson, OK, COD 7/31/2027.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2023-sr27",
@@ -4466,7 +5191,7 @@
       "hold_reason": null,
       "notes": "Active in SPP GI active request listing (last updated 12/2/2026) as IA FULLY EXECUTED/ON SCHEDULE, 101.5 MW Battery/Storage near Mayes County, OK; ISD 12/1/2021, COD 6/1/2028.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "bess-saticoy",
@@ -4901,7 +5626,7 @@
       "hold_reason": null,
       "notes": "Active in SPP GI active request listing (last updated 12/2/2026) as IA FULLY EXECUTED/ON SCHEDULE, 100 MW Battery/Storage near Montrose County, CO; ISD 5/3/2027.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2026-sr1",
@@ -4930,7 +5655,7 @@
       "hold_reason": null,
       "notes": "Active in SPP GI active request listing (last updated 12/2/2026) as IA PENDING, 100 MW Battery/Storage near Garden Plain, KS, COD 12/1/2026. Listed date has passed but the request is not marked in commercial operation.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2024-sr16",
@@ -4959,7 +5684,7 @@
       "hold_reason": null,
       "notes": "Active in SPP GI active request listing (last updated 12/2/2026) as IA PENDING, 100 MW Battery/Storage near Oologah, OK, COD 12/31/2026.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2023-061",
@@ -4988,7 +5713,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2023-061 Active In Queue, 100 MW battery, Jasper County, MO, TO SWPA, proposed completion 2029-12-31; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2023-055",
@@ -5017,7 +5742,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2023-055 Active In Queue, 100 MW battery, Mayes County, OK, TO GRDA, proposed completion 2029-06-01; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2022-156",
@@ -5046,7 +5771,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2022-156 Active In Queue, 100 MW battery, Creek County, OK, TO GRDA, proposed completion 2029-06-01; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2022-154",
@@ -5075,7 +5800,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2022-154 Active In Queue, 100 MW battery, Cleveland County, OK, TO WFEC, proposed completion 2029-09-19; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2022-102",
@@ -5104,7 +5829,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2022-102 Active In Queue, 100 MW battery, Clay County, MO, TO KCPL, proposed completion 2027-01-01; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2022-012",
@@ -5133,7 +5858,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2022-012 Active In Queue, 100 MW battery, Woodward County, OK, TO OGE, proposed completion 2028-12-31; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2021-088",
@@ -5162,7 +5887,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2021-088 Active In Queue, 100 MW battery, Cleveland County, OK, TO OGE, proposed completion 2028-08-31; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2021-041",
@@ -5191,7 +5916,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2021-041 Active In Queue, 100 MW battery, Canadian County, OK, TO OGE, proposed completion 2027-12-16; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2021-039",
@@ -5220,7 +5945,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2021-039 Active In Queue, 100 MW battery, Douglas County, NE, TO OPPD, proposed completion 2030-05-31; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2021-001",
@@ -5249,7 +5974,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2021-001 Active In Queue, 100 MW battery, Bryan County, OK, TO OGE, proposed completion 2029-12-01; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2020-sr2",
@@ -5278,7 +6003,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2020-SR2 Active In Queue, 100 MW battery, Johnston County, OK, TO OGE, proposed completion 2026-03-31; matches the record. Proposed completion date has passed but the request is still listed active, not in service.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2019-002",
@@ -5307,7 +6032,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2019-002 Active In Queue, 100 MW battery, Mayes County, OK, TO GRDA, proposed completion 2027-11-30; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2018-037",
@@ -5336,7 +6061,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2018-037 Active In Queue, 100 MW battery, Douglas County, NE, TO OPPD, proposed completion 2032-05-31; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2018-029",
@@ -5365,7 +6090,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2018-029 Active In Queue, 100 MW battery, Oklahoma County, OK, TO OGE, proposed completion 2028-05-31; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2018-027",
@@ -5394,7 +6119,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2018-027 Active In Queue, 100 MW battery, Tulsa County, OK, TO AEP, proposed completion 2028-05-31; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2018-026",
@@ -5423,7 +6148,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2018-026 Active In Queue, 100 MW battery, Canadian County, OK, TO OGE, proposed completion 2026-05-31; matches the record. Proposed completion date has passed but the request is still listed active, not in service.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2018-024",
@@ -5452,7 +6177,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2018-024 Active In Queue, 100 MW battery, Muskogee County, OK, TO OGE, proposed completion 2028-12-31; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "bess-esvolta-hawkeye",
@@ -5510,7 +6235,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2018-108 Active In Queue, 95 MW battery, Barber County, KS, TO ITCGP, proposed completion 2028-12-01; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "bess-form-energy-wv",
@@ -5597,7 +6322,7 @@
       "hold_reason": null,
       "notes": "Active in SPP GI active request listing (last updated 12/2/2026) as IA FULLY EXECUTED/ON SCHEDULE, 85 MW Battery/Storage near Seiling, OK; ISD 6/1/2026. Listed date has passed but the request is not marked in commercial operation.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "bess-convergent-hudson",
@@ -5640,22 +6365,22 @@
       "current_year_online": null,
       "current_source": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF24-408-000",
       "verdict": "could_not_verify",
-      "reason": "other: eLibrary page needs JavaScript",
+      "reason": "no_public_source",
       "source_status": null,
       "source_capacity_mw": null,
       "source_location": null,
       "source_developer": null,
       "source_in_service": null,
-      "source_url": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF24-408-000",
-      "source_title": "eLibrary",
+      "source_url": null,
+      "source_title": null,
       "source_date": null,
-      "source_type": "ferc",
+      "source_type": null,
       "changes_json": "{}",
       "promote": "n/a",
       "hold_reason": null,
-      "notes": "FERC eLibrary docket sheet returned only the JavaScript app shell (title 'eLibrary', no filings), so the Form 556 filing could not be read.",
+      "notes": "No EIA-860M, Utah PSC or press record found for RC Solar Energy LLC. The only Carbon County solar plant in EIA data is Graphite Solar I (80 MW, operating since 2022, Greenbacker), north of Wellington; any link between it and RC Solar is unproven.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "web research (FERC eLibrary not readable): federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2024-sr10",
@@ -5684,7 +6409,7 @@
       "hold_reason": null,
       "notes": "Active in SPP GI active request listing (last updated 12/2/2026) as IA FULLY EXECUTED/ON SCHEDULE, 80 MW Battery/Storage near Lancaster County, NE, COD 11/1/2027.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gi-siss-2025-04",
@@ -5713,7 +6438,7 @@
       "hold_reason": null,
       "notes": "Active in SPP GI active request listing (last updated 12/2/2026) as IA FULLY EXECUTED/ON SCHEDULE, 79 MW Battery/Storage near Kit Carson County, CO, COD 9/30/2027.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "bess-babcock",
@@ -5814,22 +6539,22 @@
       "current_year_online": null,
       "current_source": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF22-1134-001",
       "verdict": "could_not_verify",
-      "reason": "other: eLibrary page needs JavaScript",
+      "reason": "no_public_source",
       "source_status": null,
       "source_capacity_mw": null,
       "source_location": null,
       "source_developer": null,
       "source_in_service": null,
-      "source_url": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF22-1134-001",
-      "source_title": "eLibrary",
+      "source_url": null,
+      "source_title": null,
       "source_date": null,
-      "source_type": "ferc",
+      "source_type": null,
       "changes_json": "{}",
       "promote": "n/a",
       "hold_reason": null,
-      "notes": "FERC eLibrary docket sheet returned only the JavaScript app shell (title 'eLibrary', no filings), so the Form 556 filing could not be read.",
+      "notes": "No county SUP, Arizona Corporation Commission or developer record found for Thelonious Solar LLC, and EIA-860M data for Navajo County lists no plant by this name. The name pattern (Herbie, Herard) suggests Korsail Energy, but that is unconfirmed.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "web research (FERC eLibrary not readable): federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2025-sr29",
@@ -5858,7 +6583,7 @@
       "hold_reason": null,
       "notes": "Active in SPP GI active request listing (last updated 12/2/2026) as IA FULLY EXECUTED/ON SCHEDULE, 74.99 MW Battery/Storage near Hobbs, NM, COD 3/1/2027.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2021-052",
@@ -5887,7 +6612,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2021-052 Active In Queue, 75 MW battery, Muskogee County, OK, TO OGE, proposed completion 2031-06-15; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2021-048",
@@ -5916,7 +6641,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2021-048 Active In Queue, 75 MW battery, Lancaster County, NE, TO LES, proposed completion 2029-09-01; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2023-161",
@@ -5945,7 +6670,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2023-161 Active In Queue, 74.9 MW battery, Blaine County, OK, TO OGE, proposed completion 2027-10-02; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2021-019",
@@ -5974,7 +6699,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2021-019 Active In Queue, 74.9 MW battery, Noble County, OK, TO OGE, proposed completion 2028-12-31; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2018-011",
@@ -6003,7 +6728,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2018-011 Active In Queue, 74.1 MW battery, Kingfisher County, OK, TO WFEC, proposed completion 2027-12-31; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2024-sr3",
@@ -6032,7 +6757,7 @@
       "hold_reason": null,
       "notes": "Active in SPP GI active request listing (last updated 12/2/2026) as IA FULLY EXECUTED/ON SCHEDULE, 72.5 MW Battery/Storage near Lincoln County, OK, COD 5/1/2026. Listed date has passed but the request is not marked in commercial operation.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2024-sr2",
@@ -6061,7 +6786,7 @@
       "hold_reason": null,
       "notes": "Active in SPP GI active request listing (last updated 12/2/2026) as IA FULLY EXECUTED/ON SCHEDULE, 72.5 MW Battery/Storage near Franklin County, AR, COD 3/1/2027.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2023-sr25",
@@ -6090,7 +6815,7 @@
       "hold_reason": null,
       "notes": "Active in SPP GI active request listing (last updated 12/2/2026) as IA FULLY EXECUTED/ON SCHEDULE, 72.5 MW Battery/Storage near Mayes County, OK; ISD 12/1/2021, COD 12/31/2028.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2024-sr8",
@@ -6119,7 +6844,7 @@
       "hold_reason": null,
       "notes": "Active in SPP GI active request listing (last updated 12/2/2026) as IA FULLY EXECUTED/ON SCHEDULE, 70 MW Battery/Storage near Greely County, NE, COD 12/31/2026.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2018-052",
@@ -6148,7 +6873,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2018-052 Active In Queue, 70 MW battery, Lea County, NM, TO SPS, proposed completion 2027-12-31; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "bess-georgia-power-mossy",
@@ -6191,22 +6916,22 @@
       "current_year_online": null,
       "current_source": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF23-579-004",
       "verdict": "could_not_verify",
-      "reason": "other: eLibrary page needs JavaScript",
+      "reason": "no_public_source",
       "source_status": null,
       "source_capacity_mw": null,
       "source_location": null,
       "source_developer": null,
       "source_in_service": null,
-      "source_url": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF23-579-004",
-      "source_title": "eLibrary",
+      "source_url": null,
+      "source_title": null,
       "source_date": null,
-      "source_type": "ferc",
+      "source_type": null,
       "changes_json": "{}",
       "promote": "n/a",
       "hold_reason": null,
-      "notes": "FERC eLibrary docket sheet returned only the JavaScript app shell (title 'eLibrary', no filings), so the Form 556 filing could not be read.",
+      "notes": "No Mohave County, utility or developer record found for Erimos 2 Solar or reNRG AZ 1 LLC, and EIA-860M data for Mohave County lists no plant by this name (only Sierra Solar, 25 MW, and Mohave Energy Park are planned there).",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "web research (FERC eLibrary not readable): federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "bess-onyx-massachusetts",
@@ -6248,23 +6973,23 @@
       "current_operator": "Black Tulip Energy, LLC",
       "current_year_online": null,
       "current_source": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF25-355-000",
-      "verdict": "could_not_verify",
-      "reason": "other: eLibrary page needs JavaScript",
-      "source_status": null,
-      "source_capacity_mw": null,
-      "source_location": null,
-      "source_developer": null,
-      "source_in_service": null,
-      "source_url": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF25-355-000",
-      "source_title": "eLibrary",
-      "source_date": null,
-      "source_type": "ferc",
-      "changes_json": "{}",
-      "promote": "n/a",
-      "hold_reason": null,
-      "notes": "FERC eLibrary docket sheet returned only the JavaScript app shell (title 'eLibrary', no filings), so the Form 556 filing could not be read.",
+      "verdict": "changed",
+      "reason": null,
+      "source_status": "withdrawn (PJM queue AH1-462, customer-initiated withdrawal 2025-02-12)",
+      "source_capacity_mw": 60,
+      "source_location": "Cambria County, PA; POI Rachel Hill 115 kV (Penelec)",
+      "source_developer": "Black Tulip Energy, LLC",
+      "source_in_service": "2024-12-31 (proposed, before withdrawal)",
+      "source_url": "https://www.interconnection.fyi/project/pjm-ah1-462",
+      "source_title": "Black Tulip Storage (AH1-462), PJM Interconnection Queue",
+      "source_date": "2025-02-12",
+      "source_type": "secondary_press",
+      "changes_json": "{\"status\": {\"new\": \"cancelled\", \"old\": \"planned\"}}",
+      "promote": "hold",
+      "hold_reason": "status value not in dataset vocabulary",
+      "notes": "Interconnection.fyi page reproducing the PJM queue shows Black Tulip Storage AH1-462 (60 MW battery, storage MW, no solar listed) withdrawn by the customer on 2025-02-12; no active PJM Cycle 1 entry under this name in Cambria County. Primary PJM queue not readable here, so treat cancellation as likely but confirm against PJM.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "web research (FERC eLibrary not readable): federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "bess-cypress-wickapogue",
@@ -6438,7 +7163,7 @@
       "hold_reason": null,
       "notes": "Active in SPP GI active request listing (last updated 12/2/2026) as IA FULLY EXECUTED/ON SCHEDULE, 50 MW Battery/Storage near Montrose County, CO, COD 11/30/2027.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2025-sr32",
@@ -6467,7 +7192,7 @@
       "hold_reason": null,
       "notes": "Active in SPP GI active request listing (last updated 12/2/2026) as IA PENDING, 50 MW Battery/Storage near Roswell, NM, COD 12/31/2026.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2025-sr27",
@@ -6496,7 +7221,7 @@
       "hold_reason": null,
       "notes": "Active in SPP GI active request listing (last updated 12/2/2026) as IA PENDING, 50 MW Battery/Storage near Roswell, NM, COD 12/31/2026.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2024-sr17",
@@ -6525,7 +7250,7 @@
       "hold_reason": null,
       "notes": "Active in SPP GI active request listing (last updated 12/2/2026) as IA FULLY EXECUTED/ON SCHEDULE, 50 MW Battery/Storage near Kay, OK, COD 5/1/2027.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2023-206",
@@ -6554,7 +7279,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2023-206 Active In Queue, 50 MW battery, Sebastian County, AR, TO OGE, proposed completion 2028-12-31; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2021-042",
@@ -6583,7 +7308,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2021-042 Active In Queue, 50 MW battery, Jackson County, MO, TO INDN, proposed completion 2028-05-31; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2019-068",
@@ -6612,7 +7337,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2019-068 Suspended, 50 MW battery, Barton County, KS, TO SUNC, proposed completion 2029-08-31; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2019-063",
@@ -6641,7 +7366,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2019-063 Active In Queue, 50 MW battery, Ford County, KS, TO ITCGP, proposed completion 2028-07-21; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2019-053",
@@ -6670,7 +7395,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2019-053 Active In Queue, 50 MW battery, Edwards County, KS, TO SUNC, proposed completion 2028-12-01; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2018-031",
@@ -6699,7 +7424,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2018-031 Active In Queue, 50 MW battery, Jackson County, MO, TO INDN, proposed completion 2028-05-31; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2025-sr5",
@@ -6728,7 +7453,7 @@
       "hold_reason": null,
       "notes": "Active in SPP GI active request listing (last updated 12/2/2026) as IA PENDING, 40 MW Battery/Storage near Lancaster County, NE, COD 11/20/2026. Listed date has passed but the request is not marked in commercial operation.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "bess-ferc-qf24-325-000",
@@ -6742,22 +7467,22 @@
       "current_year_online": null,
       "current_source": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF24-325-000",
       "verdict": "could_not_verify",
-      "reason": "other: eLibrary page needs JavaScript",
+      "reason": "no_public_source",
       "source_status": null,
       "source_capacity_mw": null,
       "source_location": null,
       "source_developer": null,
       "source_in_service": null,
-      "source_url": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF24-325-000",
-      "source_title": "eLibrary",
+      "source_url": null,
+      "source_title": null,
       "source_date": null,
-      "source_type": "ferc",
+      "source_type": null,
       "changes_json": "{}",
       "promote": "n/a",
       "hold_reason": null,
-      "notes": "FERC eLibrary docket sheet returned only the JavaScript app shell (title 'eLibrary', no filings), so the Form 556 filing could not be read.",
+      "notes": "No El Paso Electric, NM PRC, county or developer record found for Mesquite PV I, LLC; EIA-860M data for Dona Ana County lists no Mesquite plant (the only planned plant there is USS Jornada Solar, 5 MW).",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "web research (FERC eLibrary not readable): federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "bess-notrees",
@@ -6829,22 +7554,22 @@
       "current_year_online": null,
       "current_source": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF25-1313-000",
       "verdict": "could_not_verify",
-      "reason": "other: eLibrary page needs JavaScript",
-      "source_status": null,
-      "source_capacity_mw": null,
-      "source_location": null,
-      "source_developer": null,
+      "reason": "other: project confirmed as planned (80 MW solar CPCN application) but storage MW not stated in any readable source",
+      "source_status": "planned; NCUC CPCN application filed 2026-02-23 (Docket SP-79937, Sub 0)",
+      "source_capacity_mw": 80,
+      "source_location": "Beaufort County, NC (35.498 N, 77.147 W)",
+      "source_developer": "Wild Horse Energy Center, LLC",
       "source_in_service": null,
-      "source_url": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF25-1313-000",
-      "source_title": "eLibrary",
-      "source_date": null,
-      "source_type": "ferc",
+      "source_url": "https://marketplace.thewashingtondailynews.com/AdHunter/washingtondailynews/Home/Ad/2111895",
+      "source_title": "Public Notice, NCUC Docket No. SP-79937, Sub 0, Wild Horse Energy Center, LLC",
+      "source_date": "2026-03-18",
+      "source_type": "state_puc_filing",
       "changes_json": "{}",
       "promote": "n/a",
       "hold_reason": null,
-      "notes": "FERC eLibrary docket sheet returned only the JavaScript app shell (title 'eLibrary', no filings), so the Form 556 filing could not be read.",
+      "notes": "NCUC-ordered public notice (Washington Daily News, March-April 2026) says Wild Horse Energy Center, LLC applied 2026-02-23 for a CPCN for an 80 MW solar facility (solar MW) in Beaufort County selling to Duke Energy Progress; it does not mention battery storage, so the 32 MW / 128 MWh BESS is unconfirmed. Location and planned status match.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "web research (FERC eLibrary not readable): federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "bess-ferc-qf24-8-000",
@@ -6857,23 +7582,23 @@
       "current_operator": "Lightwood Power, LLC",
       "current_year_online": null,
       "current_source": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF24-8-000",
-      "verdict": "could_not_verify",
-      "reason": "other: eLibrary page needs JavaScript",
-      "source_status": null,
-      "source_capacity_mw": null,
-      "source_location": null,
-      "source_developer": null,
-      "source_in_service": null,
-      "source_url": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF24-8-000",
-      "source_title": "eLibrary",
+      "verdict": "confirmed",
+      "reason": null,
+      "source_status": "in development (earliest construction 2028)",
+      "source_capacity_mw": 80,
+      "source_location": "Richmond County, NC; new substation on the Fort Bragg-Richmond 230 kV line",
+      "source_developer": "Recurrent Energy (Canadian Solar)",
+      "source_in_service": "2029 (targeted)",
+      "source_url": "https://recurrentenergy.com/?p=19189",
+      "source_title": "Lightwood Power - Recurrent Energy",
       "source_date": null,
-      "source_type": "ferc",
+      "source_type": "developer_release",
       "changes_json": "{}",
       "promote": "n/a",
       "hold_reason": null,
-      "notes": "FERC eLibrary docket sheet returned only the JavaScript app shell (title 'eLibrary', no filings), so the Form 556 filing could not be read.",
+      "notes": "Recurrent Energy's project page lists Lightwood Power in Richmond County as up to 80 MWp solar (solar MW) plus 128 MWh battery storage, in development, construction from 2028, targeted operation 2029. 128 MWh at 4 hours equals the recorded 32 MW storage; the record has no MWh value and could take 128 MWh and year_online 2029.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "web research (FERC eLibrary not readable): federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "bess-ferc-qf23-1317-000",
@@ -6887,22 +7612,22 @@
       "current_year_online": null,
       "current_source": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF23-1317-000",
       "verdict": "could_not_verify",
-      "reason": "other: eLibrary page needs JavaScript",
-      "source_status": null,
-      "source_capacity_mw": null,
-      "source_location": null,
-      "source_developer": null,
-      "source_in_service": null,
-      "source_url": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF23-1317-000",
-      "source_title": "eLibrary",
+      "reason": "other: only the solar portion found; storage not listed in EIA-860M",
+      "source_status": "planned (solar)",
+      "source_capacity_mw": 80,
+      "source_location": "Scotland County, NC (CPLE balancing area)",
+      "source_developer": "Cypress Creek Renewables",
+      "source_in_service": "2027-09 (proposed)",
+      "source_url": "https://www.interconnection.fyi/eia/plant/67663",
+      "source_title": "Scotch Grove Solar, EIA plant 67663 (EIA Form 860M data)",
       "source_date": null,
-      "source_type": "ferc",
+      "source_type": "secondary_press",
       "changes_json": "{}",
       "promote": "n/a",
       "hold_reason": null,
-      "notes": "FERC eLibrary docket sheet returned only the JavaScript app shell (title 'eLibrary', no filings), so the Form 556 filing could not be read.",
+      "notes": "EIA-860M data (via interconnection.fyi) lists Scotch Grove Solar, plant 67663, as an 80 MW planned solar PV generator (solar MW) by Cypress Creek Renewables, proposed for September 2027, with no battery generator listed. Status planned is consistent, but the 32 MW / 128 MWh storage could not be confirmed.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "web research (FERC eLibrary not readable): federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "bess-ferc-qf23-1314-000",
@@ -6916,22 +7641,22 @@
       "current_year_online": null,
       "current_source": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF23-1314-000",
       "verdict": "could_not_verify",
-      "reason": "other: eLibrary page needs JavaScript",
+      "reason": "no_public_source",
       "source_status": null,
       "source_capacity_mw": null,
       "source_location": null,
       "source_developer": null,
       "source_in_service": null,
-      "source_url": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF23-1314-000",
-      "source_title": "eLibrary",
+      "source_url": null,
+      "source_title": null,
       "source_date": null,
-      "source_type": "ferc",
+      "source_type": null,
       "changes_json": "{}",
       "promote": "n/a",
       "hold_reason": null,
-      "notes": "FERC eLibrary docket sheet returned only the JavaScript app shell (title 'eLibrary', no filings), so the Form 556 filing could not be read.",
+      "notes": "No NCUC notice, county, EIA-860M or developer record found for Grifton Solar, LLC; EIA-860M data lists no planned plant by this name in Pitt County.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "web research (FERC eLibrary not readable): federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "bess-ferc-qf24-999-000",
@@ -6945,22 +7670,22 @@
       "current_year_online": null,
       "current_source": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF24-999-000",
       "verdict": "could_not_verify",
-      "reason": "other: eLibrary page needs JavaScript",
+      "reason": "no_public_source",
       "source_status": null,
       "source_capacity_mw": null,
       "source_location": null,
       "source_developer": null,
       "source_in_service": null,
-      "source_url": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF24-999-000",
-      "source_title": "eLibrary",
+      "source_url": null,
+      "source_title": null,
       "source_date": null,
-      "source_type": "ferc",
+      "source_type": null,
       "changes_json": "{}",
       "promote": "n/a",
       "hold_reason": null,
-      "notes": "FERC eLibrary docket sheet returned only the JavaScript app shell (title 'eLibrary', no filings), so the Form 556 filing could not be read.",
+      "notes": "No NCUC notice, county, EIA-860M or developer record found for Bright Leaf Solar LLC in Wilson County.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "web research (FERC eLibrary not readable): federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "bess-ferc-qf22-837-001",
@@ -6974,22 +7699,22 @@
       "current_year_online": null,
       "current_source": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF22-837-001",
       "verdict": "could_not_verify",
-      "reason": "other: eLibrary page needs JavaScript",
-      "source_status": null,
+      "reason": "other: project confirmed as in county review (Nov 2023) but no source gives storage MW or a 2025-2026 status",
+      "source_status": "under Las Animas County review (as of Nov 2023)",
       "source_capacity_mw": null,
-      "source_location": null,
-      "source_developer": null,
+      "source_location": "Southwest of Model, Las Animas County, CO, accessed via US Highway 350",
+      "source_developer": "Korsail Energy",
       "source_in_service": null,
-      "source_url": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF22-837-001",
-      "source_title": "eLibrary",
-      "source_date": null,
-      "source_type": "ferc",
+      "source_url": "https://seconews.org/article/5273",
+      "source_title": "Korsail Energy Announces Two New Projects, Bringing Local Jobs and Benefits to Southeast Colorado Communities",
+      "source_date": "2023-11-07",
+      "source_type": "developer_release",
       "changes_json": "{}",
       "promote": "n/a",
       "hold_reason": null,
-      "notes": "FERC eLibrary docket sheet returned only the JavaScript app shell (title 'eLibrary', no filings), so the Form 556 filing could not be read.",
+      "notes": "Korsail Energy's November 2023 release (published by SECO News) says Herard Solar in Las Animas County is under county review, with no MW, storage or schedule given. No Las Animas County permit decision or 2025-2026 update was found, so the 30 MW / 120 MWh storage and current status are unconfirmed.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "web research (FERC eLibrary not readable): federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "bess-ferc-qf23-1315-000",
@@ -7003,22 +7728,22 @@
       "current_year_online": null,
       "current_source": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF23-1315-000",
       "verdict": "could_not_verify",
-      "reason": "other: eLibrary page needs JavaScript",
+      "reason": "no_public_source",
       "source_status": null,
       "source_capacity_mw": null,
       "source_location": null,
       "source_developer": null,
       "source_in_service": null,
-      "source_url": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF23-1315-000",
-      "source_title": "eLibrary",
+      "source_url": null,
+      "source_title": null,
       "source_date": null,
-      "source_type": "ferc",
+      "source_type": null,
       "changes_json": "{}",
       "promote": "n/a",
       "hold_reason": null,
-      "notes": "FERC eLibrary docket sheet returned only the JavaScript app shell (title 'eLibrary', no filings), so the Form 556 filing could not be read.",
+      "notes": "No SC PSC, Darlington County, EIA-860M or developer record found for Homeplace Solar, LLC; Darlington County council solar-site PDFs that might list it could not be retrieved.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "web research (FERC eLibrary not readable): federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "bess-ferc-qf23-1291-001",
@@ -7032,22 +7757,22 @@
       "current_year_online": null,
       "current_source": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF23-1291-001",
       "verdict": "could_not_verify",
-      "reason": "other: eLibrary page needs JavaScript",
+      "reason": "no_public_source",
       "source_status": null,
       "source_capacity_mw": null,
       "source_location": null,
       "source_developer": null,
       "source_in_service": null,
-      "source_url": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF23-1291-001",
-      "source_title": "eLibrary",
+      "source_url": null,
+      "source_title": null,
       "source_date": null,
-      "source_type": "ferc",
+      "source_type": null,
       "changes_json": "{}",
       "promote": "n/a",
       "hold_reason": null,
-      "notes": "FERC eLibrary docket sheet returned only the JavaScript app shell (title 'eLibrary', no filings), so the Form 556 filing could not be read.",
+      "notes": "No NCUC notice, county, EIA-860M or developer record found for Lucknow Solar, LLC in Harnett County; the Duke queue entries for Harnett County carry no project names.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "web research (FERC eLibrary not readable): federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "bess-ferc-qf23-1292-000",
@@ -7061,22 +7786,22 @@
       "current_year_online": null,
       "current_source": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF23-1292-000",
       "verdict": "could_not_verify",
-      "reason": "other: eLibrary page needs JavaScript",
+      "reason": "no_public_source",
       "source_status": null,
       "source_capacity_mw": null,
       "source_location": null,
       "source_developer": null,
       "source_in_service": null,
-      "source_url": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF23-1292-000",
-      "source_title": "eLibrary",
+      "source_url": null,
+      "source_title": null,
       "source_date": null,
-      "source_type": "ferc",
+      "source_type": null,
       "changes_json": "{}",
       "promote": "n/a",
       "hold_reason": null,
-      "notes": "FERC eLibrary docket sheet returned only the JavaScript app shell (title 'eLibrary', no filings), so the Form 556 filing could not be read.",
+      "notes": "No SC PSC, Sumter County, EIA-860M or developer record found for Rocky Bluff Solar LLC.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "web research (FERC eLibrary not readable): federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "bess-ferc-qf23-1301-002",
@@ -7090,22 +7815,22 @@
       "current_year_online": null,
       "current_source": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF23-1301-002",
       "verdict": "could_not_verify",
-      "reason": "other: eLibrary page needs JavaScript",
+      "reason": "no_public_source",
       "source_status": null,
       "source_capacity_mw": null,
       "source_location": null,
       "source_developer": null,
       "source_in_service": null,
-      "source_url": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF23-1301-002",
-      "source_title": "eLibrary",
+      "source_url": null,
+      "source_title": null,
       "source_date": null,
-      "source_type": "ferc",
+      "source_type": null,
       "changes_json": "{}",
       "promote": "n/a",
       "hold_reason": null,
-      "notes": "FERC eLibrary docket sheet returned only the JavaScript app shell (title 'eLibrary', no filings), so the Form 556 filing could not be read.",
+      "notes": "No SC PSC, Chester County, EIA-860M or developer record found for Seeley Solar LLC.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "web research (FERC eLibrary not readable): federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "bess-ferc-qf23-1302-001",
@@ -7119,22 +7844,22 @@
       "current_year_online": null,
       "current_source": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF23-1302-001",
       "verdict": "could_not_verify",
-      "reason": "other: eLibrary page needs JavaScript",
+      "reason": "no_public_source",
       "source_status": null,
       "source_capacity_mw": null,
       "source_location": null,
       "source_developer": null,
       "source_in_service": null,
-      "source_url": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF23-1302-001",
-      "source_title": "eLibrary",
+      "source_url": null,
+      "source_title": null,
       "source_date": null,
-      "source_type": "ferc",
+      "source_type": null,
       "changes_json": "{}",
       "promote": "n/a",
       "hold_reason": null,
-      "notes": "FERC eLibrary docket sheet returned only the JavaScript app shell (title 'eLibrary', no filings), so the Form 556 filing could not be read.",
+      "notes": "No NCUC notice, county, EIA-860M or developer record found for Cavalry Solar LLC in Robeson County.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "web research (FERC eLibrary not readable): federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "bess-ferc-qf23-1296-001",
@@ -7148,22 +7873,22 @@
       "current_year_online": null,
       "current_source": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF23-1296-001",
       "verdict": "could_not_verify",
-      "reason": "other: eLibrary page needs JavaScript",
+      "reason": "no_public_source",
       "source_status": null,
       "source_capacity_mw": null,
       "source_location": null,
       "source_developer": null,
       "source_in_service": null,
-      "source_url": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF23-1296-001",
-      "source_title": "eLibrary",
+      "source_url": null,
+      "source_title": null,
       "source_date": null,
-      "source_type": "ferc",
+      "source_type": null,
       "changes_json": "{}",
       "promote": "n/a",
       "hold_reason": null,
-      "notes": "FERC eLibrary docket sheet returned only the JavaScript app shell (title 'eLibrary', no filings), so the Form 556 filing could not be read.",
+      "notes": "No NCUC notice, county, EIA-860M or developer record found for Turtle Cove Solar LLC in Wayne County.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "web research (FERC eLibrary not readable): federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "bess-ferc-qf25-1352-000",
@@ -7176,23 +7901,23 @@
       "current_operator": "Brush Hollow Solar LLC",
       "current_year_online": null,
       "current_source": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF25-1352-000",
-      "verdict": "could_not_verify",
-      "reason": "other: eLibrary page needs JavaScript",
-      "source_status": null,
+      "verdict": "changed",
+      "reason": null,
+      "source_status": "local permit denied: Abbeville County Planning Commission unanimously rejected the application on 2025-11-19 and again on 2026-02-18",
       "source_capacity_mw": null,
-      "source_location": null,
-      "source_developer": null,
-      "source_in_service": null,
-      "source_url": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF25-1352-000",
-      "source_title": "eLibrary",
-      "source_date": null,
-      "source_type": "ferc",
-      "changes_json": "{}",
-      "promote": "n/a",
-      "hold_reason": null,
-      "notes": "FERC eLibrary docket sheet returned only the JavaScript app shell (title 'eLibrary', no filings), so the Form 556 filing could not be read.",
+      "source_location": "766 acres just north of the City of Abbeville, between SC Highways 20 and 28, Abbeville County, SC",
+      "source_developer": "Brush Hollow Solar LLC (Delafield Energy)",
+      "source_in_service": "2030 (developer plan before the denials; construction 2029)",
+      "source_url": "https://now.solar/2026/02/19/proposed-abbeville-solar-farm-rejected-again-index-journal/",
+      "source_title": "Proposed Abbeville solar farm rejected again (Index-Journal, via now.solar)",
+      "source_date": "2026-02-19",
+      "source_type": "secondary_press",
+      "changes_json": "{\"status\": {\"new\": \"on_hold\", \"old\": \"planned\"}}",
+      "promote": "hold",
+      "hold_reason": "status value not in dataset vocabulary",
+      "notes": "Index-Journal reports (via now.solar) that the Abbeville County Planning Commission unanimously rejected Brush Hollow Solar LLC's solar plus lithium-ion BESS project twice (Nov 2025 and 2026-02-18) over decommissioning concerns; no later approval was found, so 'planned' overstates it. Neither article gives MW; the developer had targeted construction in 2029 and operation in 2030.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "web research (FERC eLibrary not readable): federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "bess-ferc-qf23-1312-001",
@@ -7206,22 +7931,22 @@
       "current_year_online": null,
       "current_source": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF23-1312-001",
       "verdict": "could_not_verify",
-      "reason": "other: eLibrary page needs JavaScript",
+      "reason": "no_public_source",
       "source_status": null,
       "source_capacity_mw": null,
       "source_location": null,
       "source_developer": null,
       "source_in_service": null,
-      "source_url": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF23-1312-001",
-      "source_title": "eLibrary",
+      "source_url": null,
+      "source_title": null,
       "source_date": null,
-      "source_type": "ferc",
+      "source_type": null,
       "changes_json": "{}",
       "promote": "n/a",
       "hold_reason": null,
-      "notes": "FERC eLibrary docket sheet returned only the JavaScript app shell (title 'eLibrary', no filings), so the Form 556 filing could not be read.",
+      "notes": "No SC PSC, Marion County, EIA-860M or developer record found for Fox Hollow Solar, LLC.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "web research (FERC eLibrary not readable): federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "bess-hecate-cider",
@@ -7351,22 +8076,22 @@
       "current_year_online": null,
       "current_source": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF23-1287-001",
       "verdict": "could_not_verify",
-      "reason": "other: eLibrary page needs JavaScript",
+      "reason": "no_public_source",
       "source_status": null,
       "source_capacity_mw": null,
       "source_location": null,
       "source_developer": null,
       "source_in_service": null,
-      "source_url": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF23-1287-001",
-      "source_title": "eLibrary",
+      "source_url": null,
+      "source_title": null,
       "source_date": null,
-      "source_type": "ferc",
+      "source_type": null,
       "changes_json": "{}",
       "promote": "n/a",
       "hold_reason": null,
-      "notes": "FERC eLibrary docket sheet returned only the JavaScript app shell (title 'eLibrary', no filings), so the Form 556 filing could not be read.",
+      "notes": "No source found for a storage project by Mt. Olive Solar, LLC. EIA-860M data (via interconnection.fyi) shows only Mt Olive Solar 1, an operating 5 MW solar plant in Wayne County held by Cypress Creek Renewables, which is too small to match 20 MW / 80 MWh of storage; the link is unproven.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "web research (FERC eLibrary not readable): federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "bess-ferc-qf24-975-000",
@@ -7380,22 +8105,22 @@
       "current_year_online": null,
       "current_source": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF24-975-000",
       "verdict": "could_not_verify",
-      "reason": "other: eLibrary page needs JavaScript",
+      "reason": "no_public_source",
       "source_status": null,
       "source_capacity_mw": null,
       "source_location": null,
       "source_developer": null,
       "source_in_service": null,
-      "source_url": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF24-975-000",
-      "source_title": "eLibrary",
+      "source_url": null,
+      "source_title": null,
       "source_date": null,
-      "source_type": "ferc",
+      "source_type": null,
       "changes_json": "{}",
       "promote": "n/a",
       "hold_reason": null,
-      "notes": "FERC eLibrary docket sheet returned only the JavaScript app shell (title 'eLibrary', no filings), so the Form 556 filing could not be read.",
+      "notes": "No SC PSC, Darlington County, EIA-860M or developer record found for Stripe Solar, LLC; Darlington County council solar-site PDFs that might list it could not be retrieved.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "web research (FERC eLibrary not readable): federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "bess-ferc-qf23-772-003",
@@ -7409,22 +8134,22 @@
       "current_year_online": null,
       "current_source": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF23-772-003",
       "verdict": "could_not_verify",
-      "reason": "other: eLibrary page needs JavaScript",
-      "source_status": null,
-      "source_capacity_mw": null,
-      "source_location": null,
-      "source_developer": null,
-      "source_in_service": null,
-      "source_url": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF23-772-003",
-      "source_title": "eLibrary",
-      "source_date": null,
-      "source_type": "ferc",
+      "reason": "other: only the solar portion found; no public source for a 20 MW storage addition",
+      "source_status": "solar operating since 2024-03-21 (PJM AD1-020)",
+      "source_capacity_mw": 53.6,
+      "source_location": "Adams County, PA; POI Hunterstown-Lincoln 115 kV",
+      "source_developer": "Adams Solar LLC",
+      "source_in_service": "2024-03-21",
+      "source_url": "https://www.interconnection.fyi/project/pjm-ad1-020",
+      "source_title": "Adams Solar LLC (AD1-020), PJM Interconnection Queue",
+      "source_date": "2024-03-21",
+      "source_type": "secondary_press",
       "changes_json": "{}",
       "promote": "n/a",
       "hold_reason": null,
-      "notes": "FERC eLibrary docket sheet returned only the JavaScript app shell (title 'eLibrary', no filings), so the Form 556 filing could not be read.",
+      "notes": "PJM queue entry AD1-020 (via interconnection.fyi) shows Adams Solar LLC as an operating solar-only plant (53.6 MW summer / 80 MW winter, solar MW) since March 2024, with no storage component; the -003 Form 556 recertification may add storage but no source confirms 20 MW of BESS. All hybrid/battery entries in Adams County in the PJM queue are withdrawn.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "web research (FERC eLibrary not readable): federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "bess-ferc-qf22-852-001",
@@ -7437,23 +8162,23 @@
       "current_operator": "Herbie Solar LLC",
       "current_year_online": null,
       "current_source": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF22-852-001",
-      "verdict": "could_not_verify",
-      "reason": "other: eLibrary page needs JavaScript",
-      "source_status": null,
-      "source_capacity_mw": null,
-      "source_location": null,
-      "source_developer": null,
-      "source_in_service": null,
-      "source_url": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF22-852-001",
-      "source_title": "eLibrary",
-      "source_date": null,
-      "source_type": "ferc",
+      "verdict": "confirmed",
+      "reason": null,
+      "source_status": "planned (SUP application Oct 2023; construction expected June 2026, in service July 2027)",
+      "source_capacity_mw": 20,
+      "source_location": "About 530 acres, ~1 mile east of Willcox, Cochise County, AZ (parcels 203-16-005 et al.); POI on Apache-Redtail line",
+      "source_developer": "Herbie Solar LLC, managed by Korsail Energy",
+      "source_in_service": "2027-07 (planned)",
+      "source_url": "https://public.destinyhosted.com/cochidocs/2023/PZC/20231213_2681/7467_Herbie_Solar_Project_SUP_Application_compiled.pdf",
+      "source_title": "Herbie Solar Project Special Use Permit Application (Cochise County P&Z, 2023-12-13 meeting)",
+      "source_date": "2023-10-23",
+      "source_type": "county_or_state_gov",
       "changes_json": "{}",
       "promote": "n/a",
       "hold_reason": null,
-      "notes": "FERC eLibrary docket sheet returned only the JavaScript app shell (title 'eLibrary', no filings), so the Form 556 filing could not be read.",
+      "notes": "Cochise County SUP application packet describes an 80 MWac / 120 MWdc solar project with a 20 MW / 80 MWh BESS (storage MW matches the record exactly), construction from June 2026 and service July 2027. No 2025-2026 source on construction start was found, so status 'planned' stands.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "web research (FERC eLibrary not readable): federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "iso-spp-gen-2016-160",
@@ -7482,7 +8207,7 @@
       "hold_reason": null,
       "notes": "SPP's own active CSV was cut off by the fetch before the GEN-2023-2xx and older rows, so interconnection.fyi (aggregator of SPP queue data, no as-of date shown) was used. It shows GEN-2016-160 Active In Queue, 20 MW battery, Ellis County, KS, TO MIDW, proposed completion 2026-12-31; matches the record.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "ISO queue reports via web fetch: federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "bess-ferc-qf23-1293-001",
@@ -7495,23 +8220,23 @@
       "current_operator": "Bolt Solar LLC",
       "current_year_online": null,
       "current_source": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF23-1293-001",
-      "verdict": "could_not_verify",
-      "reason": "other: eLibrary page needs JavaScript",
-      "source_status": null,
+      "verdict": "changed",
+      "reason": null,
+      "source_status": "under construction in 2025 (FILOT approved Feb 2025; construction slated from May 2025; expected online by end of 2025)",
       "source_capacity_mw": null,
-      "source_location": null,
-      "source_developer": null,
-      "source_in_service": null,
-      "source_url": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF23-1293-001",
-      "source_title": "eLibrary",
-      "source_date": null,
-      "source_type": "ferc",
-      "changes_json": "{}",
-      "promote": "n/a",
-      "hold_reason": null,
-      "notes": "FERC eLibrary docket sheet returned only the JavaScript app shell (title 'eLibrary', no filings), so the Form 556 filing could not be read.",
+      "source_location": "1560 and 1985 Dunklin Bridge Road, southern Greenville County, SC (about 400 acres)",
+      "source_developer": "Bolt Solar LLC (North Carolina-based)",
+      "source_in_service": "2025 (expected, per press)",
+      "source_url": "https://www.foxcarolina.com/2025/02/07/greenville-county-approves-tax-break-400-acre-solar-farm-project/?outputType=amp",
+      "source_title": "Greenville County approves tax break for 400-acre solar farm project",
+      "source_date": "2025-02-06",
+      "source_type": "secondary_press",
+      "changes_json": "{\"status\": {\"new\": \"under_construction\", \"old\": \"planned\"}}",
+      "promote": "hold",
+      "hold_reason": "secondary press only",
+      "notes": "Fox Carolina (Feb 2025) reports Greenville County Council approved a FILOT for Bolt Solar LLC's ~400-acre solar farm with construction from May 2025, and a later Yahoo/local report said the $50M project was underway and expected online before year-end, so it is past 'planned' and may now be operating. Neither source gives MW or mentions battery storage; the county council record would be the primary source to confirm.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "web research (FERC eLibrary not readable): federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "bess-ferc-qf24-1014-000",
@@ -7525,22 +8250,22 @@
       "current_year_online": null,
       "current_source": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF24-1014-000",
       "verdict": "could_not_verify",
-      "reason": "other: eLibrary page needs JavaScript",
+      "reason": "no_public_source",
       "source_status": null,
       "source_capacity_mw": null,
       "source_location": null,
       "source_developer": null,
       "source_in_service": null,
-      "source_url": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF24-1014-000",
-      "source_title": "eLibrary",
+      "source_url": null,
+      "source_title": null,
       "source_date": null,
-      "source_type": "ferc",
+      "source_type": null,
       "changes_json": "{}",
       "promote": "n/a",
       "hold_reason": null,
-      "notes": "FERC eLibrary docket sheet returned only the JavaScript app shell (title 'eLibrary', no filings), so the Form 556 filing could not be read.",
+      "notes": "No NCUC notice, county, EIA-860M or developer record found for Low Bridge Solar, LLC in Johnston County.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "web research (FERC eLibrary not readable): federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "bess-aes-westoahu",
@@ -7583,22 +8308,22 @@
       "current_year_online": null,
       "current_source": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF23-1297-001",
       "verdict": "could_not_verify",
-      "reason": "other: eLibrary page needs JavaScript",
+      "reason": "no_public_source",
       "source_status": null,
       "source_capacity_mw": null,
       "source_location": null,
       "source_developer": null,
       "source_in_service": null,
-      "source_url": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=QF23-1297-001",
-      "source_title": "eLibrary",
+      "source_url": null,
+      "source_title": null,
       "source_date": null,
-      "source_type": "ferc",
+      "source_type": null,
       "changes_json": "{}",
       "promote": "n/a",
       "hold_reason": null,
-      "notes": "FERC eLibrary docket sheet returned only the JavaScript app shell (title 'eLibrary', no filings), so the Form 556 filing could not be read.",
+      "notes": "No NCUC notice, county, EIA-860M or developer record found for Farmview Solar LLC in Davidson County.",
       "checked_at": "2026-12-04",
-      "method": "ISO queue reports and FERC eLibrary via web fetch: federal, state commission, ISO, utility and developer sources"
+      "method": "web research (FERC eLibrary not readable): federal, state commission, ISO, utility and developer sources"
     },
     {
       "project_id": "bess-duke-mountain-pole-nc",
