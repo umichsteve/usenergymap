@@ -26,6 +26,9 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PROJECTS = join(ROOT, "projects.json");
 // --fixes <path> applies another fixes file (e.g. data/staging/verification_fixes.json);
 // default is data/research/record_fixes.json.
+// --allow-new-fields a,b lets fixes add fields no record carries yet (e.g. source_date).
+const NEW_ARG = process.argv.indexOf("--allow-new-fields");
+const ALLOW_NEW = new Set(NEW_ARG > -1 && process.argv[NEW_ARG + 1] ? process.argv[NEW_ARG + 1].split(",") : []);
 const FIXES_ARG = process.argv.indexOf("--fixes");
 const FIXES = FIXES_ARG > -1 && process.argv[FIXES_ARG + 1]
   ? join(ROOT, process.argv[FIXES_ARG + 1])
@@ -130,7 +133,7 @@ function applyFix(recText, fields, newId, knownKeys) {
   const idx = new Map(ordered.map((o, i) => [o.key, i]));
 
   for (const [key, value] of Object.entries(fields)) {
-    if (!knownKeys.has(key)) throw new Error(`field "${key}" is not used by any record in projects.json`);
+    if (!knownKeys.has(key) && !ALLOW_NEW.has(key)) throw new Error(`field "${key}" is not used by any record in projects.json`);
     if (value === null) {
       if (idx.has(key)) ordered[idx.get(key)] = null;
       continue;
