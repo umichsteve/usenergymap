@@ -120,6 +120,7 @@ FOOTER = """<footer class="footer">
   </div>
 </footer>
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "19a9a3f65ded4004b6e60fb4654e472d"}'></script>
 </body>
 </html>"""
 
