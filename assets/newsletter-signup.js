@@ -20,6 +20,12 @@
 
     var source = block.getAttribute("data-source") || location.pathname;
     var endpoint = block.getAttribute("data-endpoint") || DEFAULT_ENDPOINT;
+    // When set, a successful subscribe also kicks off a file download. This is
+    // what powers the /data and /data-centers "free Texas sample" offer: the
+    // same weekly-changes opt-in, plus a direct link to the pre-built state CSV.
+    var downloadUrl = block.getAttribute("data-success-download") || "";
+    var downloadFilename = block.getAttribute("data-success-filename") || "";
+    var downloadMsg = block.getAttribute("data-success-msg") || "";
 
     function say(text, cls) {
       msg.textContent = text;
@@ -49,15 +55,29 @@
             button.disabled = false;
             return;
           }
-          if (r.d.status === "already") {
+          if (downloadUrl) {
+            say(downloadMsg || "Subscribed — your sample is downloading now.", "ok");
+          } else if (r.d.status === "already") {
             say("You're already on the list.", "ok");
           } else {
             say("Check your inbox to confirm your subscription.", "ok");
           }
           input.disabled = true;
-          button.textContent = "Signed up ✓";
+          button.textContent = downloadUrl ? "Sent ✓" : "Signed up ✓";
+          if (downloadUrl) {
+            var a = document.createElement("a");
+            a.href = downloadUrl;
+            if (downloadFilename) a.download = downloadFilename;
+            a.rel = "noopener";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+          }
           if (typeof window.gtag === "function") {
-            window.gtag("event", "generate_lead", { source: source, method: "newsletter" });
+            window.gtag("event", "generate_lead", {
+              source: source,
+              method: downloadUrl ? "sample-subscribe" : "newsletter",
+            });
           }
         })
         .catch(function () {

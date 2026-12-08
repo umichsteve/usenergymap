@@ -150,6 +150,31 @@ SAMPLE_CAPTURE = """
   </div>
 """
 
+# Subscribe-plus-download block. Posts the email to the same grand-roma-subscribe
+# Worker the weekly-changes signup uses (reuses the list, no new storage) and then
+# triggers a download of the pre-built, same-source Texas CSV. Behaviour lives in
+# /assets/newsletter-signup.js, which reads the data-success-download attribute.
+TEXAS_SAMPLE_CAPTURE = """
+  <div class="newsletter-cta on-light"
+       data-newsletter-form
+       data-source="{source}"
+       data-success-download="/data/sample-texas.csv"
+       data-success-filename="usenergymap-sample-texas.csv"
+       data-success-msg="Subscribed — your Texas CSV is downloading now."
+       style="margin:0 0 22px;">
+    <div class="newsletter-copy">
+      <h3>Free sample — every tracked Texas project</h3>
+      <p>One full state (<strong>Texas</strong>) as CSV &mdash; same columns the paid Excel ships. Subscribe to the weekly changes email and the file downloads now.</p>
+    </div>
+    <form class="newsletter-form" novalidate>
+      <input type="email" name="email" inputmode="email" autocomplete="email"
+             placeholder="you@company.com" aria-label="Email address for the free Texas sample" required />
+      <button class="btn btn-primary" type="submit">Email + download &rarr;</button>
+      <p class="newsletter-msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+"""
+
 _CHANGELOG = None
 def _changelog():
     """Latest changelog.json (built by scripts/build_changelog.py), or None."""
@@ -543,6 +568,7 @@ def main():
 </div></section>
 
 <section id="sample"><div class="wrap"><div class="prose" style="max-width:880px;">
+{TEXAS_SAMPLE_CAPTURE.format(source="data-centers-sample-texas")}
 {SAMPLE_CAPTURE.format(source="data-centers")}
 {data_cta(dcs)}
 </div></div></section>
@@ -565,6 +591,7 @@ def main():
      <a href="/bess">battery storage (BESS) database</a>.</p>
 </article></div></section>
 <script src="/assets/lead-capture.js" defer></script>
+<script src="/assets/newsletter-signup.js" defer></script>
 {FOOTER}"""
     write("data-centers.html", dc_hub)
 
