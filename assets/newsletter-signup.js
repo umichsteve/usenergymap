@@ -56,7 +56,15 @@
             return;
           }
           if (downloadUrl) {
-            say(downloadMsg || "Subscribed — your sample is downloading now.", "ok");
+            // data-success-msg is the download line only. The confirm sentence is
+            // added here, and only when the Worker reports a fresh subscribe —
+            // a returning address has already confirmed, so the sentence would
+            // be wrong for them.
+            var line = downloadMsg || "Your Texas CSV is downloading.";
+            var confirmLine = r.d.status === "already"
+              ? ""
+              : " Check your inbox to confirm the weekly email.";
+            say(line + confirmLine, "ok");
           } else if (r.d.status === "already") {
             say("You're already on the list.", "ok");
           } else {
@@ -72,6 +80,21 @@
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
+            // Pop-up blockers, assistive tech, and old iOS Safari sometimes
+            // swallow the synthetic click. A visible fallback link under the
+            // status message keeps the file reachable without re-subscribing.
+            if (!block.querySelector(".newsletter-fallback")) {
+              var p = document.createElement("p");
+              p.className = "newsletter-fallback";
+              var link = document.createElement("a");
+              link.href = downloadUrl;
+              if (downloadFilename) link.download = downloadFilename;
+              link.rel = "noopener";
+              link.textContent = "Get the CSV";
+              p.appendChild(document.createTextNode("Download didn't start? "));
+              p.appendChild(link);
+              msg.parentNode.insertBefore(p, msg.nextSibling);
+            }
           }
           if (typeof window.gtag === "function") {
             window.gtag("event", "generate_lead", {

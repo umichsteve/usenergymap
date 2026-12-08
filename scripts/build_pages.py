@@ -160,7 +160,7 @@ TEXAS_SAMPLE_CAPTURE = """
        data-source="{source}"
        data-success-download="/data/sample-texas.csv"
        data-success-filename="usenergymap-sample-texas.csv"
-       data-success-msg="Subscribed — your Texas CSV is downloading now."
+       data-success-msg="Your Texas CSV is downloading."
        style="margin:0 0 22px;">
     <div class="newsletter-copy">
       <h3>Free sample — every tracked Texas project</h3>
@@ -655,6 +655,22 @@ def main():
         with open(vpath, "w") as f:
             f.write(json.dumps(v, indent=2) + "\n")
         print(f"Pruned {len(pruned)} orphaned operator pages → 301 to /explore: {', '.join(pruned)}")
+
+    # ---- Keep the free sample out of search indexes ----
+    # The CSV is a lead-magnet file, not something we want ranking as a page.
+    # Hand-editing vercel.json is lost next refresh — the generator rewrites it —
+    # so the header is maintained here instead.
+    vpath = os.path.join(ROOT, "vercel.json")
+    v = json.load(open(vpath))
+    headers = v.setdefault("headers", [])
+    SAMPLE_SRC = "/data/sample-texas.csv"
+    if not any(h.get("source") == SAMPLE_SRC for h in headers):
+        headers.append({
+            "source": SAMPLE_SRC,
+            "headers": [{"key": "X-Robots-Tag", "value": "noindex"}],
+        })
+        with open(vpath, "w") as f:
+            f.write(json.dumps(v, indent=2) + "\n")
 
     print(f"Generated {len(state_links)} state pages, {len(op_links)} operator pages, "
           f"data center map hub + {len(dc_state_pages)} state data center pages, explore hub, sitemap ({len(urls)} urls), robots.txt")
