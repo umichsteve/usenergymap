@@ -20,6 +20,12 @@
 
     var source = block.getAttribute("data-source") || location.pathname;
     var endpoint = block.getAttribute("data-endpoint") || DEFAULT_ENDPOINT;
+    // When set, a successful subscribe also kicks off a file download. This is
+    // what powers the /data and /data-centers "free Texas sample" offer: the
+    // same weekly-changes opt-in, plus a direct link to the pre-built state CSV.
+    var downloadUrl = block.getAttribute("data-success-download") || "";
+    var downloadFilename = block.getAttribute("data-success-filename") || "";
+    var downloadMsg = block.getAttribute("data-success-msg") || "";
 
     function say(text, cls) {
       msg.textContent = text;
@@ -49,15 +55,52 @@
             button.disabled = false;
             return;
           }
-          if (r.d.status === "already") {
+          if (downloadUrl) {
+            // data-success-msg is the download line only. The confirm sentence is
+            // added here, and only when the Worker reports a fresh subscribe —
+            // a returning address has already confirmed, so the sentence would
+            // be wrong for them.
+            var line = downloadMsg || "Your Texas CSV is downloading.";
+            var confirmLine = r.d.status === "already"
+              ? ""
+              : " Check your inbox to confirm the weekly email.";
+            say(line + confirmLine, "ok");
+          } else if (r.d.status === "already") {
             say("You're already on the list.", "ok");
           } else {
             say("Check your inbox to confirm your subscription.", "ok");
           }
           input.disabled = true;
-          button.textContent = "Signed up ✓";
+          button.textContent = downloadUrl ? "Sent ✓" : "Signed up ✓";
+          if (downloadUrl) {
+            var a = document.createElement("a");
+            a.href = downloadUrl;
+            if (downloadFilename) a.download = downloadFilename;
+            a.rel = "noopener";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            // Pop-up blockers, assistive tech, and old iOS Safari sometimes
+            // swallow the synthetic click. A visible fallback link under the
+            // status message keeps the file reachable without re-subscribing.
+            if (!block.querySelector(".newsletter-fallback")) {
+              var p = document.createElement("p");
+              p.className = "newsletter-fallback";
+              var link = document.createElement("a");
+              link.href = downloadUrl;
+              if (downloadFilename) link.download = downloadFilename;
+              link.rel = "noopener";
+              link.textContent = "Get the CSV";
+              p.appendChild(document.createTextNode("Download didn't start? "));
+              p.appendChild(link);
+              msg.parentNode.insertBefore(p, msg.nextSibling);
+            }
+          }
           if (typeof window.gtag === "function") {
-            window.gtag("event", "generate_lead", { source: source, method: "newsletter" });
+            window.gtag("event", "generate_lead", {
+              source: source,
+              method: downloadUrl ? "sample-subscribe" : "newsletter",
+            });
           }
         })
         .catch(function () {

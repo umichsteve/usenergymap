@@ -49,6 +49,9 @@ jobs:
       - name: Rebuild state / operator pages, explore hub, sitemap
         run: python3 scripts/build_pages.py
 
+      - name: Rebuild free Texas sample CSV (served by the subscribe-plus-download flow)
+        run: npm run build:sample
+
       - name: Check for changes
         id: diff
         run: |
@@ -87,3 +90,4 @@ jobs:
             sitemap.xml
             robots.txt
             vercel.json
+            data/sample-texas.csv
