@@ -52,6 +52,10 @@
         {
           "key": "X-Robots-Tag",
           "value": "noindex"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=\"usenergymap-sample-texas.csv\""
         }
       ]
     }

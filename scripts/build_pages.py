@@ -657,19 +657,33 @@ def main():
             f.write(json.dumps(v, indent=2) + "\n")
         print(f"Pruned {len(pruned)} orphaned operator pages → 301 to /explore: {', '.join(pruned)}")
 
-    # ---- Keep the free sample out of search indexes ----
-    # The CSV is a lead-magnet file, not something we want ranking as a page.
+    # ---- Free-sample static CSV headers ----
+    # Two pins on /data/sample-texas.csv:
+    #   1. X-Robots-Tag: noindex — it's a lead-magnet file, not a page to rank.
+    #   2. Content-Disposition with an explicit filename — the subscribe-plus-download
+    #      flow in newsletter-signup.js sets <a download="usenergymap-sample-texas.csv">,
+    #      but the HTML download attribute is a *hint* per spec and Safari in particular
+    #      falls back to the URL basename ("sample-texas.csv"). Server-side Content-
+    #      Disposition always wins and matches the filename every other CSV route
+    #      (api/sample.js, api/download.js) already serves.
     # Hand-editing vercel.json is lost next refresh — the generator rewrites it —
-    # so the header is maintained here instead.
+    # so these headers are maintained here instead.
     vpath = os.path.join(ROOT, "vercel.json")
     v = json.load(open(vpath))
     headers = v.setdefault("headers", [])
     SAMPLE_SRC = "/data/sample-texas.csv"
-    if not any(h.get("source") == SAMPLE_SRC for h in headers):
-        headers.append({
-            "source": SAMPLE_SRC,
-            "headers": [{"key": "X-Robots-Tag", "value": "noindex"}],
-        })
+    SAMPLE_HEADERS = [
+        {"key": "X-Robots-Tag", "value": "noindex"},
+        {"key": "Content-Disposition",
+         "value": 'attachment; filename="usenergymap-sample-texas.csv"'},
+    ]
+    existing = next((h for h in headers if h.get("source") == SAMPLE_SRC), None)
+    if existing is None:
+        headers.append({"source": SAMPLE_SRC, "headers": SAMPLE_HEADERS})
+        with open(vpath, "w") as f:
+            f.write(json.dumps(v, indent=2) + "\n")
+    elif existing.get("headers") != SAMPLE_HEADERS:
+        existing["headers"] = SAMPLE_HEADERS
         with open(vpath, "w") as f:
             f.write(json.dumps(v, indent=2) + "\n")
 
