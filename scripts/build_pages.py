@@ -371,12 +371,12 @@ def main():
      still in development, grid operators' interconnection queues; data centers are hand-curated with
      a public source on each entry. See the <a href="/methodology">methodology</a> for details.</p>
   <p><a class="btn btn-primary" href="/map?state={esc(code)}">View {esc(name)} on the map →</a>{dc_link}</p>
-{SAMPLE_CAPTURE.format(source=f"state/{slug}")}
+{SAMPLE_CAPTURE.format(source=f"state/{slug}")}{TEXAS_SAMPLE_CAPTURE.format(source="state-texas-sample") if code == "TX" else ""}
 {data_cta(plist)}
   <h2>All {esc(name)} projects</h2>
   {project_table(plist, show_state=False, show_operator=True)}
 </article></div></section>
-<script src="/assets/lead-capture.js" defer></script>
+<script src="/assets/lead-capture.js" defer></script>{chr(10) + '<script src="/assets/newsletter-signup.js" defer></script>' if code == "TX" else ""}
 {FOOTER}"""
         write(f"state/{slug}.html", body)
         urls.append(f"/state/{slug}")
@@ -462,12 +462,12 @@ def main():
   <p><a class="btn btn-primary" href="/map?type=data_center&state={esc(code)}">Open the full {esc(name)} map →</a>
      <a class="btn btn-ghost" href="/state/{slug}">{esc(name)} battery storage and all projects →</a></p>
 {pipe_block}
-{SAMPLE_CAPTURE.format(source=f"data-centers/{slug}")}
+{SAMPLE_CAPTURE.format(source=f"data-centers/{slug}")}{TEXAS_SAMPLE_CAPTURE.format(source="data-centers-texas-sample") if code == "TX" else ""}
 {data_cta(plist)}
   <h2>All {esc(name)} data centers</h2>
   {dc_table(plist, show_state=False)}
 </article></div></section>
-<script src="/assets/lead-capture.js" defer></script>
+<script src="/assets/lead-capture.js" defer></script>{chr(10) + '<script src="/assets/newsletter-signup.js" defer></script>' if code == "TX" else ""}
 {FOOTER}"""
         write(f"data-centers/{slug}.html", body)
         urls.append(f"/data-centers/{slug}")
@@ -569,7 +569,6 @@ def main():
 </div></section>
 
 <section id="sample"><div class="wrap"><div class="prose" style="max-width:880px;">
-{TEXAS_SAMPLE_CAPTURE.format(source="data-centers-sample-texas")}
 {SAMPLE_CAPTURE.format(source="data-centers")}
 {data_cta(dcs)}
 </div></div></section>
@@ -592,7 +591,6 @@ def main():
      <a href="/bess">battery storage (BESS) database</a>.</p>
 </article></div></section>
 <script src="/assets/lead-capture.js" defer></script>
-<script src="/assets/newsletter-signup.js" defer></script>
 {FOOTER}"""
     write("data-centers.html", dc_hub)
 
