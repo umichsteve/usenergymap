@@ -18,7 +18,6 @@
 <link rel="stylesheet" href="/assets/site.css" />
 <script src="/assets/analytics.js"></script>
 <script src="/assets/lead-capture.js" defer></script>
-<script src="/assets/newsletter-signup.js" defer></script>
 <style>
   [hidden]{display:none!important}
   .tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:26px 0 12px}
@@ -147,26 +146,6 @@
       </div>
       <p style="font-size:13px;color:var(--muted);margin:6px 0 0;">Secure checkout by Stripe. Receipt and access link go to the email you enter. The interactive <a href="/map">map</a> and <a href="/explore">state / operator pages</a> stay free — this is for people who'd rather not pull it by hand.</p>
       <p style="font-size:14px;margin:8px 0 0;">Need an invoice or team license? Email <a href="mailto:steve@usenergymap.com?subject=Invoice%20%2F%20team%20license%20%E2%80%94%20US%20Energy%20Map">steve@usenergymap.com</a></p>
-
-      <!-- ─────────────── Free Texas sample (Subscribe + download) ─────────────── -->
-      <div class="newsletter-cta on-light"
-           data-newsletter-form
-           data-source="data-sample-texas"
-           data-success-download="/data/sample-texas.csv"
-           data-success-filename="usenergymap-sample-texas.csv"
-           data-success-msg="Your Texas CSV is downloading."
-           style="margin-top:28px;">
-        <div class="newsletter-copy">
-          <h3>Free sample — every tracked Texas project</h3>
-          <p>One full state (<strong>Texas</strong>) as CSV — same columns the paid Excel ships. Subscribe to the weekly changes email and the file downloads now.</p>
-        </div>
-        <form class="newsletter-form" novalidate>
-          <input type="email" name="email" inputmode="email" autocomplete="email"
-                 placeholder="you@company.com" aria-label="Email address for the free Texas sample" required />
-          <button class="btn btn-primary" type="submit">Email + download →</button>
-          <p class="newsletter-msg" role="status" aria-live="polite"></p>
-        </form>
-      </div>
 
       <!-- ─────────────── Teams & products ─────────────── -->
       <div class="teams-head" id="teams">
