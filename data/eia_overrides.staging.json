@@ -1,0 +1,332 @@
+{
+  "about": "Staged corrections for the EIA-860M refresh (scripts/ingest_eia.py). Not live until copied to data/eia_overrides.json. Each value is backed by a primary source recorded in projects_staging.json.",
+  "overrides": {
+    "eia-68396": {
+      "operator": "Oregon Solar 1, LLC",
+      "source": "https://www.oregon.gov/energy/facilities/Pages/esp.aspx",
+      "source_date": "2026-06-26"
+    },
+    "eia-68763": {
+      "source": "https://www.oregon.gov/energy/facilities-safety/facilities/Facility%20Exhibits/DSB/2026-01-09-DSBAPP-pASC-01-Background-Information.pdf",
+      "source_date": "2026-01-09"
+    },
+    "eia-68758": {
+      "source": "https://www.blm.gov/press-release/blm-approves-easley-solar-project-riverside-county",
+      "source_date": "2024-12-06"
+    },
+    "eia-70097": {
+      "source": "https://content.govdelivery.com/accounts/MNPUBUC/bulletins/418e6f0",
+      "source_date": "2026-05-26"
+    },
+    "eia-68342": {
+      "source": "https://www.efsec.wa.gov/facilities/hop-hill-solar",
+      "source_date": "2025-10-28"
+    },
+    "eia-69060": {
+      "source": "https://www.marketscreener.com/news/clenera-holdings-announces-1-44-billion-debt-financing-for-flagship-snowflake-a-project-in-arizona-ce7d5fd9d98df220",
+      "source_date": "2025-11-10"
+    },
+    "eia-68759": {
+      "status": "operating",
+      "source": "https://www.intersect.com/portfolio/quantum",
+      "source_date": "2026-12-04"
+    },
+    "eia-69200": {
+      "source": "https://www.businesswire.com/news/home/20251007100315/en",
+      "source_date": "2025-10-07"
+    },
+    "eia-64290": {
+      "source": "https://ceqanet.lci.ca.gov/2018021021/11",
+      "source_date": "2025-10-10"
+    },
+    "eia-67501": {
+      "source": "https://www.utahbusiness.com/press-releases/2026/06/25/rplus-energies-announces-commerical-operation-green-river-energy-center-utah/",
+      "source_date": "2026-06-25"
+    },
+    "eia-68209": {
+      "source": "https://www.blm.gov/announcement/blm-issues-final-analysis-purple-sage-energy-center-pahrump-valley",
+      "source_date": "2026-06-12"
+    },
+    "eia-68367": {
+      "source": "https://brightnightpower.com/pepper-hammock-community",
+      "source_date": "2026-12-04"
+    },
+    "eia-69056": {
+      "source": "https://www.clenera.com/projects/co-bar-solar-complex",
+      "source_date": "2026-12-04"
+    },
+    "eia-69508": {
+      "source": "https://ceqanet.lci.ca.gov/Project/2025120872",
+      "source_date": "2026-02-18"
+    },
+    "eia-69509": {
+      "source": "https://ceqanet.lci.ca.gov/2023020290/5",
+      "source_date": "2025-12-03"
+    },
+    "eia-70219": {
+      "source": "https://www.nexteraenergyresources.com/valley-farms-energy-center/project-overview.html",
+      "source_date": "2026-12-04"
+    },
+    "eia-70905": {
+      "status": "planned",
+      "capacity_mwh": 3200,
+      "source": "https://www.energy.ca.gov/powerplant/energy-storage-system/potentia-viridi-battery-energy-storage-system",
+      "source_date": "2026-05-26"
+    },
+    "eia-69057": {
+      "source": "https://www.clenera.com/projects/co-bar-solar-complex",
+      "source_date": "2026-12-04"
+    },
+    "eia-63352": {
+      "capacity_mwh": 1400,
+      "source": "https://www.businesswire.com/news/home/20240718110673/en",
+      "source_date": "2024-07-18"
+    },
+    "eia-65140": {
+      "source": "https://blm.gov/press-release/blm-announces-completion-crimson-energy-storage-project",
+      "source_date": "2022-10-18"
+    },
+    "eia-69989": {
+      "source": "https://www.entergyarkansas.com/arkcypresssolar",
+      "source_date": "2026-12-04"
+    },
+    "eia-67737": {
+      "source": "https://interchange.puc.texas.gov/Documents/56407_5_1386767.PDF",
+      "source_date": "2024-04-24"
+    },
+    "eia-69661": {
+      "source": "https://www.energy.ca.gov/powerplant/solar-photovoltaic-pv-battery-energy-storage/darden-clean-energy-project",
+      "source_date": "2025-06-12"
+    },
+    "eia-69662": {
+      "source": "https://www.energy.ca.gov/powerplant/solar-photovoltaic-pv-battery-energy-storage/darden-clean-energy-project",
+      "source_date": "2025-06-12"
+    },
+    "eia-69663": {
+      "source": "https://www.energy.ca.gov/powerplant/solar-photovoltaic-pv-battery-energy-storage/darden-clean-energy-project",
+      "source_date": "2025-06-12"
+    },
+    "eia-69664": {
+      "source": "https://www.energy.ca.gov/powerplant/solar-photovoltaic-pv-battery-energy-storage/darden-clean-energy-project",
+      "source_date": "2025-06-12"
+    },
+    "eia-66694": {
+      "source": "https://www.clenera.com/projects/atrisco",
+      "source_date": "2026-12-12"
+    },
+    "eia-66779": {
+      "source": "https://recurrentenergy.com/es/project/papago-storage/",
+      "source_date": "2026-12-12"
+    },
+    "eia-66871": {
+      "source": "https://www.enelnorthamerica.com/about-us/newsroom/search-press/press/2025/11/gulfstar-completion",
+      "source_date": "2025-11-06"
+    },
+    "eia-67474": {
+      "source": "https://www.accessnewswire.com/newsroom/en/clean-technology/copia-power-and-arizona-public-service-aps-enter-into-20-year-power-purchase-agreem-969766",
+      "source_date": "2025-01-17"
+    },
+    "eia-68513": {
+      "capacity_mw": 150,
+      "source": "https://www.rwe.com/en/press/rwe-clean-energy/2024-10-02-rwe-starts-construction-of-450-mw-bess-in-the-us/",
+      "source_date": "2024-10-02"
+    },
+    "eia-63113": {
+      "source": "https://www.energy.nv.gov/contentassets/ecb91b2330d345a1bc872bc879534cbd/redacted---sbs-1-reta-application-final-draft-6.24.26_final_print_6.30.pdf",
+      "source_date": "2026-06-30"
+    },
+    "eia-65703": {
+      "source": "https://www.hecateenergy.com/news/2022/09/hecate-grids-la-county-energy-storage-project-achieves-key-milestones/",
+      "source_date": "2022-09-15"
+    },
+    "eia-68298": {
+      "source": "https://brightnightpower.com/three-sisters/",
+      "source_date": "2026-12-12"
+    },
+    "eia-68371": {
+      "source": "https://brightnightpower.com/red-butte",
+      "source_date": "2026-06-16"
+    },
+    "eia-68461": {
+      "source": "https://www.nexteraenergyresources.com/key-energy-storage.html",
+      "source_date": "2026-12-12"
+    },
+    "eia-69364": {
+      "source": "https://www.businesswire.com/news/home/20260521541432/en/",
+      "source_date": "2026-05-21"
+    },
+    "eia-70020": {
+      "source": "https://www.santeecooper.com/about/sustainability-report/2025/performance/bess/",
+      "source_date": "2026-12-12"
+    },
+    "eia-69778": {
+      "source": "https://hashknifeenergycenter.invenergy.com",
+      "source_date": "2026-12-12"
+    },
+    "eia-8063": {
+      "source": "https://investor.vistracorp.com/2022-05-23-Vistra-Brings-Texas-Largest-Battery-Energy-Storage-System-Online",
+      "source_date": "2022-05-23"
+    },
+    "eia-70419": {
+      "source": "https://www.utilitydive.com/press-release/20251030-clearway-signs-power-purchase-agreement-and-energy-storage-agreement-totali/",
+      "source_date": "2025-10-30"
+    },
+    "eia-62494": {
+      "source": "https://www.nexteraenergyresources.com/skeleton-creek-project.html",
+      "source_date": "2026-12-12"
+    },
+    "eia-63834": {
+      "source": "https://www.lspower.com/?p=17973",
+      "source_date": "2020-08-19"
+    },
+    "eia-67184": {
+      "source": "https://www.edf-re.com/press-release/edf-renewables-north-america-and-arizona-public-service-energy-storage-power-purchase-agreement/",
+      "source_date": "2024-11-04"
+    },
+    "eia-68477": {
+      "source": "https://media.srpnet.com/srp-and-aypa-power-bring-new-battery-storage-system-online-to-strengthen-grid-reliability/",
+      "source_date": "2026-06-16"
+    },
+    "eia-69720": {
+      "source": "https://www.mass.gov/info-details/medway-grid-battery-project",
+      "source_date": "2023-06-30"
+    },
+    "eia-64633": {
+      "source": "https://tularecounty.ca.gov/rma/rma-news/rexford-solar-project-marks-milestone-in-tulare-countys-clean-energy-growth",
+      "source_date": "2026-12-12"
+    },
+    "eia-65857": {
+      "source": "https://www.blm.gov/press-release/blm-announces-desert-sunlight-battery-storage-facility-fully-operational",
+      "source_date": "2022-08-16"
+    },
+    "eia-66575": {
+      "capacity_mw": 300,
+      "source": "https://www.blm.gov/press-release/blm-announces-sunlight-storage-ii-battery-system-fully-operational",
+      "source_date": "2024-04-15"
+    },
+    "eia-68613": {
+      "capacity_mw": 200,
+      "source": "https://eni.com/en-IT/media/press-release/2025/01/pr-plenitude-completes-construction-largest-battery-storage-facility-in-texas.html",
+      "source_date": "2025-01-13"
+    },
+    "eia-63848": {
+      "source": "https://countyofkingsca.gov/home/showpublisheddocument/34972/638580970784670000",
+      "source_date": "2024-08-05"
+    },
+    "eia-68809": {
+      "source": "https://www.businesswire.com/news/home/20251104712295/en",
+      "source_date": "2025-11-04"
+    },
+    "eia-67759": {
+      "source": "https://www.dteenergy.com/us/en/business/community-and-news/renewable-energy/energy-storage.html",
+      "source_date": "2026-12-12"
+    },
+    "eia-67285": {
+      "source": "https://www.longroadenergy.com/portfolio/sun-streams-3/",
+      "source_date": "2026-12-12"
+    },
+    "eia-67503": {
+      "source": "https://www.longroadenergy.com/portfolio/serrano/",
+      "source_date": "2026-12-12"
+    },
+    "eia-69058": {
+      "source": "https://www.clenera.com/projects/co-bar-solar-complex",
+      "source_date": "2026-12-12"
+    },
+    "eia-67535": {
+      "source": "https://interchange.puc.texas.gov/Documents/53385_3791_1544262.PDF",
+      "source_date": "2025-10-01"
+    },
+    "eia-62175": {
+      "source": "https://www.wecc.org/sites/default/files/documents/progress_report/2025/Diablo%20Energy%20Storage%202025%20APR.pdf",
+      "source_date": "2025-01-08"
+    },
+    "eia-65489": {
+      "source": "https://www.engie-na.com/dickens",
+      "source_date": "2026-12-12"
+    },
+    "eia-65490": {
+      "source": "https://www.engie-na.com/hydra",
+      "source_date": "2026-12-12"
+    },
+    "eia-65491": {
+      "source": "https://www.engie-na.com/paleo",
+      "source_date": "2026-12-12"
+    },
+    "eia-66286": {
+      "source": "https://arevonenergy.com/news/releases/arevon-commences-operations-at-its-200-megawatt-peregrine-energy-storage-project-in-san-diego/",
+      "source_date": "2025-06-25"
+    },
+    "eia-66337": {
+      "source": "https://newtools.cira.state.tx.us/upload/page/5874/2023/new_tax_1__november_29_2023.pdf",
+      "source_date": "2024-01-09"
+    },
+    "eia-66881": {
+      "source": "https://aesindiana.com/pike-county",
+      "source_date": "2026-12-12"
+    },
+    "eia-67236": {
+      "source": "https://nadbank.org/cofidan-projects/anemoi-energy-storage-project-in-hidalgo-county-texas",
+      "source_date": "2023-09-29"
+    },
+    "eia-67654": {
+      "source": "https://interchange.puc.texas.gov/Documents/35077_2090_1480696.PDF",
+      "source_date": "2025-03-18"
+    },
+    "eia-67711": {
+      "source": "https://www.portlandgeneral.com/news/2025-08-pge-energizes-475-mw-of-battery-energy-storage-to-boost-grid",
+      "source_date": "2025-08-07"
+    },
+    "eia-67761": {
+      "source": "https://agendalink.fortbendcountytx.gov/mindocs/2023/CCTR/20231205_3857/minutes/3647%5F31B%5Fsigned%5Fagreement%5F%2D%2Epdf",
+      "source_date": "2023-12-08"
+    },
+    "eia-67869": {
+      "source": "https://www.portlandgeneral.com/news/2025-08-pge-energizes-475-mw-of-battery-energy-storage-to-boost-grid",
+      "source_date": "2025-08-07"
+    },
+    "eia-68529": {
+      "source": "https://edp.com/en/north-america/na/media/edp-renewables-and-srp-celebrate-completion-800-mwh-flatland-energy-storage",
+      "source_date": "2026-06-09"
+    },
+    "eia-68582": {
+      "source": "https://www.businesswire.com/news/home/20250709318098/en/Lydian-Energy-Secures-$233M-in-Project-Financing-to-Advance-Battery-Storage-Projects-Across-Texas",
+      "source_date": "2025-07-09"
+    },
+    "eia-69100": {
+      "source": "https://www.mortenson.com/projects/rocky-mountain-solar-storage",
+      "source_date": "2026-04-30"
+    },
+    "eia-69255": {
+      "capacity_mwh": 400,
+      "source": "https://aoprenewables.com/press-releases",
+      "source_date": "2025-09-25"
+    },
+    "eia-62079": {
+      "source": "https://www.alliantenergy.com/our-energy/energy-storage/whispering-willow-north",
+      "source_date": "2026-12-12"
+    },
+    "eia-67249": {
+      "source": "https://agendalink.fortbendcountytx.gov/docs/2026/CCTR/20260514_4087/67953%5FRock%5FRose%5F%2D%5FFort%5FBend%5FCounty%5FAgreement%5FPilot%2EFINAL%2EGF%5Fv3%5Fsigned%2Epdf",
+      "source_date": "2026-05-01"
+    },
+    "eia-67250": {
+      "source": "https://interchange.puc.texas.gov/Documents/35077_2138_1500134.PDF",
+      "source_date": "2025-05-19"
+    },
+    "eia-67945": {
+      "source": "https://ceqanet.lci.ca.gov/2023020116",
+      "source_date": "2023-02-03"
+    },
+    "eia-68031": {
+      "source": "https://vesperenergy.com/projects/",
+      "source_date": "2026-12-12"
+    },
+    "eia-68299": {
+      "year_online": 2028,
+      "capacity_mwh": 800,
+      "source": "https://brightnightpower.com/tualatin/",
+      "source_date": "2026-12-12"
+    }
+  }
+}

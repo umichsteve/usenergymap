@@ -5,3 +5,4 @@ data/contacts/
 data/queues/
 projects_staging.json
 .screenshots/
+data/eia_overrides.staging.json
