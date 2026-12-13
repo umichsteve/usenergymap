@@ -289,6 +289,36 @@ def merge_duplicate_eia_plants(entries: list[dict]) -> list[dict]:
     return merged
 
 
+OVERRIDES_FILE = ROOT / "data" / "eia_overrides.json"
+OVERRIDE_FIELDS = {"status", "capacity_mw", "capacity_mwh", "operator", "year_online",
+                   "name", "source", "source_date"}
+
+
+def apply_overrides(entries: list[dict]) -> list[dict]:
+    """Apply reviewed corrections from data/eia_overrides.json, if present.
+
+    The file maps "eia-<Plant ID>" to {field: value}. Each value was checked
+    against a primary source (see projects_staging.json). Only fields in
+    OVERRIDE_FIELDS are applied; ids no longer in EIA-860M are reported and skipped.
+    """
+    if not OVERRIDES_FILE.exists():
+        return entries
+    overrides = json.loads(OVERRIDES_FILE.read_text()).get("overrides", {})
+    by_id = {e["id"]: e for e in entries}
+    applied = missing = 0
+    for pid, fields in overrides.items():
+        e = by_id.get(pid)
+        if e is None:
+            missing += 1
+            continue
+        for k, v in fields.items():
+            if k in OVERRIDE_FIELDS:
+                e[k] = v
+        applied += 1
+    print(f"[ingest] overrides: applied {applied}, not in this EIA file {missing}")
+    return entries
+
+
 def main():
     slug, url = latest_workbook()
     print(f"[ingest] using EIA-860M slug: {slug}")
@@ -309,6 +339,7 @@ def main():
     print(f"[ingest]   -> {len(planned)} unique planned plants")
 
     eia_entries = merge_duplicate_eia_plants(operating + planned)
+    eia_entries = apply_overrides(eia_entries)
     print(f"[ingest]   -> {len(eia_entries)} unique EIA plant entries after cross-sheet merge")
 
     # Merge with existing projects.json — preserve hand-curated, replace EIA-sourced

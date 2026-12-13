@@ -18,6 +18,9 @@ const staging = JSON.parse(readFileSync(join(ROOT, "projects_staging.json"), "ut
 
 const fixes = [];
 for (const row of staging.rows) {
+  // eia- rows are rebuilt by scripts/ingest_eia.py each month; their approved
+  // fields go through data/eia_overrides.json instead (see README in the PR).
+  if (row.id.startsWith("eia-")) continue;
   const fields = {};
   const sources = new Set();
   for (const [key, f] of Object.entries(row.fields || {})) {
