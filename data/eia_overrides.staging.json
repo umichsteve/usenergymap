@@ -327,6 +327,231 @@
       "capacity_mwh": 800,
       "source": "https://brightnightpower.com/tualatin/",
       "source_date": "2026-12-12"
+    },
+    "eia-68341": {
+      "source": "https://brightnightpower.com/greenwater/",
+      "source_date": "2025-12-18"
+    },
+    "eia-68348": {
+      "status": "under_construction",
+      "source": "https://finviz.com/news/355768/oci-energy-and-cps-energy-break-ground-on-alamo-city-battery-energy-storage-project",
+      "source_date": "2026-05-19"
+    },
+    "eia-68349": {
+      "source": "https://www.ocienergy.com/?p=1778",
+      "source_date": "2026-04-30"
+    },
+    "eia-68350": {
+      "source": "https://www.ocienergy.com/?p=1778",
+      "source_date": "2026-04-30"
+    },
+    "eia-68360": {
+      "source": "https://www.ocienergy.com/?p=1778",
+      "source_date": "2026-04-30"
+    },
+    "eia-68361": {
+      "source": "https://www.ocienergy.com/?p=1778",
+      "source_date": "2026-04-30"
+    },
+    "eia-68362": {
+      "source": "https://www.ocienergy.com/?p=1778",
+      "source_date": "2026-04-30"
+    },
+    "eia-68363": {
+      "source": "https://www.ocienergy.com/?p=1778",
+      "source_date": "2026-04-30"
+    },
+    "eia-68364": {
+      "source": "https://www.ocienergy.com/?p=1778",
+      "source_date": "2026-04-30"
+    },
+    "eia-69155": {
+      "source": "https://kalkinemedia.com/news/world-news/vitis-energy-achieves-financial-close-on-battery-energy-storage-project-apache-hill-energy-center",
+      "source_date": "2025-06-26"
+    },
+    "eia-69189": {
+      "status": "under_construction",
+      "source": "https://enbridge.com/projects-and-infrastructure/public-awareness/cowboy-solar-and-bess-project",
+      "source_date": "2026-12-13"
+    },
+    "eia-69637": {
+      "source": "https://www.ocienergy.com/?p=564",
+      "source_date": "2026-08-20"
+    },
+    "eia-69641": {
+      "source": "https://www.ocienergy.com/?p=1778",
+      "source_date": "2026-04-30"
+    },
+    "eia-69723": {
+      "source": "https://www.businesswire.com/news/home/20250916237211/en/Flatiron-Reaches-Financial-Close-on-Largest-Battery-Energy-Storage-Project-in-Massachusetts",
+      "source_date": "2025-09-16"
+    },
+    "eia-70138": {
+      "source": "https://poweralliance.org/2026/04/21/tva-and-plus-powers-crawfish-creek-energy-storage-sign-on-200-mw-battery-project-to-strengthen-power-affordability-and-american-energy-dominance/",
+      "source_date": "2026-04-21"
+    },
+    "eia-69946": {
+      "source": "https://www.clearwayenergygroup.com/?p=7142",
+      "source_date": "2026-02-05"
+    },
+    "eia-68153": {
+      "capacity_mw": 50,
+      "capacity_mwh": 198,
+      "source": "https://pscdocs.utah.gov/misc/25docs/2599901/338261FremontSlrNtcSlfCrtifctnExmptWhlslGnrtrSts2-13-2025.pdf",
+      "source_date": "2025-02-13"
+    },
+    "eia-66908": {
+      "source": "https://www.edf-re.com/press-release/edf-renewables-north-america-signs-agreement-with-southern-california-public-power-authority-for-solarstorage-energy-project/",
+      "source_date": "2024-02-27"
+    },
+    "eia-65410": {
+      "source": "https://www.acciona-energia.com/projects/cunningham-battery-storage",
+      "source_date": "2026-12-13"
+    },
+    "eia-67498": {
+      "source": "https://www.wecc.org/Reliability/AES%20McFarland%202023%20APR.pdf",
+      "source_date": "2023-06-12"
+    },
+    "eia-68814": {
+      "source": "https://interchange.puc.texas.gov/Documents/53385_3791_1544262.PDF",
+      "source_date": "2025-10-01"
+    },
+    "eia-69151": {
+      "source": "https://nadbank.org/cofidan-projects/arroyo-energy-storage-portfolio-in-cameron-county-texas",
+      "source_date": "2024-05-08"
+    },
+    "eia-69761": {
+      "source": "https://psc.wi.gov/Pages/CommissionActions/CasePages/DawnBreak.aspx",
+      "source_date": "2026-10-21"
+    },
+    "eia-65492": {
+      "source": "https://www.engie-na.com/?p=16549",
+      "source_date": "2026-12-13"
+    },
+    "eia-68940": {
+      "source": "https://www.smud.org/Corporate/Environmental-Leadership/Power-Sources/Country-Acres-Clean-Power-project",
+      "source_date": "2026-12-13"
+    },
+    "eia-69148": {
+      "source": "https://www.nasdaq.com/press-release/duke-energy-brings-new-grid-battery-line-former-allen-coal-plant-2026-01-14",
+      "source_date": "2026-01-14"
+    },
+    "eia-64859": {
+      "source": "https://www.businesswire.com/news/home/20240717196955/en/Intersect-Power-Secures-%24837-Million-in-Project-Financing-to-Build-1-GWh-of-Battery-Energy-Storage-Systems-BESS-in-Texas",
+      "source_date": "2024-07-17"
+    },
+    "eia-65644": {
+      "source": "https://www.businesswire.com/news/home/20240717196955/en/Intersect-Power-Secures-%24837-Million-in-Project-Financing-to-Build-1-GWh-of-Battery-Energy-Storage-Systems-BESS-in-Texas",
+      "source_date": "2024-07-17"
+    },
+    "eia-65645": {
+      "source": "https://www.businesswire.com/news/home/20240717196955/en/Intersect-Power-Secures-%24837-Million-in-Project-Financing-to-Build-1-GWh-of-Battery-Energy-Storage-Systems-BESS-in-Texas",
+      "source_date": "2024-07-17"
+    },
+    "eia-65860": {
+      "source": "https://www.engie-na.com/project/avila/",
+      "source_date": "2026-12-13"
+    },
+    "eia-70256": {
+      "source": "https://www.smud.org/Corporate/Environmental-Leadership/Power-Sources/Dry-Creek-Energy-Storage-Project",
+      "source_date": "2026-12-13"
+    },
+    "eia-59871": {
+      "capacity_mwh": 600,
+      "source": "https://www.blm.gov/press-release/blm-announces-desert-quartzite-solar-fully-operational",
+      "source_date": "2024-12-16"
+    },
+    "eia-63172": {
+      "source": "https://prnewswire.com/news-releases/d-e-shaw-renewable-investments-announces-the-acquisition-and-debt-financing-closing-of-arroyo-solar--storage-301379983.html",
+      "source_date": "2021-09-20"
+    },
+    "eia-65589": {
+      "source": "https://www.engie-na.com/project/carina/",
+      "source_date": "2026-12-13"
+    },
+    "eia-65711": {
+      "source": "https://arevonenergy.com/news/releases/arevon-announces-commercial-operations-at-vikings-solar-plus-storage-project-in-imperial-county-california/",
+      "source_date": "2024-11-21"
+    },
+    "eia-66637": {
+      "source": "https://www.wecc.org/Reliability/AES%20McFarland%202023%20APR.pdf",
+      "source_date": "2023-06-12"
+    },
+    "eia-66916": {
+      "source": "https://totalenergies.com/node/25556",
+      "source_date": "2026-12-13"
+    },
+    "eia-66951": {
+      "source": "https://edp.com/en/north-america/na/media/edp-renewables-north-america-unveils-200-mw-solar-and-150-mw-energy-storage",
+      "source_date": "2025-05-06"
+    },
+    "eia-67549": {
+      "source": "https://puc.idaho.gov/Fileroom/PublicFiles/ELEC/IPC/IPCE2320/OrdNotc/20231127Final_Order_No_36011.pdf",
+      "source_date": "2023-11-27"
+    },
+    "eia-67598": {
+      "source": "https://www.nacleanenergy.com/energy-storage/esvolta-brings-three-large-scale-storage-projects-on-line-in-texas-meeting-2025-summer-peak",
+      "source_date": "2025-07-31"
+    },
+    "eia-68456": {
+      "source": "https://interchange.puc.texas.gov/Documents/35077_2013_1449235.PDF",
+      "source_date": "2024-12-13"
+    },
+    "eia-68499": {
+      "source": "https://www.rwe.com/en/press/rwe-clean-energy/2024-10-02-rwe-starts-construction-of-450-mw-bess-in-the-us/",
+      "source_date": "2024-10-02"
+    },
+    "eia-68500": {
+      "source": "https://www.rwe.com/en/press/rwe-clean-energy/2024-10-02-rwe-starts-construction-of-450-mw-bess-in-the-us/",
+      "source_date": "2024-10-02"
+    },
+    "eia-68580": {
+      "source": "https://www.businesswire.com/news/home/20250709318098/en/Lydian-Energy-Secures-$233M-in-Project-Financing-to-Advance-Battery-Storage-Projects-Across-Texas",
+      "source_date": "2025-07-09"
+    },
+    "eia-68799": {
+      "source": "https://puc.idaho.gov/Fileroom/PublicFiles/ELEC/IPC/IPCE2416/OrdNotc/20241108Final_Order_No_36386.pdf",
+      "source_date": "2024-11-08"
+    },
+    "eia-68842": {
+      "source": "https://www.engie-na.com/project/chillingham/",
+      "source_date": "2026-12-13"
+    },
+    "eia-68866": {
+      "source": "https://www.finanzen.net/nachricht/aktien/desri-and-el-paso-electric-announce-start-of-construction-at-santa-teresa-solar-storage-facility-in-do\u00f1a-ana-county-nm-14626368",
+      "source_date": "2025-07-14"
+    },
+    "eia-68879": {
+      "source": "https://www.finanzen.net/nachricht/aktien/nightpeak-energy-announces-commercial-operation-of-150-mw-battery-storage-facility-near-houston-14940927",
+      "source_date": "2025-10-03"
+    },
+    "eia-69152": {
+      "source": "https://marigold-khaki-fme6.squarespace.com",
+      "source_date": "2026-12-13"
+    },
+    "eia-69424": {
+      "source": "https://www.webull.com/news/15899275411910656",
+      "source_date": "2026-11-10"
+    },
+    "eia-1047": {
+      "source": "https://www.energy.gov/sites/default/files/2026-02/260211_IPL%20Lansing%20BESS_CX_FINAL.pdf",
+      "source_date": "2026-02-27"
+    },
+    "eia-67964": {
+      "source": "https://www.energy.gov/sites/default/files/2024-11/CX-270742.pdf",
+      "source_date": "2024-11-07"
+    },
+    "eia-68932": {
+      "source": "https://ceqanet.lci.ca.gov/Project/2024010434",
+      "source_date": "2026-04-03"
+    },
+    "eia-69974": {
+      "source": "https://www.nacleanenergy.com/energy-storage/plus-power-battery-storage-project-wins-public-service-company-of-new-mexico-award",
+      "source_date": "2024-11-25"
+    },
+    "eia-70218": {
+      "source": "https://www.project.nexteraenergyresources.com/selma-energy-center",
+      "source_date": "2026-12-13"
     }
   }
 }
