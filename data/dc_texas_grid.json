@@ -1,0 +1,137 @@
+{
+  "_about": "Sidecar for data-centers/texas.html only. Not part of projects.json or the paid export. grid: ERCOT | SPP | WECC | On-site | Unconfirmed. likely=true means inferred from co-located generation or a trade tracker, not stated by the operator or a filing.",
+  "checked_at": "2026-12-15",
+  "ercot_audit": {
+    "date_label": "December 10, 2026",
+    "facilities": 429,
+    "requested_gw": 177.4,
+    "no_customer": 286,
+    "no_customer_pct": 67,
+    "batch_zero_kept": 344,
+    "batch_zero_kept_mw": 180072,
+    "batch_zero_disqualified": 18,
+    "batch_zero_disqualified_gw": 11.2,
+    "sources": [
+      {
+        "label": "Data Center State and Community Impact Report",
+        "url": "https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf"
+      },
+      {
+        "label": "Batch Zero audit filing (PUC Project No. 59142)",
+        "url": "https://www.ercot.com/files/docs/2026/12/10/Cover-Letter-for-PUC-Filing-of-Batch-Zero-Eligibility-Verification-and-Audit-Report.pdf"
+      }
+    ]
+  },
+  "grid_by_id": {
+    "dc-fermi-matador-amarillo": {
+      "grid": "SPP",
+      "basis": "Fermi's own presentation to ERCOT says the site is not in or interconnected with ERCOT; it sits in the SPP footprint in Southwestern Public Service territory, with most power planned on site",
+      "source": "https://www.ercot.com/files/docs/2026/11/30/4-The-Path-Less-Taken-and-Increasingly-Attractive-Making-BTM-Operate-Like-an-Integrated-Utility.pdf"
+    },
+    "dc-vantage-frontier": {
+      "grid": "On-site",
+      "basis": "Powered by VoltaGrid's 2,582 MW behind-the-meter gas plant, reported to run independently of ERCOT",
+      "source": "https://constructionreviewonline.com/texas-permits-voltagrids-2-58-gw-gas-plant-to-power-vantages-25b-ai-campus/"
+    },
+    "dc-sweetwater1": {
+      "grid": "ERCOT",
+      "basis": "IREN says substation energization connected the site to the ERCOT grid",
+      "source": "https://iren.gcs-web.com/news-releases/news-release-details/iren-announces-successful-energization-sweetwater-1"
+    },
+    "dc-stargate-abilene": {
+      "grid": "ERCOT",
+      "basis": "Oracle fact sheet says the campus connects directly to ERCOT, with on-site gas as backup",
+      "source": "https://arrington.house.gov/UploadedFiles/FINAL_Oracle_OAI_Data_Center_Fact_Sheet_092225b.pdf"
+    },
+    "dc-stargate-milam": {
+      "grid": "ERCOT",
+      "basis": "Trade tracker lists Oncor as the serving utility; no primary filing found",
+      "source": "https://baxtel.com/data-center/sb-energy-milam-county-2",
+      "likely": true
+    },
+    "dc-meta-el-paso": {
+      "grid": "WECC",
+      "basis": "Served by El Paso Electric, which is in the Western Interconnection and not part of ERCOT",
+      "source": "https://www.utilitydive.com/news/texas-puc-approves-el-paso-electrics-500m-gas-plant-to-serve-meta-data-ce/876401/"
+    },
+    "dc-aligned-caprock": {
+      "grid": "SPP",
+      "basis": "Aligned names Xcel Energy as power partner; Xcel's Texas utility, Southwestern Public Service, is in SPP",
+      "source": "https://aligneddc.com/press-release/aligned-breaks-ground-on-project-caprock/"
+    },
+    "dc-google-armstrong-county": {
+      "grid": "ERCOT",
+      "basis": "A large load campus in the county shares a wind farm's point of interconnection with ERCOT; the report names the developer, not Google",
+      "source": "https://datacenterknowledge.com/energy-power-supply/texas-tests-new-rules-for-ai-campuses-behind-existing-power-plants",
+      "likely": true
+    },
+    "dc-google-haskell-county": {
+      "grid": "ERCOT",
+      "basis": "Co-located solar and storage are in the ERCOT interconnection queue; no statement for the data center itself",
+      "source": "https://www.interconnection.fyi/project/ercot-26inr0310",
+      "likely": true
+    },
+    "dc-google-pampa": {
+      "grid": "ERCOT",
+      "basis": "Co-located wind project holds ERCOT generator interconnection agreements; the Google release names no grid",
+      "source": "https://www.infrasure.ai/project/ercot-26inr0113-meitner-wind",
+      "likely": true
+    },
+    "dc-google-wilbarger-county": {
+      "grid": "Unconfirmed",
+      "basis": "No public source states the grid for this campus"
+    },
+    "dc-msft-sanantonio": {
+      "grid": "ERCOT",
+      "basis": "County lies wholly inside the ERCOT region"
+    },
+    "dc-meta-temple": {
+      "grid": "ERCOT",
+      "basis": "County lies wholly inside the ERCOT region"
+    },
+    "dc-google-midlothian": {
+      "grid": "ERCOT",
+      "basis": "County lies wholly inside the ERCOT region"
+    },
+    "dc-compass-redoak": {
+      "grid": "ERCOT",
+      "basis": "County lies wholly inside the ERCOT region"
+    },
+    "dc-coreweave-plano": {
+      "grid": "ERCOT",
+      "basis": "County lies wholly inside the ERCOT region"
+    },
+    "dc-digitalrealty-garland": {
+      "grid": "ERCOT",
+      "basis": "County lies wholly inside the ERCOT region"
+    },
+    "dc-cyrusone-sanantonio": {
+      "grid": "ERCOT",
+      "basis": "County lies wholly inside the ERCOT region"
+    },
+    "dc-ntt-garland": {
+      "grid": "ERCOT",
+      "basis": "County lies wholly inside the ERCOT region"
+    },
+    "dc-lambda-allen": {
+      "grid": "ERCOT",
+      "basis": "County lies wholly inside the ERCOT region"
+    },
+    "dc-equinix-da11": {
+      "grid": "ERCOT",
+      "basis": "County lies wholly inside the ERCOT region"
+    },
+    "dc-meta-fort-worth": {
+      "grid": "ERCOT",
+      "basis": "County lies wholly inside the ERCOT region"
+    },
+    "dc-google-red-oak": {
+      "grid": "ERCOT",
+      "basis": "County lies wholly inside the ERCOT region"
+    },
+    "dc-coreweave-denton": {
+      "grid": "ERCOT",
+      "basis": "County lies wholly inside the ERCOT region"
+    }
+  }
+}

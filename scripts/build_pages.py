@@ -275,6 +275,44 @@ def fmt_announced(date_str, precision):
         return "—"
     return "—"
 
+def load_tx_grid():
+    """ERCOT large load context and per-campus grid region for the Texas data center page.
+    Sidecar file so projects.json (the paid dataset) is untouched until the field is promoted."""
+    path = os.path.join(ROOT, "data", "dc_texas_grid.json")
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+def tx_ercot_block(plist, tx):
+    """Context block: how the curated Texas list relates to ERCOT's large load queue."""
+    a = tx["ercot_audit"]
+    grid = tx["grid_by_id"]
+    in_ercot = [p for p in plist if grid.get(p["id"], {}).get("grid") == "ERCOT"]
+    other = [p for p in plist if grid.get(p["id"], {}).get("grid") not in (None, "ERCOT", "Unconfirmed")]
+    unconf = len(plist) - len(in_ercot) - len(other)
+    likely = sum(1 for p in in_ercot if grid[p["id"]].get("likely"))
+    likely_txt = (f" ({fmt(likely)} of those inferred from co-located generation or a trade source"
+                  f" rather than stated outright, marked likely)") if likely else ""
+    pipe = [p for p in plist if p["status"] in PIPELINE]
+    unconf_txt = f" {fmt(unconf)} {"is" if unconf == 1 else "are"} not yet confirmed." if unconf else ""
+    links = " and ".join(f'<a href="{esc(r["url"])}" target="_blank" rel="noopener">{esc(r["label"])}</a>' for r in a["sources"])
+    return f"""
+  <h2 id="ercot">How this map compares with the ERCOT large load queue</h2>
+  <p>ERCOT's {esc(a["date_label"])} reports to the Public Utility Commission of Texas count
+     {fmt(a["facilities"])} data center facilities seeking a grid connection, requesting
+     {a["requested_gw"]} GW between them. {fmt(a["no_customer"])} of those facilities
+     ({a["no_customer_pct"]}%) reported no end-use customer for their computing capacity. The same
+     day, ERCOT's Batch Zero audit kept {fmt(a["batch_zero_kept"])} large loads and disqualified
+     {fmt(a["batch_zero_disqualified"])} ({a["batch_zero_disqualified_gw"]} GW), which it did not name.
+     Sources: {links}.</p>
+  <p>This map is narrower on purpose. It lists the {fmt(len(plist))} Texas campuses that have a named
+     operator and a public source, {fmt(len(pipe))} of them planned or under construction, so it is
+     not a count of the queue. Texas is also not all ERCOT: {fmt(len(in_ercot))} of the
+     {fmt(len(plist))} campuses here connect to ERCOT{likely_txt}, and {fmt(len(other))} are served
+     by another grid or mainly by on-site generation.{unconf_txt} The Grid column in the tables
+     on this page shows which is which, with a source where one exists.</p>"""
+
 def dc_stats(projects):
     """Headline figures for a set of data center rows. MW counts only rows with a disclosed figure."""
     n = len(projects)
@@ -286,7 +324,7 @@ def dc_stats(projects):
             "op": sum(1 for p in projects if p["status"] == "operating"),
             "states": len({p["state"] for p in projects})}
 
-def dc_table(projects, show_state=True):
+def dc_table(projects, show_state=True, grid=None):
     """Data center rows ranked by MW. County and Announced live in their own columns; the mixed table omits both."""
     rows = []
     for p in sorted(projects, key=lambda x: (x.get("capacity_mw") or 0, x.get("investment_usd") or 0), reverse=True):
@@ -303,9 +341,17 @@ def dc_table(projects, show_state=True):
         badge = {"operating":"op","under_construction":"uc","planned":"pl","announced":"pl","queued":"qu"}.get(p["status"],"pl")
         src = f'<a href="{esc(p["source"])}" target="_blank" rel="noopener">source ↗</a>' if p.get("source") else ""
         announced = fmt_announced(p.get("announcement_date"), p.get("announcement_date_precision"))
+        grid_td = ""
+        if grid is not None:
+            g = grid.get(p["id"]) or {}
+            label = esc(g.get("grid") or "Unconfirmed") + (" (likely)" if g.get("likely") else "")
+            if g.get("source"):
+                title = (' title="' + esc(g["basis"]) + '"') if g.get("basis") else ""
+                label = '<a href="' + esc(g["source"]) + '" target="_blank" rel="noopener"' + title + ">" + label + "</a>"
+            grid_td = f"<td>{label}</td>"
         rows.append(
             f'<tr id="{esc(p["id"])}"><td><strong><a href="/map#{esc(p["id"])}">{esc(p["name"])}</a></strong></td>'
-            f'<td>{esc(p.get("operator","—"))}</td><td>{esc(loc)}</td><td>{esc(county) or "—"}</td><td>{mw}</td>'
+            f'<td>{esc(p.get("operator","—"))}</td><td>{esc(loc)}</td><td>{esc(county) or "—"}</td>{grid_td}<td>{mw}</td>'
             f'<td>{fmt_usd(p.get("investment_usd"))}</td>'
             f'<td><span class="badge {badge}">{status_label(p["status"])}</span></td>'
             f'<td>{announced}</td>'
@@ -313,7 +359,7 @@ def dc_table(projects, show_state=True):
         )
     return (
         '<div style="overflow-x:auto;"><table class="deftable"><thead><tr>'
-        '<th>Campus</th><th>Operator</th><th>Location</th><th>County</th><th>Power</th><th>Investment</th>'
+        '<th>Campus</th><th>Operator</th><th>Location</th><th>County</th>' + ('<th>Grid</th>' if grid is not None else '') + '<th>Power</th><th>Investment</th>'
         '<th>Status</th><th>Announced</th><th>Year</th><th>Source</th></tr></thead><tbody>'
         + "".join(rows) + "</tbody></table></div>"
     )
@@ -440,13 +486,16 @@ def main():
         desc = (f"Map of {fmt(st['n'])} data center campuses in {name}: {fmt(st['op'])} operating and "
                 f"{fmt(st['pipe'])} planned or under construction, with operator, county, power in MW "
                 f"and a public source on every row.")
+        tx = load_tx_grid() if code == "TX" else None
+        grid = tx["grid_by_id"] if tx else None
+        ercot_block = tx_ercot_block(plist, tx) if tx else ""
         pipe_block = ""
         if pipe:
             pipe_block = f"""
   <h2>Planned and under construction in {esc(name)}</h2>
   <p>{fmt(len(pipe))} {esc(name)} campuses are announced, planned or being built, with
      {fmt(st['pipe_mw'])} MW of disclosed power between them.</p>
-  {dc_table(pipe, show_state=False)}"""
+  {dc_table(pipe, show_state=False, grid=grid)}"""
         body = head(title, desc, f"{SITE}/data-centers/{slug}") + f"""
 <section><div class="wrap"><article class="prose" style="max-width:1040px;">
   <p class="kicker"><a href="/data-centers">US data center map</a> · {esc(name)}</p>
@@ -461,11 +510,11 @@ def main():
      for definitions.</p>
   <p><a class="btn btn-primary" href="/map?type=data_center&state={esc(code)}">Open the full {esc(name)} map →</a>
      <a class="btn btn-ghost" href="/state/{slug}">{esc(name)} battery storage and all projects →</a></p>
-{pipe_block}
+{pipe_block}{ercot_block}
 {SAMPLE_CAPTURE.format(source=f"data-centers/{slug}")}{TEXAS_SAMPLE_CAPTURE.format(source="data-centers-texas-sample") if code == "TX" else ""}
 {data_cta(plist)}
   <h2>All {esc(name)} data centers</h2>
-  {dc_table(plist, show_state=False)}
+  {dc_table(plist, show_state=False, grid=grid)}
 </article></div></section>
 <script src="/assets/lead-capture.js" defer></script>{chr(10) + '<script src="/assets/newsletter-signup.js" defer></script>' if code == "TX" else ""}
 {FOOTER}"""
