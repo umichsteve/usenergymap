@@ -7,6 +7,8 @@ Outputs (at repo root):
   operator/<slug>.html    — one page per operator with >= MIN_OPERATOR projects
   data-centers.html       — data center map landing page  (served at /data-centers)
   data-centers/<slug>.html — one data center map page per state with >= MIN_DC_STATE campuses
+  bess/<slug>.html        — one battery storage page per state with any storage projects
+  bess.html (state cards) — static /bess/<slug> links written between the BESS_STATE_LINKS markers
   explore.html            — hub linking every state + operator page
   sitemap.xml             — all canonical URLs
   robots.txt              — points crawlers at the sitemap
@@ -223,7 +225,15 @@ def stat_cards(projects):
       <div class="stat"><div class="num st">{fmt(op)}</div><div class="lbl">operating</div></div>
 {queued_card}    </div>"""
 
-def project_table(projects, show_state=True, show_operator=True):
+def op_link(op, op_slugs):
+    """Operator name, linked to /operator/<slug> when that operator has a generated page."""
+    if not op:
+        return "Not listed"
+    if op_slugs and op in op_slugs:
+        return f'<a href="/operator/{op_slugs[op]}">{esc(op)}</a>'
+    return esc(op)
+
+def project_table(projects, show_state=True, show_operator=True, op_slugs=None):
     rows = []
     for p in sorted(projects, key=lambda x: (x.get("capacity_mw") or 0), reverse=True):
         loc = f'{esc(p.get("city",""))}, {esc(p.get("state",""))}' if show_state else esc(p.get("city",""))
@@ -234,7 +244,8 @@ def project_table(projects, show_state=True, show_operator=True):
             mw = "—"
         badge = {"operating":"op","under_construction":"uc","planned":"pl","announced":"pl","queued":"qu"}.get(p["status"],"pl")
         src = f'<a href="{esc(p["source"])}" target="_blank" rel="noopener">source ↗</a>' if p.get("source") else ""
-        opcell = f"<td>{esc(p.get('operator','—'))}</td>" if show_operator else ""
+        opcell = (f"<td>{op_link(p.get('operator'), op_slugs) if op_slugs else esc(p.get('operator','—'))}</td>"
+                  if show_operator else "")
         rows.append(
             f'<tr><td><strong>{esc(p["name"])}</strong></td>{opcell}<td>{typ}</td>'
             f'<td>{loc}</td><td>{mw}</td>'
@@ -378,6 +389,156 @@ def dc_statbar(st, margin="0 0 32px"):
       <div class="stat"><div class="num bess">{fmt(st["op"])}</div><div class="lbl">operating</div></div>
     </div>"""
 
+def plural(n, one, many):
+    return one if n == 1 else many
+
+def operators_section(plist, op_slugs, heading, intro):
+    """Operators with a generated /operator page that have projects in plist, ranked by
+    project count here, then MW here. Every figure is counted from plist."""
+    counts = {}
+    for p in plist:
+        op = p.get("operator")
+        if op in op_slugs:
+            c = counts.setdefault(op, {"n": 0, "mw": 0})
+            c["n"] += 1
+            c["mw"] += p.get("capacity_mw") or 0
+    if not counts:
+        return ""
+    cards = "".join(
+        f'<a class="card" href="/operator/{op_slugs[op]}" style="display:block;text-decoration:none;">'
+        f'<h3 style="margin:0 0 4px;">{esc(op)}</h3>'
+        f'<p style="margin:0;">{fmt(c["n"])} {plural(c["n"], "project", "projects")} here · {fmt(c["mw"])} MW</p></a>'
+        for op, c in sorted(counts.items(), key=lambda kv: (-kv[1]["n"], -kv[1]["mw"], kv[0]))
+    )
+    return f"""
+  <h2 id="operators">{heading}</h2>
+  <p>{intro}</p>
+  <div class="cards" style="margin:0 0 28px;">{cards}</div>"""
+
+def operator_states_section(op, plist, state_slugs, bess_state_slugs):
+    """States an operator has tracked projects in, ranked by project count, linking to each state page."""
+    counts = {}
+    for p in plist:
+        c = counts.setdefault(p["state"], {"n": 0, "mw": 0, "bess": 0})
+        c["n"] += 1
+        c["mw"] += p.get("capacity_mw") or 0
+        if p["type"] == "bess":
+            c["bess"] += 1
+    cards = ""
+    for code, c in sorted(counts.items(), key=lambda kv: (-kv[1]["n"], -kv[1]["mw"], kv[0])):
+        if code not in state_slugs:
+            continue
+        name = STATE_NAMES.get(code, code)
+        bess_line = ""
+        if c["bess"] and code in bess_state_slugs:
+            bess_line = (f'<p style="margin:6px 0 0;"><a href="/bess/{bess_state_slugs[code]}">'
+                         f'{esc(name)} battery storage projects</a></p>')
+        cards += (f'<div class="card"><h3 style="margin:0 0 4px;"><a href="/state/{state_slugs[code]}">{esc(name)}</a></h3>'
+                  f'<p style="margin:0;">{fmt(c["n"])} {esc(op)} {plural(c["n"], "project", "projects")} · {fmt(c["mw"])} MW</p>'
+                  f'{bess_line}</div>')
+    if not cards:
+        return ""
+    return f"""
+  <h2 id="states">{esc(op)} projects by state</h2>
+  <p>Each state below links to its full profile, with every tracked project there and the other operators active in it.</p>
+  <div class="cards" style="margin:0 0 28px;">{cards}</div>"""
+
+BESS_PIPELINE = ("under_construction", "planned", "announced")
+
+def bess_stats(projects):
+    """Headline figures for a set of storage rows. MWh and duration count only rows that report MWh."""
+    with_mwh = [p for p in projects if p.get("capacity_mwh") and p.get("capacity_mw")]
+    mwh = sum(p["capacity_mwh"] for p in with_mwh)
+    mw_of_mwh = sum(p["capacity_mw"] for p in with_mwh)
+    pipe = [p for p in projects if p["status"] in BESS_PIPELINE]
+    queued = [p for p in projects if p["status"] == "queued"]
+    years = [p["year_online"] for p in projects if p["status"] == "operating" and isinstance(p.get("year_online"), int)]
+    return {"n": len(projects),
+            "mw": sum(p.get("capacity_mw") or 0 for p in projects),
+            "op": sum(1 for p in projects if p["status"] == "operating"),
+            "op_mw": sum(p.get("capacity_mw") or 0 for p in projects if p["status"] == "operating"),
+            "pipe": len(pipe), "pipe_mw": sum(p.get("capacity_mw") or 0 for p in pipe),
+            "queued": len(queued), "queued_mw": sum(p.get("capacity_mw") or 0 for p in queued),
+            "n_mwh": len(with_mwh), "mwh": mwh,
+            "duration": (mwh / mw_of_mwh) if mw_of_mwh else None,
+            "ops": len({p.get("operator") for p in projects if p.get("operator")}),
+            "first_year": min(years) if years else None}
+
+def bess_statbar(st):
+    queued = (f'      <div class="stat"><div class="num st">{fmt(st["queued"])}</div>'
+              f'<div class="lbl">in interconnection queue</div></div>\n') if st["queued"] else ""
+    return f"""    <div class="statbar" style="margin:0 0 32px;">
+      <div class="stat"><div class="num bess">{fmt(st["n"])}</div><div class="lbl">battery storage {plural(st["n"], "project", "projects")}</div></div>
+      <div class="stat"><div class="num mw">{fmt(st["mw"])}</div><div class="lbl">MW of storage power</div></div>
+      <div class="stat"><div class="num dc">{fmt(st["op"])}</div><div class="lbl">operating</div></div>
+      <div class="stat"><div class="num st">{fmt(st["pipe"])}</div><div class="lbl">planned or under construction</div></div>
+{queued}    </div>"""
+
+def bess_table(projects, op_slugs):
+    """Storage rows ranked by MW. Missing values read n/a."""
+    rows = []
+    for p in sorted(projects, key=lambda x: (x.get("capacity_mw") or 0, x.get("capacity_mwh") or 0), reverse=True):
+        mw = (("~" if p.get("capacity_estimated") else "") + fmt(p["capacity_mw"]) + " MW") if p.get("capacity_mw") else "n/a"
+        mwh = fmt(p["capacity_mwh"]) + " MWh" if p.get("capacity_mwh") else "n/a"
+        badge = {"operating":"op","under_construction":"uc","planned":"pl","announced":"pl","queued":"qu"}.get(p["status"],"pl")
+        src = f'<a href="{esc(p["source"])}" target="_blank" rel="noopener">source ↗</a>' if p.get("source") else ""
+        rows.append(
+            f'<tr id="{esc(p["id"])}"><td><strong><a href="/map#{esc(p["id"])}">{esc(p["name"])}</a></strong></td>'
+            f'<td>{op_link(p.get("operator"), op_slugs)}</td><td>{esc(p.get("city") or "n/a")}</td>'
+            f'<td>{esc(p.get("county_name") or "n/a")}</td><td>{mw}</td><td>{mwh}</td>'
+            f'<td><span class="badge {badge}">{status_label(p["status"])}</span></td>'
+            f'<td>{esc(p.get("year_online") or "n/a")}</td><td>{src}</td></tr>'
+        )
+    return (
+        '<div style="overflow-x:auto;"><table class="deftable"><thead><tr>'
+        '<th>Project</th><th>Operator</th><th>City</th><th>County</th><th>Power</th><th>Energy</th>'
+        '<th>Status</th><th>Year</th><th>Source</th></tr></thead><tbody>'
+        + "".join(rows) + "</tbody></table></div>"
+    )
+
+def bess_meta(name, st):
+    """Unique title and a meta description of 160 characters or less, every figure from the data."""
+    title = f"{name} Battery Storage Projects: {fmt(st['n'])} BESS {plural(st['n'], 'Site', 'Sites')} Mapped | US Energy Map"
+    proj = f"{fmt(st['n'])} battery storage (BESS) {plural(st['n'], 'project', 'projects')}"
+    options = [
+        (f"{proj} in {name} totaling {fmt(st['mw'])} MW: {fmt(st['op'])} operating, "
+         f"{fmt(st['pipe'])} planned or under construction. Operator, MWh, status and source."),
+        (f"{proj} in {name} totaling {fmt(st['mw'])} MW: {fmt(st['op'])} operating, "
+         f"{fmt(st['pipe'])} planned or under construction."),
+        f"{proj} in {name} totaling {fmt(st['mw'])} MW, with operator, status and source.",
+    ]
+    desc = next((d for d in options if len(d) <= 160), options[-1][:160])
+    return title, desc
+
+BESS_LINKS_START = "<!-- BESS_STATE_LINKS:START (generated by scripts/build_pages.py) -->"
+BESS_LINKS_END = "<!-- BESS_STATE_LINKS:END -->"
+
+def inject_bess_state_links(bess_by_state, bess_state_slugs):
+    """Write a static, crawlable list of /bess/<state> links into the hand-authored bess.html."""
+    path = os.path.join(ROOT, "bess.html")
+    if not os.path.exists(path):
+        return
+    src = open(path, encoding="utf-8").read()
+    if BESS_LINKS_START not in src or BESS_LINKS_END not in src:
+        print("bess.html has no BESS_STATE_LINKS markers; state links not injected")
+        return
+    cards = "".join(
+        f'<a class="card" href="/bess/{bess_state_slugs[code]}" style="display:block;text-decoration:none;">'
+        f'<h3 style="margin:0 0 4px;">{esc(STATE_NAMES.get(code, code))}</h3>'
+        f'<p style="margin:0;">{fmt(len(plist))} BESS {plural(len(plist), "project", "projects")} · '
+        f'{fmt(sum(p.get("capacity_mw") or 0 for p in plist))} MW</p></a>'
+        for code, plist in sorted(bess_by_state.items(),
+                                  key=lambda kv: (-sum(p.get("capacity_mw") or 0 for p in kv[1]), kv[0]))
+        if code in bess_state_slugs
+    )
+    block = f'{BESS_LINKS_START}\n    <div class="cards" id="state-cards">{cards}</div>\n    {BESS_LINKS_END}'
+    pre, rest = src.split(BESS_LINKS_START, 1)
+    _, post = rest.split(BESS_LINKS_END, 1)
+    new = pre + block + post
+    if new != src:
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(new)
+
 def write(path, content):
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
@@ -389,10 +550,25 @@ def main():
     projects = data.get("projects", [])
     urls = ["/", "/map", "/explore", "/changelog", "/data", "/data-centers", "/bess", "/license", "/methodology", "/about", "/disclosure", "/guides/home-backup-power"]
 
-    # ---- State pages ----
+    # Lookups every page type links through, computed before any page is written so
+    # state pages can link operators and storage pages, and operator pages can link states.
     by_state = {}
     for p in projects:
         by_state.setdefault(p["state"], []).append(p)
+    state_slugs = {code: kebab(STATE_NAMES.get(code, code)) for code in by_state}
+    by_op = {}
+    for p in projects:
+        op = p.get("operator")
+        if op:
+            by_op.setdefault(op, []).append(p)
+    op_slugs = {op: kebab(op) for op, plist in by_op.items() if len(plist) >= MIN_OPERATOR}
+    bess_by_state = {}
+    for p in projects:
+        if p["type"] == "bess":
+            bess_by_state.setdefault(p["state"], []).append(p)
+    bess_state_slugs = {code: state_slugs[code] for code in bess_by_state}
+
+    # ---- State pages ----
 
     state_links = []
     for code, plist in sorted(by_state.items(), key=lambda kv: -len(kv[1])):
@@ -406,6 +582,12 @@ def main():
         canonical = f"{SITE}/state/{slug}"
         dc_link = (f' <a class="btn btn-ghost" href="/data-centers/{slug}">{esc(name)} data center map →</a>'
                    if dc >= MIN_DC_STATE else "")
+        bess_link = (f' <a class="btn btn-ghost" href="/bess/{bess_state_slugs[code]}">{esc(name)} battery storage projects →</a>'
+                     if code in bess_state_slugs else "")
+        ops_block = operators_section(
+            plist, op_slugs, f"Operators active in {esc(name)}",
+            f"Operators with a tracked portfolio page that have projects in {esc(name)}, ranked by "
+            f"how many of their projects are here. Each links to that operator's full project list.")
         body = head(title, desc, canonical) + f"""
 <section><div class="wrap"><article class="prose" style="max-width:980px;">
   <p class="kicker">State profile</p>
@@ -416,11 +598,12 @@ def main():
      ranked by capacity. Battery projects come from the federal EIA-860M inventory and, for projects
      still in development, grid operators' interconnection queues; data centers are hand-curated with
      a public source on each entry. See the <a href="/methodology">methodology</a> for details.</p>
-  <p><a class="btn btn-primary" href="/map?state={esc(code)}">View {esc(name)} on the map →</a>{dc_link}</p>
+  <p><a class="btn btn-primary" href="/map?state={esc(code)}">View {esc(name)} on the map →</a>{dc_link}{bess_link}</p>
+{ops_block}
 {SAMPLE_CAPTURE.format(source=f"state/{slug}")}{TEXAS_SAMPLE_CAPTURE.format(source="state-texas-sample") if code == "TX" else ""}
 {data_cta(plist)}
   <h2>All {esc(name)} projects</h2>
-  {project_table(plist, show_state=False, show_operator=True)}
+  {project_table(plist, show_state=False, show_operator=True, op_slugs=op_slugs)}
 </article></div></section>
 <script src="/assets/lead-capture.js" defer></script>{chr(10) + '<script src="/assets/newsletter-signup.js" defer></script>' if code == "TX" else ""}
 {FOOTER}"""
@@ -429,12 +612,6 @@ def main():
         state_links.append((name, slug, n, mw))
 
     # ---- Operator pages ----
-    by_op = {}
-    for p in projects:
-        op = p.get("operator")
-        if op:
-            by_op.setdefault(op, []).append(p)
-
     op_links = []
     for op, plist in sorted(by_op.items(), key=lambda kv: -len(kv[1])):
         if len(plist) < MIN_OPERATOR:
@@ -455,6 +632,7 @@ def main():
   <p>Every {esc(op)} data center and battery storage project we track, ranked by capacity.
      See the <a href="/methodology">methodology</a> for how this data is sourced and defined.</p>
   <p><a class="btn btn-primary" href="/map?operator={esc(op)}">View {esc(op)} on the map →</a></p>
+{operator_states_section(op, plist, state_slugs, bess_state_slugs)}
 {data_cta(plist)}
   <h2>All {esc(op)} projects</h2>
   {project_table(plist, show_state=True, show_operator=False)}
@@ -469,7 +647,6 @@ def main():
     # state pages and the bare /map title do not answer. These pages filter the same dataset
     # to data centers, lead with the live map, and put the build pipeline first.
     dcs = [p for p in projects if p["type"] == "data_center"]
-    op_slugs = {op: slug for op, slug, _, _ in op_links}
     dc_by_state = {}
     for p in dcs:
         dc_by_state.setdefault(p["state"], []).append(p)
@@ -643,6 +820,105 @@ def main():
 {FOOTER}"""
     write("data-centers.html", dc_hub)
 
+    # ---- Battery storage state pages ----
+    # /bess is a top landing page, so each state with storage projects gets its own page at
+    # /bess/<state>, built the same way as /data-centers/<state>. Every figure is counted here.
+    descs = set()
+    for code, slug in sorted(bess_state_slugs.items()):
+        plist = bess_by_state[code]
+        name = STATE_NAMES.get(code, code)
+        st = bess_stats(plist)
+        title, desc = bess_meta(name, st)
+        assert len(desc) <= 160, (code, len(desc))
+        assert desc not in descs, ("duplicate BESS meta description", code)
+        descs.add(desc)
+        has_dc_page = code in dc_state_pages
+        mwh_line = ""
+        if st["n_mwh"]:
+            if st["n_mwh"] == 1:
+                mwh_line = (f" Energy capacity is reported for 1 of {fmt(st['n'])} "
+                            f"{plural(st['n'], 'project', 'projects')}: {fmt(st['mwh'])} MWh, a duration of "
+                            f"{st['duration']:.1f} hours (MWh per MW).")
+            else:
+                mwh_line = (f" Energy capacity is reported for {fmt(st['n_mwh'])} of {fmt(st['n'])} projects: "
+                            f"{fmt(st['mwh'])} MWh between them, an average duration of {st['duration']:.1f} "
+                            f"hours (MWh per MW) across those projects.")
+        first_line = (f" The earliest operating project listed came online in {st['first_year']}."
+                      if st["first_year"] else "")
+        pipe_line = ""
+        if st["pipe"] or st["queued"]:
+            parts = []
+            if st["pipe"]:
+                parts.append(f"{fmt(st['pipe'])} {plural(st['pipe'], 'project is', 'projects are')} planned or under "
+                             f"construction ({fmt(st['pipe_mw'])} MW)")
+            if st["queued"]:
+                parts.append(f"{fmt(st['queued'])} {plural(st['queued'], 'sits', 'sit')} in a grid operator's "
+                             f"interconnection queue ({fmt(st['queued_mw'])} MW)")
+            pipe_line = " " + " and ".join(parts) + "."
+        n_src = sum(1 for p in plist if p.get("source"))
+        n_eia = sum(1 for p in plist if "eia.gov" in (p.get("source") or ""))
+        op_line = (f"{fmt(st['op'])} {plural(st['op'], 'is', 'are')} operating with {fmt(st['op_mw'])} MW of power."
+                   if st["op"] else "None of them is operating yet.")
+        if n_eia == len(plist):
+            eia_line = f" {'This record comes' if n_eia == 1 else 'All of these records come'} from the federal EIA-860M inventory."
+        elif n_eia == 0:
+            eia_line = (" These records come from grid operators' interconnection queues, FERC filings or operator"
+                        " announcements rather than the federal EIA-860M inventory.")
+        else:
+            eia_line = (f" {fmt(n_eia)} of these {fmt(len(plist))} records {plural(n_eia, 'comes', 'come')} from the federal"
+                        f" EIA-860M inventory; the rest come from grid operators' interconnection queues, FERC filings"
+                        f" or operator announcements.")
+        src_line = (" A public source is linked on every row." if n_src == len(plist)
+                    else f" A public source is linked on {fmt(n_src)} of {fmt(len(plist))} rows.")
+        ops_block = operators_section(
+            plist, op_slugs, f"Battery storage operators in {esc(name)}",
+            f"Operators with a tracked portfolio page that run or are developing storage in {esc(name)}, "
+            f"ranked by project count here.")
+        dc_btn = (f'\n     <a class="btn btn-ghost" href="/data-centers/{slug}">{esc(name)} data center map →</a>'
+                  if has_dc_page else "")
+        body = head(title, desc, f"{SITE}/bess/{slug}") + f"""
+<section><div class="wrap"><article class="prose" style="max-width:1040px;">
+  <p class="kicker"><a href="/bess">US battery storage database</a> · {esc(name)}</p>
+  <h1>{esc(name)} battery storage projects</h1>
+  <p class="sub">{fmt(st['n'])} BESS {plural(st['n'], 'project', 'projects')} · {fmt(st['mw'])} MW · {fmt(st['ops'])} {plural(st['ops'], 'operator', 'operators')}</p>
+{dc_map_frame(f"type=bess&state={esc(code)}", f"Map of battery storage projects in {name}")}
+{bess_statbar(st)}
+  <p>Every utility-scale battery energy storage (BESS) project we track in {esc(name)}, ranked by power.
+     {op_line}{pipe_line}{mwh_line}{first_line}{eia_line}{src_line} See the
+     <a href="/methodology">methodology</a> for what the federal inventory does and does not cover.</p>
+  <p><a class="btn btn-primary" href="/map?type=bess&state={esc(code)}">Open the {esc(name)} storage map →</a>
+     <a class="btn btn-ghost" href="/state/{slug}">All {esc(name)} projects →</a>{dc_btn}</p>
+{ops_block}
+{SAMPLE_CAPTURE.format(source=f"bess/{slug}")}
+{data_cta(plist)}
+  <h2>All {esc(name)} battery storage projects</h2>
+  {bess_table(plist, op_slugs)}
+  <p>Tracking other states? See the <a href="/bess">US battery storage database</a> for every state.</p>
+</article></div></section>
+<script src="/assets/lead-capture.js" defer></script>
+{FOOTER}"""
+        write(f"bess/{slug}.html", body)
+        urls.append(f"/bess/{slug}")
+
+    # Prune storage state pages whose state no longer has storage projects; 301 them to /bess.
+    bess_dir = os.path.join(ROOT, "bess")
+    os.makedirs(bess_dir, exist_ok=True)
+    bess_pruned = [fn[:-5] for fn in sorted(os.listdir(bess_dir))
+                   if fn.endswith(".html") and fn[:-5] not in set(bess_state_slugs.values())]
+    for slug in bess_pruned:
+        os.remove(os.path.join(bess_dir, slug + ".html"))
+    if bess_pruned:
+        vpath = os.path.join(ROOT, "vercel.json")
+        v = json.load(open(vpath))
+        existing = {r["source"] for r in v.get("redirects", [])}
+        for slug in bess_pruned:
+            src = f"/bess/{slug}"
+            if src not in existing:
+                v.setdefault("redirects", []).append({"source": src, "destination": "/bess", "permanent": True})
+        with open(vpath, "w") as f:
+            f.write(json.dumps(v, indent=2) + "\n")
+    inject_bess_state_links(bess_by_state, bess_state_slugs)
+
     # ---- Explore hub ----
     state_items = "".join(
         f'<a class="card" href="/state/{slug}" style="display:block;text-decoration:none;">'
@@ -735,7 +1011,8 @@ def main():
             f.write(json.dumps(v, indent=2) + "\n")
 
     print(f"Generated {len(state_links)} state pages, {len(op_links)} operator pages, "
-          f"data center map hub + {len(dc_state_pages)} state data center pages, explore hub, sitemap ({len(urls)} urls), robots.txt")
+          f"data center map hub + {len(dc_state_pages)} state data center pages, "
+          f"{len(bess_state_slugs)} state battery storage pages, explore hub, sitemap ({len(urls)} urls), robots.txt")
 
 if __name__ == "__main__":
     main()
