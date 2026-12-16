@@ -210,6 +210,21 @@ Both are rebuilt by the monthly refresh workflow along with the other generated 
 never drift. The layer is still ~160 hand-curated campuses; growing it is the next lever for these
 pages (see open question 6).
 
+## Battery storage state pages and operator cross-links (Dec 2026)
+
+`/bess` is a top landing page, so `scripts/build_pages.py` also generates:
+
+- `/bess/<state>` for every state with at least one storage project, built like `/data-centers/<state>`:
+  live map, stat bar, a summary paragraph, operators active there, and the full project table (MW, MWh,
+  status, year, source). Every figure, including the title and meta description (160 characters or
+  less, asserted at build time), is counted from `projects.json`. A state that loses all storage rows
+  is pruned and 301'd to `/bess`.
+- The state cards on the hand-authored `bess.html` are written between the `BESS_STATE_LINKS` markers,
+  so the links are static HTML a crawler can follow.
+- State pages carry an "Operators active in" section and link operator names in the project table to
+  `/operator/<slug>`; operator pages list their states with links back to `/state/<slug>` and
+  `/bess/<slug>`.
+
 ## Open questions for next phase
 
 1. **Information architecture.** Is a single full-screen map the right home
