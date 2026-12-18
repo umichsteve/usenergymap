@@ -667,6 +667,41 @@
       "capacity_mwh": 144,
       "source": "https://www.clearwayenergygroup.com/press-releases/clearway-completes-oahus-second-utility-scale-solar-battery-farm/",
       "source_date": "2023-01-12"
+    },
+    "eia-62529": {
+      "capacity_mwh": 120,
+      "source": "https://www.hawaiianelectric.com/hale-kuawehi-solar-and-battery-storage-project-adds-more-renewable-energy-to-hawaii-island-grid",
+      "source_date": "2025-04-10"
+    },
+    "eia-60656": {
+      "year_online": 2015,
+      "source": "https://www.edf-re.com/press-release/edf-renewable-energy-announces-commercial-operation-first-battery-storage-project",
+      "source_date": "2016-02-24"
+    },
+    "eia-64255": {
+      "capacity_mwh": 40,
+      "source": "https://tva.com/environment/environmental-stewardship/environmental-reviews/nepa-detail/vonore-battery-energy-storage-system-and-associated-subsystem",
+      "source_date": "2022-01-18"
+    },
+    "eia-66925": {
+      "capacity_mwh": 80,
+      "source": "https://www.siliconranch.com/stories/silicon-ranch-mcneal-ribbon-cutting/",
+      "source_date": "2023-10-09"
+    },
+    "eia-70512": {
+      "capacity_mwh": 70,
+      "source": "https://www.energy.gov/node/4844693",
+      "source_date": "2024-09"
+    },
+    "eia-62541": {
+      "year_online": 2022,
+      "source": "https://www.3blmedia.com/news/duke-energy-floridas-innovative-battery-storage-projects-provide-customer-grid-benefits",
+      "source_date": "2022-04-08"
+    },
+    "eia-66785": {
+      "capacity_mwh": 60,
+      "source": "https://www.businesswire.com/news/home/20260115405115/en",
+      "source_date": "2026-01-15"
     }
   }
 }
