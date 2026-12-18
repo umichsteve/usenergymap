@@ -37,7 +37,7 @@ const dir = mkdtempSync(join(tmpdir(), "promote-staging-"));
 const tmp = join(dir, "fixes.json");
 writeFileSync(tmp, JSON.stringify(fixes, null, 2));
 const args = [join(ROOT, "scripts", "apply-record-fixes.mjs"), "--fixes", relative(ROOT, tmp),
-              "--allow-new-fields", "source_date"];
+              "--allow-new-fields", "source_date,hidden,hidden_reason"];
 if (process.argv.includes("--check")) args.push("--check");
 console.log(`[promote] ${fixes.length} records with approved fields`);
 execFileSync(process.execPath, args, { stdio: "inherit", cwd: ROOT });

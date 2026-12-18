@@ -386,7 +386,7 @@ def write(path, content):
 
 def main():
     data = json.load(open(os.path.join(ROOT, "projects.json")))
-    projects = data.get("projects", [])
+    projects = [p for p in data.get("projects", []) if not p.get("hidden")]
     urls = ["/", "/map", "/explore", "/changelog", "/data", "/data-centers", "/bess", "/license", "/methodology", "/about", "/disclosure", "/guides/home-backup-power"]
 
     # ---- State pages ----

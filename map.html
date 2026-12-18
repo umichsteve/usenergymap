@@ -340,7 +340,7 @@
     return;
   }
 
-  const projects = data.projects || [];
+  const projects = (data.projects || []).filter(p => !p.hidden);
   document.getElementById('updated').textContent =
     `${projects.length} projects · updated ${data.last_updated || '—'}`;
 

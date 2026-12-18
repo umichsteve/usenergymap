@@ -302,7 +302,7 @@
 
   // Live counts in the hero so the page never quotes a stale number.
   fetch('/projects.json').then(r => r.json()).then(d => {
-    const ps = d.projects || [];
+    const ps = (d.projects || []).filter(p => !p.hidden);
     const mw = ps.reduce((a, p) => a + (p.capacity_mw || 0), 0);
     document.getElementById('hero-count').textContent = ps.length.toLocaleString();
     document.getElementById('hero-gw').textContent = (mw / 1000).toFixed(0) + ' GW';

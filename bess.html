@@ -243,7 +243,7 @@
   };
 
   fetch('/projects.json').then(function (r) { return r.json(); }).then(function (d) {
-    var bess = (d.projects || []).filter(function (p) { return p.type === 'bess'; });
+    var bess = (d.projects || []).filter(function (p) { return p.type === 'bess' && !p.hidden; });
     if (!bess.length) return;
 
     var mw = bess.reduce(function (a, p) { return a + (p.capacity_mw || 0); }, 0);

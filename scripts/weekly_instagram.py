@@ -36,7 +36,7 @@ def esc(s): return html.escape(str(s if s is not None else ""))
 def fmt(n): return f"{int(round(n)):,}"
 
 def load():
-    return json.load(open(os.path.join(ROOT, "projects.json"))).get("projects", [])
+    return [p for p in json.load(open(os.path.join(ROOT, "projects.json"))).get("projects", []) if not p.get("hidden")]
 
 def whats_new(projects):
     ids = {p["id"] for p in projects}
