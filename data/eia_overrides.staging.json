@@ -737,6 +737,62 @@
       "capacity_mwh": 1000,
       "source": "https://content.govdelivery.com/accounts/MNPUBUC/bulletins/363dc4d",
       "source_date": "2023-07-06"
+    },
+    "eia-69353": {
+      "year_online": 2025,
+      "source": "https://eastpointenergy.com/east-point-energys-first-texas-project-reaches-commercial-operation/",
+      "source_date": "2025-10-23"
+    },
+    "eia-69365": {
+      "capacity_mwh": 15,
+      "source": "https://www.prnewswire.com/news-releases/smt-energy-energizes-first-standalone-battery-energy-storage-project-in-the-city-of-dallas-302518047.html",
+      "source_date": "2025-07-31"
+    },
+    "eia-69727": {
+      "capacity_mw": 9,
+      "source": "https://onsitepartners.cyberoptik.co/?p=25198",
+      "source_date": "2022-06"
+    },
+    "eia-70604": {
+      "status": "operating",
+      "capacity_mwh": 28,
+      "source": "https://energydigital.com/globenewswire/3358695",
+      "source_date": "2026-09-09"
+    },
+    "eia-55369": {
+      "capacity_mwh": 30,
+      "source": "https://www.hawaiianelectric.com/hawaiian-electric-announces-approval-of-two-renewable-energy-project-contracts",
+      "source_date": "2026-07-09"
+    },
+    "eia-67899": {
+      "capacity_mwh": 14.8,
+      "source": "https://navyyard.org/blog/michael-kennedy-dedicates-battery-storage-project-at-the-philadelphia-navy-yard/",
+      "source_date": "2021-08-12"
+    },
+    "eia-68285": {
+      "capacity_mwh": 30,
+      "source": "https://www.hawaiianelectric.com/hawaiian-electric-announces-approval-of-two-renewable-energy-project-contracts",
+      "source_date": "2026-07-09"
+    },
+    "eia-64743": {
+      "capacity_mwh": 20,
+      "source": "https://ceqanet.lci.ca.gov/Project/2020060432",
+      "source_date": "2020-08-21"
+    },
+    "eia-65250": {
+      "year_online": 2022,
+      "source": "https://www.ncelectriccooperatives.com/who-we-are/spotlight/randolph-emcs-new-battery-storage-system-will-enhance-reliability-for-members",
+      "source_date": "2022-11-02"
+    },
+    "eia-65531": {
+      "year_online": 2022,
+      "source": "https://www.alliantenergy.com/our-energy/energy-storage/cedar-rapids",
+      "source_date": "2026-12-18"
+    },
+    "eia-66497": {
+      "capacity_mwh": 20,
+      "source": "https://convergentep.com/nyc",
+      "source_date": "2026-12-18"
     }
   }
 }
