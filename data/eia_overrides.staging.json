@@ -855,6 +855,16 @@
       "capacity_mw": 1.5,
       "source": "https://greatriverenergy.com/what-we-do/cambridge-energy-storage-project",
       "source_date": "2025-05-21"
+    },
+    "eia-60562": {
+      "year_online": 2019,
+      "source": "https://greenmountainpower.com/?p=7097",
+      "source_date": "2021-02-24"
+    },
+    "eia-62579": {
+      "capacity_mwh": 2.5,
+      "source": "https://nexamp.com/project/plainfield-solar-storage",
+      "source_date": "2026-12-18"
     }
   }
 }
