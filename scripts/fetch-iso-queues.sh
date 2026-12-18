@@ -103,5 +103,7 @@ if (( ${#FAILED} )); then
   print
 fi
 
-python3 -m pip install --quiet openpyxl
+# Homebrew Python refuses system-wide installs (PEP 668), so install for the
+# current user only, and only when openpyxl is missing.
+python3 -c "import openpyxl" 2>/dev/null || python3 -m pip install --user --break-system-packages --quiet openpyxl
 python3 scripts/ingest_iso_queue_bess.py

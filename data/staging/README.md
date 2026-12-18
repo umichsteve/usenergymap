@@ -34,16 +34,18 @@ rows). The ISO's own wording is kept verbatim in `queue_status`, and
 | ISO | in_study | ia_pending | ia_executed | under_construction | suspended | unknown |
 |---|---|---|---|---|---|---|
 | CAISO | 16 | 0 | 49 | 0 | 1 | 0 |
-| ERCOT | 385 | 0 | 35 | 63 | 0 | 0 |
-| SPP | 62 | 6 | 3 | 0 | 2 | 5 |
+| ERCOT | 385 | 0 | 98 | 0 | 0 | 0 |
+| SPP | 63 | 6 | 3 | 0 | 2 | 5 |
 | NYISO | 62 | 8 | 5 | 5 | 0 | 0 |
 | ISO-NE | 44 | 0 | 0 | 0 | 0 | 0 |
-| **Total** | **569** | **14** | **92** | **68** | **3** | **5** |
+| MISO | 107 | 0 | 3 | 0 | 0 | 0 |
+| **Total** | **677** | **14** | **158** | **5** | **3** | **5** |
 
 Stage rules: CAISO from the Interconnection Agreement Status and Suspension
-Status columns; ERCOT `under_construction` when ERCOT reports financial
-security and notice to proceed (or energization approval), `ia_executed` when
-an IA signed date is published; SPP from its Status text; NYISO from the
+Status columns; ERCOT `ia_executed` when an IA signed date, financial security and
+notice to proceed, or energization approval is published (ERCOT publishes no
+construction status, so none is inferred; the detail stays in `queue_status`);
+rows whose queue file gives no state (104 MISO requests) are held, not staged; SPP from its Status text; NYISO from the
 numeric project status code (10 = IA in progress, 11 = IA completed, 12 to 13
 = construction or test; cluster projects are all in study); ISO-NE from the
 IA and FAC columns.
@@ -99,8 +101,8 @@ same project.
 
 ```zsh
 cd ~/path/to/usenergymap
-python3 scripts/merge_iso_queue_bess.py --county-centroids --dry-run
-python3 scripts/merge_iso_queue_bess.py --county-centroids
+python3 scripts/merge_iso_queue_bess.py --dry-run
+python3 scripts/merge_iso_queue_bess.py
 ```
 
 `--county-centroids` places each row at its Census 2020 county internal point

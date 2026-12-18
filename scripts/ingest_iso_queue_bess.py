@@ -242,8 +242,11 @@ def read_ercot(raw, asof_hint):
         ia_d = to_date(ia)
         fin = str(r[12] or "").strip()  # Financial Security and Notice to Proceed
         energized = to_date(r[h.index("Approved for Energization")])
-        stage = ("under_construction" if energized or fin == "Yes" else
-                 "ia_executed" if ia_d else "in_study")
+        # ERCOT does not publish a construction status. Financial security,
+        # notice to proceed and energization approval are kept verbatim in
+        # queue_status; the normalized stage stays at ia_executed so the site
+        # never claims "under construction" on an inference.
+        stage = "ia_executed" if (ia_d or energized or fin == "Yes") else "in_study"
         status_bits = [str(r[h.index("Project Status")] or "").strip()]
         status_bits.append(f"IA signed {ia_d}" if ia_d else "no IA")
         if fin == "Yes":
@@ -632,6 +635,13 @@ def main():
             if row["id"] in seen:
                 continue
             seen.add(row["id"])
+            if not row.get("state"):
+                # No state in the queue file: the row cannot be placed on the map
+                # or checked against existing projects, so hold it for review.
+                held.append({**row, "held_match_id": None,
+                             "held_reason": "queue file gives no state for this request"})
+                n_h += 1
+                continue
             mid, why = find_match({**row, "_synthetic_name": synthetic}, existing, by_qid)
             if mid:
                 held.append({**row, "held_match_id": mid, "held_reason": why})

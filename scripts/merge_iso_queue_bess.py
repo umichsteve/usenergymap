@@ -76,11 +76,13 @@ def load_gazetteer():
 
 def main():
     ap = argparse.ArgumentParser()
-    g = ap.add_mutually_exclusive_group(required=True)
+    g = ap.add_mutually_exclusive_group()
     g.add_argument("--county-centroids", action="store_true")
     g.add_argument("--allow-null-coords", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
+    if not a.allow_null_coords:
+        a.county_centroids = True  # default: county centre points, flagged approximate
 
     text = PROJECTS.read_text()
     existing_ids = {p["id"] for p in json.loads(text)["projects"]}
