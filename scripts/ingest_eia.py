@@ -294,6 +294,18 @@ OVERRIDE_FIELDS = {"status", "capacity_mw", "capacity_mwh", "operator", "year_on
                    "name", "source", "source_date"}
 
 
+MONTHS = ["january", "february", "march", "april", "may", "june",
+          "july", "august", "september", "october", "november", "december"]
+
+
+def slug_to_month(slug: str) -> str | None:
+    """october_generator2026 -> 2026-10. None if the slug is not in that form."""
+    m = re.fullmatch(r"([a-z]+)_generator(\d{4})", slug or "")
+    if not m or m.group(1) not in MONTHS:
+        return None
+    return f"{m.group(2)}-{MONTHS.index(m.group(1)) + 1:02d}"
+
+
 def apply_overrides(entries: list[dict]) -> list[dict]:
     """Apply reviewed corrections from data/eia_overrides.json, if present.
 
@@ -339,6 +351,12 @@ def main():
     print(f"[ingest]   -> {len(planned)} unique planned plants")
 
     eia_entries = merge_duplicate_eia_plants(operating + planned)
+    # Every eia- row is verified against this federal file, so its source date is the
+    # file month (e.g. "2026-10"). Overrides below can replace it with a newer primary source.
+    file_month = slug_to_month(slug)
+    if file_month:
+        for e in eia_entries:
+            e["source_date"] = file_month
     eia_entries = apply_overrides(eia_entries)
     print(f"[ingest]   -> {len(eia_entries)} unique EIA plant entries after cross-sheet merge")
 
@@ -375,7 +393,9 @@ def main():
         s = re.sub(r"\b(gen|gi|siss|tc)[- ]?\d{2,4}[- ]?\w*\b", "", s, flags=re.I)
         return norm_name(s)
 
-    bess_curated = [p for p in kept if p.get("id", "").startswith("bess-")]
+    # Hidden bess- rows have no public source, so they must not suppress real EIA
+    # plants nearby. They stay in projects.json but take no part in the dedupe.
+    bess_curated = [p for p in kept if p.get("id", "").startswith("bess-") and not p.get("hidden")]
     iso_rows = [p for p in kept if p.get("id", "").startswith("iso-")]
 
     bess_by_state = {}

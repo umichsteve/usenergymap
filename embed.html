@@ -46,7 +46,7 @@
 (async function () {
   const res = await fetch('/projects.json', { cache: 'no-cache' });
   const data = await res.json();
-  let projects = data.projects || [];
+  let projects = (data.projects || []).filter(p => !p.hidden);
 
   // Optional filtering via query params: ?state=TX&operator=Meta&type=bess&status=operating
   const qs = new URLSearchParams(location.search);

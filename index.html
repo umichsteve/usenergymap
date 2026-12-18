@@ -229,7 +229,7 @@
     try {
       const res = await fetch('/projects.json', { cache: 'no-cache' });
       const data = await res.json();
-      const p = data.projects || [];
+      const p = (data.projects || []).filter(x => !x.hidden);
       const bess = p.filter(x => x.type === 'bess').length;
       const mw = p.reduce((s, x) => s + (x.capacity_mw || 0), 0);
       const states = new Set(p.map(x => x.state)).size;
