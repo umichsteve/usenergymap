@@ -518,7 +518,7 @@
       "source_date": "2026-12-13"
     },
     "eia-68866": {
-      "source": "https://www.finanzen.net/nachricht/aktien/desri-and-el-paso-electric-announce-start-of-construction-at-santa-teresa-solar-storage-facility-in-do\u00f1a-ana-county-nm-14626368",
+      "source": "https://www.finanzen.net/nachricht/aktien/desri-and-el-paso-electric-announce-start-of-construction-at-santa-teresa-solar-storage-facility-in-doña-ana-county-nm-14626368",
       "source_date": "2025-07-14"
     },
     "eia-68879": {
@@ -552,6 +552,59 @@
     "eia-70218": {
       "source": "https://www.project.nexteraenergyresources.com/selma-energy-center",
       "source_date": "2026-12-13"
+    },
+    "eia-64197": {
+      "capacity_mwh": 548,
+      "source": "https://americas.rwe.com/press/2023-06-14-rwe-connects-its-first-utility-scale-battery-storage-project-to-the-california-grid/",
+      "source_date": "2023-06-14"
+    },
+    "eia-70098": {
+      "capacity_mwh": 542,
+      "source": "https://puc.eip.mn.gov/web/project/16354",
+      "source_date": "2026-12-18"
+    },
+    "eia-69965": {
+      "capacity_mw": 127,
+      "capacity_mwh": 508,
+      "source": "https://www.eolus.com/en/projects/roccasecca",
+      "source_date": "2026-12-18"
+    },
+    "eia-1355": {
+      "capacity_mwh": 500,
+      "source": "https://psc.ky.gov/pscecf/2022-00402/rick.lovekamp@lge-ku.com/04112025095819/Closed/20250411_LGE_KU_Brown_BESS_Start_Construction.pdf",
+      "source_date": "2025-04-11"
+    },
+    "eia-66896": {
+      "capacity_mwh": 301,
+      "source": "https://canadiansolar.gcs-web.com/node/16631",
+      "source_date": "2026-02-05"
+    },
+    "eia-67973": {
+      "capacity_mwh": 450,
+      "source": "https://www.businesswire.com/news/home/20260210477513/en/",
+      "source_date": "2026-02-10"
+    },
+    "eia-69027": {
+      "status": "operating",
+      "year_online": 2025,
+      "capacity_mwh": 200,
+      "source": "https://www.rwe.com/en/press/rwe-americas/2026-03-05-rwe-commissions-2-gw-of-new-energy-projects-in-the-us/",
+      "source_date": "2026-03-05"
+    },
+    "eia-69059": {
+      "capacity_mwh": 400,
+      "source": "https://www.clenera.com/projects/crimsonorchard",
+      "source_date": "2026-12-18"
+    },
+    "eia-69254": {
+      "capacity_mwh": 400,
+      "source": "https://www.tep.com/news/work-begins-next-year-on-teps-largest-solar-plus-battery-system/",
+      "source_date": "2024-09-13"
+    },
+    "eia-69352": {
+      "year_online": 2026,
+      "source": "https://www.equinor.com/news/20260903-citrus-flatts-energy-center",
+      "source_date": "2026-09-03"
     }
   }
 }
