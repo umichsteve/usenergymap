@@ -2,8 +2,8 @@
   "about": "Staged verification results for projects.json. Nothing here is live. Each field change carries old, new, source and source date; Approved fields on non-EIA rows are promoted by node scripts/promote-staging.mjs (dry run: --check). Approved fields on eia- rows go to the EIA-860M refresh pipeline via data/eia_overrides.staging.json, because scripts/ingest_eia.py rebuilds every eia- row each month. EIA-860M check: every eia- and bess- row was also checked against EIA-860M october_generator2026 on Steve's Mac (PR #52); the result sits in each row's eia860m_check. Fields with route eia_refresh are set by scripts/ingest_eia.py itself. Fields hidden/hidden_reason keep a row in projects.json but off the site.",
   "checked_at": "2026-12-18",
   "counts": {
-    "changed": 108,
-    "confirmed": 1597,
+    "changed": 114,
+    "confirmed": 1591,
     "could_not_verify": 89
   },
   "rows": [
@@ -38952,22 +38952,40 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.psc.nd.gov/webdocs/newsroom/newsrelease/2025/12-19-25 Northern Divide Energy Storage.pdf",
+        "source_title": "ND PSC news release: Northern Divide Energy Storage public hearing",
+        "source_date": "2025-12-05",
+        "source_type": "state_puc_filing",
+        "notes": "ND PSC release confirms 100 MW, four-hour duration, Burke County and the owner entity. It predates construction and gives no in-service date, so status and year rest on EIA.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "siting permit requested; public hearing 2025-12-19",
+          "capacity_mw": 100,
+          "location": "Burke County, ND, about 20 acres next to Northern Divide Wind Energy Center",
+          "developer": "Northern Divide Energy Storage, LLC",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-69966",
       "name": "Four Mile Mesa Solar, LLC",
       "type": "bess",
       "capacity_mw": 100,
-      "verdict": "confirmed",
+      "verdict": "changed",
       "reason": null,
       "reason_detail": null,
       "source": {
-        "url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
-        "title": "EIA-860M monthly generator inventory, october_generator2026",
-        "type": "eia",
-        "date": "2026-10",
-        "date_basis": "data_month"
+        "url": "https://www.prnewswire.com/news-releases/desri-and-tierra-adentro-growth-capital-announce-start-of-construction-on-foxtail-flats-and-four-mile-mesa-solar-and-storage-projects-in-san-juan-county-nm-302781926.html",
+        "title": "DESRI and Tierra Adentro Growth Capital Announce Start of Construction on Foxtail Flats and Four Mile Mesa Solar and Storage Projects in San Juan County, NM",
+        "type": "developer_release",
+        "date": "2026-05-26",
+        "date_basis": "published"
       },
       "as_stated": {
         "status": "under_construction",
@@ -38977,17 +38995,37 @@
         "in_service": 2027
       },
       "quote": null,
-      "notes": "EIA-860M october_generator2026 matches the record's status, MW, operator and year. Checked on Steve's Mac (PR #52).",
+      "notes": "EIA-860M october_generator2026 matches the record; a newer primary source differs (web check 2026-12-18). Developer release confirms 100 MW battery, construction underway and 2027 COD; it adds 400 MWh, which the row lacks. Battery procured under PNM Rate 36B.",
       "fields": {
         "source_date": {
           "old": null,
-          "new": "2026-10",
-          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
-          "source_type": "eia",
-          "source_date": "2026-10",
+          "new": "2026-05-26",
+          "source_url": "https://www.prnewswire.com/news-releases/desri-and-tierra-adentro-growth-capital-announce-start-of-construction-on-foxtail-flats-and-four-mile-mesa-solar-and-storage-projects-in-san-juan-county-nm-302781926.html",
+          "source_type": "developer_release",
+          "source_date": "2026-05-26",
           "review": "approved",
           "hold_reason": null,
-          "route": "eia_refresh"
+          "route": "eia_overrides"
+        },
+        "capacity_mwh": {
+          "old": null,
+          "new": 400,
+          "source_url": "https://www.prnewswire.com/news-releases/desri-and-tierra-adentro-growth-capital-announce-start-of-construction-on-foxtail-flats-and-four-mile-mesa-solar-and-storage-projects-in-san-juan-county-nm-302781926.html",
+          "source_type": "developer_release",
+          "source_date": "2026-05-26",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_overrides"
+        },
+        "source": {
+          "old": "https://www.eia.gov/electricity/data/eia860m/",
+          "new": "https://www.prnewswire.com/news-releases/desri-and-tierra-adentro-growth-capital-announce-start-of-construction-on-foxtail-flats-and-four-mile-mesa-solar-and-storage-projects-in-san-juan-county-nm-302781926.html",
+          "source_url": "https://www.prnewswire.com/news-releases/desri-and-tierra-adentro-growth-capital-announce-start-of-construction-on-foxtail-flats-and-four-mile-mesa-solar-and-storage-projects-in-san-juan-county-nm-302781926.html",
+          "source_type": "developer_release",
+          "source_date": "2026-05-26",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_overrides"
         }
       },
       "eia860m_check": {
@@ -38998,7 +39036,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-18",
+      "web_check": {
+        "verdict": "changed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.prnewswire.com/news-releases/desri-and-tierra-adentro-growth-capital-announce-start-of-construction-on-foxtail-flats-and-four-mile-mesa-solar-and-storage-projects-in-san-juan-county-nm-302781926.html",
+        "source_title": "DESRI and Tierra Adentro Growth Capital Announce Start of Construction on Foxtail Flats and Four Mile Mesa Solar and Storage Projects in San Juan County, NM",
+        "source_date": "2026-05-26",
+        "source_type": "developer_release",
+        "notes": "Developer release confirms 100 MW battery, construction underway and 2027 COD; it adds 400 MWh, which the row lacks. Battery procured under PNM Rate 36B.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "under construction (construction start announced)",
+          "capacity_mw": 100,
+          "location": "San Juan County, NM, Ute Mountain Ute land next to San Juan Solar and Storage",
+          "developer": "DESRI and Tierra Adentro Growth Capital",
+          "in_service": "2027"
+        }
+      }
     },
     {
       "id": "eia-69973",
@@ -39044,7 +39100,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "secondary press only; county record not found",
+        "source_url": "https://citydesk.org/?p=1757352",
+        "source_title": "City Desk ABQ article on Oso Negro battery IRB approval",
+        "source_date": "2026-03",
+        "source_type": "secondary_press",
+        "notes": "Local press says Bernalillo County approved a $175M IRB on 2026-03-11 and the project opens fall 2028, consistent with the row; MW not stated and no primary source read.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "approved by county, construction early 2027, opening fall 2028",
+          "capacity_mw": null,
+          "location": "Ladera Business Park at PNM West Mesa Substation, Albuquerque",
+          "developer": "Plus Power",
+          "in_service": "2028"
+        }
+      }
     },
     {
       "id": "eia-70050",
@@ -39090,7 +39164,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "searched, only data aggregators found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Only aggregator pages repeating EIA-860M (100 MW, planned, March 2028) found; no developer, utility or county record.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-70188",
@@ -39136,7 +39228,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://prpa.org/weld-storage/",
+        "source_title": "Platte River Power Authority: Weld storage",
+        "source_date": "2026-12-08",
+        "source_type": "utility_filing",
+        "notes": "Platte River confirms 100 MW, four-hour, construction started (groundbreaking release 2026-06-09) and late 2026 operation. Platte River names the owner Weld Energy Center LLC, a NextEra subsidiary.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "under construction; expected online late 2026",
+          "capacity_mw": 100,
+          "location": "Weld County, CO, near Ault",
+          "developer": "NextEra Energy Resources (Weld Energy Center LLC) with Platte River Power Authority",
+          "in_service": "late 2026"
+        }
+      }
     },
     {
       "id": "eia-70403",
@@ -39182,7 +39292,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "searched, nothing specific found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Search found no developer or MPSC record naming Grand Basin Energy Storage in Jackson County.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-70583",
@@ -39228,7 +39356,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "searched, only aggregators and press",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Only aggregator pages and general Pueblo storage press found; no primary record for Highland Solar I storage.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "iso-spp-gen-2018-024",
@@ -40204,7 +40350,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.alliantenergy.com/our-energy/energy-storage/edgewater",
+        "source_title": "Alliant Energy: Edgewater battery energy storage",
+        "source_date": "2026-12",
+        "source_type": "developer_release",
+        "notes": "Alliant confirms 99 MW, four-hour, under construction. Its timeline shows operations fall 2026 while EIA-860M October 2026 says 2027; year left unchanged for review.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "under construction (site prep, foundations, battery installation)",
+          "capacity_mw": 99,
+          "location": "Edgewater Generating Station, Sheboygan, WI",
+          "developer": "Alliant Energy (Wisconsin Power & Light)",
+          "in_service": "fall 2026 (planned)"
+        }
+      }
     },
     {
       "id": "eia-64531",
@@ -40250,7 +40414,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only 2024 secondary press found",
+        "source_url": "https://www.energy-storage.news/engie-california-bess-faces-further-delays-additional-safety-mitigation-agreed-following-us-battery-fires",
+        "source_title": "Engie California BESS faces further delays",
+        "source_date": "2024-09-12",
+        "source_type": "secondary_press",
+        "notes": "Trade press (2024) says Noosa, also called Ripon Reliability, is 99 MW / 396 MWh with repeated permit extensions; no current primary source read.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "CUP extended Aug 2024, construction not started then",
+          "capacity_mw": 99,
+          "location": "Ripon, San Joaquin County, CA",
+          "developer": "Engie (acquired from Broad Reach Power)",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-66660",
@@ -40296,7 +40478,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "searched, only data aggregators found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "One search across the Hanford, Henrietta and Malaga BESS entities found only aggregator and tracker pages; no developer or government record.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-66661",
@@ -40342,7 +40542,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "searched, only data aggregators found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "One search across the Hanford, Henrietta and Malaga BESS entities found only aggregator and tracker pages; no developer or government record.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-67538",
@@ -40388,7 +40606,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.alliantenergy.com/our-energy/energy-storage/wever",
+        "source_title": "Alliant Energy: Wever battery energy storage",
+        "source_date": "2026-12",
+        "source_type": "developer_release",
+        "notes": "Alliant confirms 99 MW, operating since early 2026. Page describes four-hour duration, so the row's 99 MWh looks low, but no MWh figure is published, so it is not changed.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating, online early 2026",
+          "capacity_mw": 99,
+          "location": "Wever, Lee County, IA",
+          "developer": "Alliant Energy (Interstate Power and Light)",
+          "in_service": "early 2026"
+        }
+      }
     },
     {
       "id": "eia-68738",
@@ -40434,7 +40670,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "not searched (budget)",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Not searched; batch search budget spent on larger or better documented rows.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-69168",
@@ -40480,7 +40734,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "not searched (budget)",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Not searched; batch search budget spent on larger or better documented rows.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-66659",
@@ -40526,7 +40798,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "searched, only data aggregators found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "One search across the Hanford, Henrietta and Malaga BESS entities found only aggregator and tracker pages; no developer or government record.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "bess-esvolta-hawkeye",
@@ -40591,15 +40881,15 @@
       "name": "Sandrini Solar 100",
       "type": "bess",
       "capacity_mw": 95,
-      "verdict": "confirmed",
+      "verdict": "changed",
       "reason": null,
       "reason_detail": null,
       "source": {
-        "url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
-        "title": "EIA-860M monthly generator inventory, october_generator2026",
-        "type": "eia",
-        "date": "2026-10",
-        "date_basis": "data_month"
+        "url": "https://edp.com/en/north-america/na/media/edp-renewables-and-redwood-coast-energy-celebrate-completion-of-sandrini-energy-storage",
+        "title": "EDP Renewables and Redwood Coast Energy celebrate completion of Sandrini Energy Storage",
+        "type": "developer_release",
+        "date": "2026-08-18",
+        "date_basis": "published"
       },
       "as_stated": {
         "status": "operating",
@@ -40609,17 +40899,37 @@
         "in_service": 2025
       },
       "quote": null,
-      "notes": "EIA-860M october_generator2026 matches the record's status, MW, operator and year. Checked on Steve's Mac (PR #52).",
+      "notes": "EIA-860M october_generator2026 matches the record; a newer primary source differs (web check 2026-12-18). EDPR gives 92 MW / 368 MWh (MWh matches row, MW differs). Completion was celebrated August 2026 with no separate in-service date, so year_online 2025 is left for review.",
       "fields": {
         "source_date": {
           "old": null,
-          "new": "2026-10",
-          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
-          "source_type": "eia",
-          "source_date": "2026-10",
+          "new": "2026-08-18",
+          "source_url": "https://edp.com/en/north-america/na/media/edp-renewables-and-redwood-coast-energy-celebrate-completion-of-sandrini-energy-storage",
+          "source_type": "developer_release",
+          "source_date": "2026-08-18",
           "review": "approved",
           "hold_reason": null,
-          "route": "eia_refresh"
+          "route": "eia_overrides"
+        },
+        "capacity_mw": {
+          "old": 95,
+          "new": 92,
+          "source_url": "https://edp.com/en/north-america/na/media/edp-renewables-and-redwood-coast-energy-celebrate-completion-of-sandrini-energy-storage",
+          "source_type": "developer_release",
+          "source_date": "2026-08-18",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_overrides"
+        },
+        "source": {
+          "old": "https://www.eia.gov/electricity/data/eia860m/",
+          "new": "https://edp.com/en/north-america/na/media/edp-renewables-and-redwood-coast-energy-celebrate-completion-of-sandrini-energy-storage",
+          "source_url": "https://edp.com/en/north-america/na/media/edp-renewables-and-redwood-coast-energy-celebrate-completion-of-sandrini-energy-storage",
+          "source_type": "developer_release",
+          "source_date": "2026-08-18",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_overrides"
         }
       },
       "eia860m_check": {
@@ -40630,7 +40940,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-18",
+      "web_check": {
+        "verdict": "changed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://edp.com/en/north-america/na/media/edp-renewables-and-redwood-coast-energy-celebrate-completion-of-sandrini-energy-storage",
+        "source_title": "EDP Renewables and Redwood Coast Energy celebrate completion of Sandrini Energy Storage",
+        "source_date": "2026-08-18",
+        "source_type": "developer_release",
+        "notes": "EDPR gives 92 MW / 368 MWh (MWh matches row, MW differs). Completion was celebrated August 2026 with no separate in-service date, so year_online 2025 is left for review.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "complete",
+          "capacity_mw": 92,
+          "location": "Kern County, CA, co-located with 300 MW Sandrini Solar",
+          "developer": "EDP Renewables North America",
+          "in_service": "completion celebrated 2026-08-18"
+        }
+      }
     },
     {
       "id": "iso-spp-gen-2018-108",
@@ -40724,7 +41052,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.rwe.com/en/press/rwe-clean-energy/2024-12-18-rwe-reaches-10-gw-clean-generation-assets-in-the-us",
+        "source_title": "RWE reaches 10 GW of clean generation assets in the US",
+        "source_date": "2024-12-18",
+        "source_type": "developer_release",
+        "notes": "RWE gives the co-located battery as 92 MW / 368 MWh, matching the row; release says battery commissioning in the coming months, consistent with 2025.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "solar commissioned; battery to be commissioned in following months",
+          "capacity_mw": 92,
+          "location": "Kern County, CA",
+          "developer": "RWE Clean Energy",
+          "in_service": "2025 (expected per release)"
+        }
+      }
     },
     {
       "id": "eia-63905",
@@ -40770,7 +41116,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "ambiguous",
+        "reason_detail": "developer page gives stale DC ratings",
+        "source_url": "https://www.enelgreenpower.com/our-projects/under-construction/azure-sky-solar-storage-project",
+        "source_title": "Enel Green Power: Azure Sky solar + storage project",
+        "source_date": null,
+        "source_type": "developer_release",
+        "notes": "Enel page lists battery 95 MWdc / 116 MWh versus row 91 MW / 80 MWh; DC vs AC basis and an outdated page make the difference unclear, so no change proposed.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "page says under construction, operations summer 2021 (stale)",
+          "capacity_mw": 95,
+          "location": "Haskell County, TX",
+          "developer": "Enel Green Power",
+          "in_service": "summer 2021 (planned per page)"
+        }
+      }
     },
     {
       "id": "dc-cyrusone-sterling",
@@ -40891,7 +41255,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://arevonenergy.com/news/releases/arevon-and-rosendin-complete-townsite-solar-storage-project-in-boulder-city-nevada",
+        "source_title": "Arevon and Rosendin complete Townsite Solar + Storage project in Boulder City, Nevada",
+        "source_date": "2022-01-13",
+        "source_type": "developer_release",
+        "notes": "Arevon confirms 90 MWac battery, operating. Completion announced January 2022 versus row year 2021 (EIA); no explicit in-service date, so not changed.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "complete (ribbon cutting 2022-01-11)",
+          "capacity_mw": 90,
+          "location": "Boulder City, NV",
+          "developer": "Arevon",
+          "in_service": "completed January 2022"
+        }
+      }
     },
     {
       "id": "eia-66333",
@@ -40937,7 +41319,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.superstitionenergystorage.com/about",
+        "source_title": "Superstition Energy Storage: Project Overview",
+        "source_date": null,
+        "source_type": "developer_release",
+        "notes": "Project site confirms 90 MW / 360 MWh, online June 2024, matching the row.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 90,
+          "location": "Gilbert, AZ, next to Corbell Substation",
+          "developer": "Plus Power",
+          "in_service": "2024-06"
+        }
+      }
     },
     {
       "id": "eia-60233",
@@ -40983,7 +41383,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://southerncompany.mediaroom.com/2022-03-29-Battery-based-energy-storage-projects-at-Southern-Powers-Garland-and-Tranquillity-solar-facilities-are-now-operational",
+        "source_title": "Battery-based energy storage projects at Southern Power's Garland and Tranquillity solar facilities are now operational",
+        "source_date": "2022-03-29",
+        "source_type": "developer_release",
+        "notes": "Southern Power confirms 88 MW / 352 MWh, operating, SCE 20-year PPA. Announced March 2022 versus row year 2021; no exact in-service date given, so not changed.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "fully operational",
+          "capacity_mw": 88,
+          "location": "Garland Solar Facility, Kern County, CA",
+          "developer": "Southern Power",
+          "in_service": "operational by 2022-03-29"
+        }
+      }
     },
     {
       "id": "eia-64864",
@@ -41029,7 +41447,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.businesswire.com/news/home/20250506166119/en",
+        "source_title": "LRE commences operations at Chaparral Springs BESS",
+        "source_date": "2025-05-06",
+        "source_type": "developer_release",
+        "notes": "Leeward release confirms 88 MW / 352 MWh, operating in 2025, matching the row.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "fully operational",
+          "capacity_mw": 88,
+          "location": "Kern County, CA",
+          "developer": "Leeward Renewable Energy",
+          "in_service": "2025 (announced 2025-05-06)"
+        }
+      }
     },
     {
       "id": "eia-65956",
@@ -41075,7 +41511,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "searched, only aggregators and press",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Only aggregator pages and trade press found; aggregator lists the plant online 2023-09 but gives no separate battery rating.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-66462",
@@ -41121,7 +41575,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "searched, no Terra-Gen release found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Search found aggregator pages and Terra-Gen releases on other projects; nothing primary on Placerita ESS.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-70405",
@@ -41167,7 +41639,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "not searched (budget)",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Not searched; batch search budget spent on larger or better documented rows.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-70406",
@@ -41213,22 +41703,40 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "not searched (budget)",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Not searched; batch search budget spent on larger or better documented rows.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-69795",
       "name": "Keamuku",
       "type": "bess",
       "capacity_mw": 86,
-      "verdict": "confirmed",
+      "verdict": "changed",
       "reason": null,
       "reason_detail": null,
       "source": {
-        "url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
-        "title": "EIA-860M monthly generator inventory, october_generator2026",
-        "type": "eia",
-        "date": "2026-10",
-        "date_basis": "data_month"
+        "url": "https://aes-hawaii.com/keamuku-solar",
+        "title": "AES Hawaii: Keamuku Solar + Storage",
+        "type": "developer_release",
+        "date": "2026-09",
+        "date_basis": "published"
       },
       "as_stated": {
         "status": "planned",
@@ -41238,17 +41746,37 @@
         "in_service": 2030
       },
       "quote": null,
-      "notes": "EIA-860M october_generator2026 matches the record's status, MW, operator and year. Checked on Steve's Mac (PR #52).",
+      "notes": "EIA-860M october_generator2026 matches the record; a newer primary source differs (web check 2026-12-18). AES page gives 86 MW solar and a 344 MWh battery, proposed, operations from 2030, consistent with the row; adds MWh the row lacks.",
       "fields": {
         "source_date": {
           "old": null,
-          "new": "2026-10",
-          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
-          "source_type": "eia",
-          "source_date": "2026-10",
+          "new": "2026-09",
+          "source_url": "https://aes-hawaii.com/keamuku-solar",
+          "source_type": "developer_release",
+          "source_date": "2026-09",
           "review": "approved",
           "hold_reason": null,
-          "route": "eia_refresh"
+          "route": "eia_overrides"
+        },
+        "capacity_mwh": {
+          "old": null,
+          "new": 344,
+          "source_url": "https://aes-hawaii.com/keamuku-solar",
+          "source_type": "developer_release",
+          "source_date": "2026-09",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_overrides"
+        },
+        "source": {
+          "old": "https://www.eia.gov/electricity/data/eia860m/",
+          "new": "https://aes-hawaii.com/keamuku-solar",
+          "source_url": "https://aes-hawaii.com/keamuku-solar",
+          "source_type": "developer_release",
+          "source_date": "2026-09",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_overrides"
         }
       },
       "eia860m_check": {
@@ -41259,7 +41787,26 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-18",
+      "web_check": {
+        "verdict": "changed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://aes-hawaii.com/keamuku-solar",
+        "source_title": "AES Hawaii: Keamuku Solar + Storage",
+        "source_date": "2026-09",
+        "source_type": "developer_release",
+        "notes": "AES page gives 86 MW solar and a 344 MWh battery, proposed, operations from 2030, consistent with the row; adds MWh the row lacks.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "proposed; PPA under PUC review (Docket 2026-0119)",
+          "capacity_mw": 86,
+          "location": "Waikoloa Village, Hawaii Island",
+          "developer": "AES Hawaii",
+          "in_service": "operations 2030 (construction 2027 to 2030)"
+        }
+      },
+      "flag": "AES gives operation from 2030 under PUC docket 2026-0119 (flagged in case the row's year differs)."
     },
     {
       "id": "bess-form-energy-wv",
@@ -41388,7 +41935,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "not searched (budget)",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Not searched directly; only a trade press headline on a Terra-Gen Valley Center 560 MWh project surfaced, not read.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-67091",
@@ -41434,7 +41999,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "ambiguous",
+        "reason_detail": "state record lacks battery size",
+        "source_url": "https://energy.nv.gov/uploadedFiles/energynvgov/content/Programs/Yellow%20Pine%20Phase%202%20RETA_Redacted.pdf",
+        "source_title": "Nevada GOE renewable energy tax abatement application, Yellow Pine",
+        "source_date": null,
+        "source_type": "county_or_state_gov",
+        "notes": "Nevada energy office application describes a 50 MW solar facility with unsized battery storage; it does not confirm the 85 MW / 340 MWh row.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": "Clark County, NV, near Pahrump",
+          "developer": "Yellow Pine Solar, LLC (NextEra Energy Resources)",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-67455",
@@ -41480,7 +42063,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "searched, no project-specific record",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Combined search with Superstition found nothing on Scatter Wash 2.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-68492",
@@ -41526,7 +42127,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.longroadenergy.com/portfolio/sun-pond/",
+        "source_title": "Sun Pond (Longroad Energy portfolio page)",
+        "source_date": "2026",
+        "source_type": "developer_release",
+        "notes": "Developer page gives 85 MWac storage with 111 MWdc solar in Maricopa County, commercial operations 2026. No MWh on the page; trade press reports 340 MWh and COD reached in 2026, matching the row.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "commercial operation 2026",
+          "capacity_mw": 85,
+          "location": "Maricopa County, AZ",
+          "developer": "Longroad Energy",
+          "in_service": "2026"
+        }
+      }
     },
     {
       "id": "eia-69925",
@@ -41572,7 +42191,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only data aggregators found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Search found only aggregator listings (EIA-derived); no developer, county or state record for Stellar Wright BESS was found.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "iso-spp-gen-2023-sr5",
@@ -41656,7 +42293,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "not searched (budget)",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Not searched; batch search budget spent on rows with better documented sources.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-66895",
@@ -41702,7 +42357,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "not searched (budget)",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Not searched; batch search budget spent on rows with better documented sources.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-67573",
@@ -41748,7 +42421,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "ambiguous",
+        "reason_detail": "sources give 77, 80 and 82 MW",
+        "source_url": "https://www.nacleanenergy.com/energy-storage/prevalon-energy-and-idaho-power-reach-commercial-operation-of-happy-valley-battery-storage-project",
+        "source_title": "Prevalon Energy and Idaho Power Reach Commercial Operation of Happy Valley Battery Storage Project",
+        "source_date": "2025-06-24",
+        "source_type": "secondary_press",
+        "notes": "Supplier release reprinted in trade press says 80 MW / 320 MWh operating June 2025; Idaho PUC Order 36011 (Nov 2023) approved 77 MW at Happy Valley station. Status operating and 2025 agree; the 82 MW / 328 MWh row is likely nameplate, so no change proposed.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 80,
+          "location": "Happy Valley station, Canyon County, ID",
+          "developer": "Idaho Power (Prevalon Energy supplier)",
+          "in_service": "2025"
+        }
+      }
     },
     {
       "id": "bess-convergent-hudson",
@@ -42102,7 +42793,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.calpine.com/santa-ana-battery-storage-project/",
+        "source_title": "Johanna Energy Center (Calpine project page)",
+        "source_date": null,
+        "source_type": "developer_release",
+        "notes": "Owner page names Johanna Energy Center as 80 MW / 320 MWh in Santa Ana, Orange County, matching the row. It gives no COD; aggregators show August 2022 versus the row's 2021, not changed without a primary date.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": 80,
+          "location": "Santa Ana, Orange County, CA",
+          "developer": "Calpine",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-64202",
@@ -42148,7 +42857,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "ambiguous",
+        "reason_detail": "RWE MWh and COD differ from EIA unit",
+        "source_url": "https://americas.rwe.com/press/2024-02-14-rwe-supercharges-us-battery-storage-platform/",
+        "source_title": "RWE supercharges US battery storage platform",
+        "source_date": "2024-02-14",
+        "source_type": "developer_release",
+        "notes": "RWE release gives Big Star storage as 80 MW / 120 MWh with COD March 2024, while the row has 80 MWh and 2026. EIA may list a separate later battery unit at the plant, so no change proposed without unit-level confirmation.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "COD scheduled March 2024",
+          "capacity_mw": 80,
+          "location": "Bastrop County, TX",
+          "developer": "RWE Clean Energy",
+          "in_service": "2024-03"
+        }
+      }
     },
     {
       "id": "eia-65933",
@@ -42194,7 +42921,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "ambiguous",
+        "reason_detail": "Terra-Gen pages do not name Sagebrush ESS",
+        "source_url": "https://terra-gen.com/sagebrush-a/",
+        "source_title": "Sagebrush A (Terra-Gen project page)",
+        "source_date": null,
+        "source_type": "developer_release",
+        "notes": "Terra-Gen lists Sagebrush A as 80 MW, operating, full commercial operations 2022, and Sagebrush B as 99 MW (2024). Which one maps to EIA's Sagebrush ESS (2023) is not stated, so no change.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 80,
+          "location": "Kern County, CA",
+          "developer": "Terra-Gen",
+          "in_service": "2022"
+        }
+      }
     },
     {
       "id": "eia-66757",
@@ -42240,7 +42985,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://investor.ormat.com/news-events/news/news-details/2024/Ormat-Commences-Commercial-Operation-of-Bottleneck-Storage-Facility-in-California-Delivering-80MW320MWh-of-Energy-Storage-Capacity/default.aspx",
+        "source_title": "Ormat Commences Commercial Operation of Bottleneck Storage Facility in California, Delivering 80MW/320MWh",
+        "source_date": "2024-10-28",
+        "source_type": "developer_release",
+        "notes": "Ormat release confirms 80 MW / 320 MWh in commercial operation as of October 2024, matching the row.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 80,
+          "location": "Central Valley, CA",
+          "developer": "Ormat Technologies",
+          "in_service": "2024-10"
+        }
+      }
     },
     {
       "id": "eia-66773",
@@ -42286,7 +43049,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "AES pages found do not cover Raceway storage",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Searched; only an older sPower CEQA listing for Raceway 2.0 solar and aggregator pages found, nothing giving the storage size or status.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-68494",
@@ -42332,7 +43113,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://investor.ormat.com/news-events/news/news-details/2026/Ormat-Commences-Commercial-Operation-of-the-80MW320MWh-Shirk-Energy-Storage-Facility-in-California/default.aspx",
+        "source_title": "Ormat Commences Commercial Operation of the 80MW/320MWh Shirk Energy Storage Facility in California",
+        "source_date": "2026-03-12",
+        "source_type": "developer_release",
+        "notes": "Ormat release dated 2026-03-12 confirms 80 MW / 320 MWh in commercial operation near Visalia, matching the row.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 80,
+          "location": "Visalia, CA (Tulare County)",
+          "developer": "Ormat Technologies",
+          "in_service": "2026-03"
+        }
+      }
     },
     {
       "id": "eia-69041",
@@ -42378,7 +43177,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "ambiguous",
+        "reason_detail": "Clearway release does not name the four units",
+        "source_url": "https://www.clearwayenergygroup.com/press-releases/utah-celebrates-launch-of-clearways-320-mw-energy-storage-portfolio-strengthening-grid-and-community-investment/",
+        "source_title": "Utah Celebrates Launch of Clearway's 320 MW Energy Storage Portfolio",
+        "source_date": "2026-05-07",
+        "source_type": "developer_release",
+        "notes": "Clearway's Honeycomb Energy Center is four 80 MW, 4-hour BESS units (1,280 MWh total) next to Clearway solar plants in Iron and Beaver Counties, online May 2026; this very likely includes this row, implying about 320 MWh rather than 80 MWh. The releases never name the units, so no change is proposed.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating (brought online May 2026)",
+          "capacity_mw": 80,
+          "location": "Iron and Beaver Counties, UT",
+          "developer": "Clearway Energy Group",
+          "in_service": "2026-05"
+        }
+      }
     },
     {
       "id": "eia-69677",
@@ -42424,7 +43241,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "ambiguous",
+        "reason_detail": "Clearway release does not name the four units",
+        "source_url": "https://www.clearwayenergygroup.com/press-releases/utah-celebrates-launch-of-clearways-320-mw-energy-storage-portfolio-strengthening-grid-and-community-investment/",
+        "source_title": "Utah Celebrates Launch of Clearway's 320 MW Energy Storage Portfolio",
+        "source_date": "2026-05-07",
+        "source_type": "developer_release",
+        "notes": "Clearway's Honeycomb Energy Center is four 80 MW, 4-hour BESS units (1,280 MWh total) next to Clearway solar plants in Iron and Beaver Counties, online May 2026; this very likely includes this row, implying about 320 MWh rather than 80 MWh. The releases never name the units, so no change is proposed.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating (brought online May 2026)",
+          "capacity_mw": 80,
+          "location": "Iron and Beaver Counties, UT",
+          "developer": "Clearway Energy Group",
+          "in_service": "2026-05"
+        }
+      }
     },
     {
       "id": "eia-69678",
@@ -42470,7 +43305,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "ambiguous",
+        "reason_detail": "Clearway release does not name the four units",
+        "source_url": "https://www.clearwayenergygroup.com/press-releases/utah-celebrates-launch-of-clearways-320-mw-energy-storage-portfolio-strengthening-grid-and-community-investment/",
+        "source_title": "Utah Celebrates Launch of Clearway's 320 MW Energy Storage Portfolio",
+        "source_date": "2026-05-07",
+        "source_type": "developer_release",
+        "notes": "Clearway's Honeycomb Energy Center is four 80 MW, 4-hour BESS units (1,280 MWh total) next to Clearway solar plants in Iron and Beaver Counties, online May 2026; this very likely includes this row, implying about 320 MWh rather than 80 MWh. The releases never name the units, so no change is proposed.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating (brought online May 2026)",
+          "capacity_mw": 80,
+          "location": "Iron and Beaver Counties, UT",
+          "developer": "Clearway Energy Group",
+          "in_service": "2026-05"
+        }
+      }
     },
     {
       "id": "eia-69679",
@@ -42516,7 +43369,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "ambiguous",
+        "reason_detail": "Clearway release does not name the four units",
+        "source_url": "https://www.clearwayenergygroup.com/press-releases/utah-celebrates-launch-of-clearways-320-mw-energy-storage-portfolio-strengthening-grid-and-community-investment/",
+        "source_title": "Utah Celebrates Launch of Clearway's 320 MW Energy Storage Portfolio",
+        "source_date": "2026-05-07",
+        "source_type": "developer_release",
+        "notes": "Clearway's Honeycomb Energy Center is four 80 MW, 4-hour BESS units (1,280 MWh total) next to Clearway solar plants in Iron and Beaver Counties, online May 2026; this very likely includes this row, implying about 320 MWh rather than 80 MWh. The releases never name the units, so no change is proposed.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating (brought online May 2026)",
+          "capacity_mw": 80,
+          "location": "Iron and Beaver Counties, UT",
+          "developer": "Clearway Energy Group",
+          "in_service": "2026-05"
+        }
+      }
     },
     {
       "id": "eia-69858",
@@ -42562,7 +43433,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only aggregator listings found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Searched; results covered the separate Pastoria Solar project and aggregator listings, no owner or government record for Pastoria Power Bank.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-69967",
@@ -42608,7 +43497,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.losalamosnm.gov/Government/Initiatives/Foxtail-Flats-Solar-Power-and-Battery-Storage",
+        "source_title": "Foxtail Flats: Solar Power and Battery Storage (Los Alamos County offtaker page)",
+        "source_date": "2026-09",
+        "source_type": "county_or_state_gov",
+        "notes": "Los Alamos County page gives 80 MW / 320 MWh storage with 170 MW solar, under construction, completion May to June 2027, matching the row. Row has no MWh; 320 MWh is available if wanted.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "under construction",
+          "capacity_mw": 80,
+          "location": "Near Waterflow and Farmington, NM (San Juan County)",
+          "developer": "DESRI (owners Foxtail Flats Solar LLC and Foxtail Flats Storage LLC)",
+          "in_service": "2027-05 to 2027-06"
+        }
+      }
     },
     {
       "id": "eia-70035",
@@ -42654,7 +43561,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://puc.eip.mn.gov/web/project/16143",
+        "source_title": "North Star Battery Energy Storage Project (MN PUC docket 25-123)",
+        "source_date": "2026-08-14",
+        "source_type": "state_puc_filing",
+        "notes": "Minnesota PUC docket 25-123 lists up to 80 MW and at least 320 MWh in Chisago County with compliance filings through August 2026, matching the row. The docket page gives no in-service date.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "site permit docket active (decision notice 2026-05-26)",
+          "capacity_mw": 80,
+          "location": "North Branch, Chisago County, MN",
+          "developer": "North Star Energy Storage, LLC",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-70559",
@@ -42700,7 +43625,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.businesswire.com/news/home/20260902424949/en/MN8-Energy-Google-and-Eos-Energy-Enterprises-Bring-Advanced-Clean-Energy-Solutions-to-West-Virginia",
+        "source_title": "MN8 Energy, Google and Eos Energy Enterprises Bring Advanced Clean Energy Solutions to West Virginia",
+        "source_date": "2026-09-02",
+        "source_type": "developer_release",
+        "notes": "Developer release: 70 MW / 280 MWh lithium (2029) plus 10 MW / 100 MWh zinc (2030) at the planned Mammoth Solar project in Kanawha County, 80 MW total, matching the row's 80 MW, planned, 2029.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "planned",
+          "capacity_mw": 80,
+          "location": "Kanawha County, WV",
+          "developer": "MN8 Energy (with Google and Eos)",
+          "in_service": "lithium 2029, zinc 2030"
+        }
+      }
     },
     {
       "id": "iso-spp-gen-2024-sr10",
@@ -42784,7 +43727,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://lipower.org/wp-content/uploads/2024/12/1218-Battery-Energy-Storage-Press-Release.pdf",
+        "source_title": "LIPA battery energy storage press release",
+        "source_date": "2024-12-18",
+        "source_type": "utility_filing",
+        "notes": "LIPA release (Dec 2024) gives KCE NY 29 as 79 MW / 316 MWh in Hauppauge, expected by 2028. The row's 2030 comes from the newer EIA filing, so year is not changed.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "contracted, planned",
+          "capacity_mw": 79,
+          "location": "Hauppauge, NY (Suffolk County)",
+          "developer": "Key Capture Energy",
+          "in_service": "by 2028"
+        }
+      }
     },
     {
       "id": "eia-69680",
@@ -42830,7 +43791,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only groundbreaking news found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Searched; results were congressional press items on a BHE groundbreaking in Ravenswood and aggregators, nothing giving the battery size or status.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "iso-spp-gi-siss-2025-04",
@@ -42914,7 +43893,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only press found, figures differ",
+        "source_url": "https://solarbuildermag.com/projects/monarch-sunraycer-complete-duo-of-projects-in-texas/",
+        "source_title": "Monarch, Sunraycer complete duo of projects in Texas",
+        "source_date": "2026-08-31",
+        "source_type": "secondary_press",
+        "notes": "Trade press says Gaia storage is 75 MW / 150 MWh, fully operational in 2026, versus the row's 77 MW / 307 MWh. No primary source found, so no change.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 75,
+          "location": "Hill and Navarro Counties area, TX",
+          "developer": "Sunraycer Renewables / Monarch",
+          "in_service": "2025 to 2026"
+        }
+      }
     },
     {
       "id": "eia-67093",
@@ -42960,7 +43957,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "Terra-Gen pages do not list it",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Searched with Sagebrush; Terra-Gen pages list Sagebrush A and B only, and only aggregators mention Mojave 16/17/18 BESS.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-67581",
@@ -43006,7 +44021,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "not searched (budget)",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Not searched; batch search budget spent on rows with better documented sources.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-69351",
@@ -43052,7 +44085,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only data aggregators found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Searched; only aggregator listings (EIA and ERCOT-derived) found, no developer or county record.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-69823",
@@ -43098,7 +44149,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.project.nexteraenergyresources.com/cabokenze-energy-storage",
+        "source_title": "Cabokenze Energy Storage (NextEra project page)",
+        "source_date": "2026-11",
+        "source_type": "developer_release",
+        "notes": "NextEra page gives 76 MW proposed in Burke County, matching the row's 76 MW planned. No COD given.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "proposed, pending permits",
+          "capacity_mw": 76,
+          "location": "Burke County, GA",
+          "developer": "NextEra Energy Resources (Cabokenze Energy Storage)",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "bess-babcock",
@@ -43374,7 +44443,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.glendaleca.gov/government/departments/glendale-water-and-power/projects/proposed-grayson-power-plant-repowering-project",
+        "source_title": "Proposed Grayson Power Plant Repowering Project (City of Glendale)",
+        "source_date": "2022-12-13",
+        "source_type": "county_or_state_gov",
+        "notes": "City page confirms a BESS of up to 75 MW / 300 MWh at Grayson, matching capacity, but its latest item is Dec 2022, so the 2026 operating status is not independently confirmed.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "procurement stage as of Dec 2022",
+          "capacity_mw": 75,
+          "location": "Glendale, Los Angeles County, CA",
+          "developer": "City of Glendale (Glendale Water and Power)",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-59150",
@@ -43420,7 +44507,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only press found, MWh differs",
+        "source_url": "https://www.energy-storage.news/canadian-solar-will-retrofit-300mwh-of-batteries-at-goldman-sachss-mustang-solar-plant-california/",
+        "source_title": "Canadian Solar will retrofit 300MWh of batteries at Goldman Sachs's Mustang Solar plant, California",
+        "source_date": "2020-10-20",
+        "source_type": "secondary_press",
+        "notes": "Trade press gives the Mustang retrofit as 75 MW / 300 MWh versus the row's 75 MWh; worth a primary check. No primary source found, so no change.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "retrofit planned 2021",
+          "capacity_mw": 75,
+          "location": "Kings County, CA",
+          "developer": "Goldman Sachs Renewable Power (Canadian Solar installer)",
+          "in_service": "2021 (target)"
+        }
+      }
     },
     {
       "id": "eia-62184",
@@ -43466,7 +44571,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "not searched (budget)",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Not searched; batch search budget spent on rows with better documented sources.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-62248",
@@ -43512,7 +44635,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.edf-re.com/press-release/edf-renewables-north-america-celebrates-arrow-canyon-solarstorage-project/",
+        "source_title": "EDF Renewables North America Celebrates Arrow Canyon Solar+Storage Project",
+        "source_date": "2023-11-09",
+        "source_type": "developer_release",
+        "notes": "Developer release gives 75 MW, 5-hour storage (375 MWh) with 275 MWdc solar in Clark County, storage completed November 2023, matching the row.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "completed (storage Nov 2023)",
+          "capacity_mw": 75,
+          "location": "Moapa River Indian Reservation, Clark County, NV",
+          "developer": "EDF Renewables North America",
+          "in_service": "2023-11"
+        }
+      }
     },
     {
       "id": "eia-64489",
@@ -43558,7 +44699,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "ambiguous",
+        "reason_detail": "2021 county permit allows up to 90 MW for Solar I",
+        "source_url": "https://lus.sbcounty.gov/wp-content/uploads/sites/48/PC/PROJ-2021-00019_Staff_Report_FINAL.pdf",
+        "source_title": "San Bernardino County Planning Commission staff report PROJ-2021-00019",
+        "source_date": "2021-09-09",
+        "source_type": "county_or_state_gov",
+        "notes": "County permit (2021, older than EIA) gives a ceiling of up to 90 MW battery for Resurgence Solar I and 60 MW for Solar II, no MWh. Not a basis to change the 75 MW / 300 MWh EIA values.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "planned",
+          "capacity_mw": 90,
+          "location": "Hwy 395 north of Kramer Junction, San Bernardino County, CA",
+          "developer": "Resurgence Solar I (NextEra)",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-65011",
@@ -43604,7 +44763,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.alliantenergy.com/our-energy/energy-storage/wood-county",
+        "source_title": "Alliant Energy: Wood County energy storage",
+        "source_date": null,
+        "source_type": "developer_release",
+        "notes": "Alliant page gives 75 MW, four-hour storage, online late 2025, matching the row. Wisconsin Power & Light is Alliant's Wisconsin utility.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 75,
+          "location": "Town of Saratoga, Wood County, WI",
+          "developer": "Alliant Energy",
+          "in_service": "late 2025"
+        }
+      }
     },
     {
       "id": "eia-65344",
@@ -43650,22 +44827,40 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "not searched (budget)",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Search budget spent before this row.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-65395",
       "name": "Hummingbird Energy Storage LLC",
       "type": "bess",
       "capacity_mw": 75,
-      "verdict": "confirmed",
+      "verdict": "changed",
       "reason": null,
       "reason_detail": null,
       "source": {
-        "url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
-        "title": "EIA-860M monthly generator inventory, october_generator2026",
-        "type": "eia",
-        "date": "2026-10",
-        "date_basis": "data_month"
+        "url": "https://esvolta.squarespace.com/hummingbird",
+        "title": "esVolta: Hummingbird Energy Storage",
+        "type": "developer_release",
+        "date": "2026-12-18",
+        "date_basis": "accessed"
       },
       "as_stated": {
         "status": "operating",
@@ -43675,17 +44870,37 @@
         "in_service": 2026
       },
       "quote": null,
-      "notes": "EIA-860M october_generator2026 matches the record's status, MW, operator and year. Checked on Steve's Mac (PR #52).",
+      "notes": "EIA-860M october_generator2026 matches the record; a newer primary source differs (web check 2026-12-18). esVolta project page gives 75 MW / 300 MWh (ess-news Nov 2024 also reports 300 MWh); the EIA 75 MWh looks like a 1-hour misentry. The undated page still says under construction, so status and year from EIA Oct 2026 are kept.",
       "fields": {
         "source_date": {
           "old": null,
-          "new": "2026-10",
-          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
-          "source_type": "eia",
-          "source_date": "2026-10",
+          "new": "2026-12-18",
+          "source_url": "https://esvolta.squarespace.com/hummingbird",
+          "source_type": "developer_release",
+          "source_date": "2026-12-18",
           "review": "approved",
           "hold_reason": null,
-          "route": "eia_refresh"
+          "route": "eia_overrides"
+        },
+        "capacity_mwh": {
+          "old": 75,
+          "new": 300,
+          "source_url": "https://esvolta.squarespace.com/hummingbird",
+          "source_type": "developer_release",
+          "source_date": "2026-12-18",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_overrides"
+        },
+        "source": {
+          "old": "https://www.eia.gov/electricity/data/eia860m/",
+          "new": "https://esvolta.squarespace.com/hummingbird",
+          "source_url": "https://esvolta.squarespace.com/hummingbird",
+          "source_type": "developer_release",
+          "source_date": "2026-12-18",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_overrides"
         }
       },
       "eia860m_check": {
@@ -43696,7 +44911,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-18",
+      "web_check": {
+        "verdict": "changed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://esvolta.squarespace.com/hummingbird",
+        "source_title": "esVolta: Hummingbird Energy Storage",
+        "source_date": null,
+        "source_type": "developer_release",
+        "notes": "esVolta project page gives 75 MW / 300 MWh (ess-news Nov 2024 also reports 300 MWh); the EIA 75 MWh looks like a 1-hour misentry. The undated page still says under construction, so status and year from EIA Oct 2026 are kept.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "under_construction",
+          "capacity_mw": 75,
+          "location": "San Jose, CA",
+          "developer": "esVolta",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-65988",
@@ -43742,7 +44975,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "ambiguous",
+        "reason_detail": "city CEQA doc covers 700 MW Desert Peak Energy Center, link to DP II unclear",
+        "source_url": "https://www.palmspringsca.gov/home/showpublisheddocument/82173/637877077718170000",
+        "source_title": "City of Palm Springs IS/MND, Desert Peak Energy Center Case 5.1543-CUP",
+        "source_date": "2022-04",
+        "source_type": "county_or_state_gov",
+        "notes": "Only primary record found is the 2022 Palm Springs IS/MND for a 700 MW two-phase BESS; it does not identify a 75 MW Desert Peak Energy Storage II unit operating in 2023.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "planned",
+          "capacity_mw": 700,
+          "location": "North Palm Springs, Riverside County, CA",
+          "developer": "Desert Peak Energy Center LLC (Juno Beach, FL)",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-66598",
@@ -43788,7 +45039,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.aes.com/energy-projects/baldy-mesa-solarstorage",
+        "source_title": "AES: Baldy Mesa Solar + Storage",
+        "source_date": null,
+        "source_type": "developer_release",
+        "notes": "AES page gives 75 MW four-hour storage (about 300 MWh) beside 150 MW solar, operational 2024, matching the row.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 75,
+          "location": "Adelanto, San Bernardino County, CA",
+          "developer": "AES",
+          "in_service": "2024"
+        }
+      }
     },
     {
       "id": "eia-67528",
@@ -43834,7 +45103,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.edf-re.com/press-release/edf-power-solutions-north-america-and-el-paso-electric-announce-commercial-operation-of-the-milagro-energy-center/",
+        "source_title": "EDF power solutions and El Paso Electric announce commercial operation of the Milagro Energy Center",
+        "source_date": "2025-09-30",
+        "source_type": "developer_release",
+        "notes": "Release gives a 75 MWac four-hour BESS (about 300 MWh) with 150 MWdc solar, in commercial operation Sept 2025, matching the row.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 75,
+          "location": "Santa Teresa area, Dona Ana County, NM",
+          "developer": "EDF power solutions North America",
+          "in_service": "2025-09"
+        }
+      }
     },
     {
       "id": "eia-67676",
@@ -43880,7 +45167,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://ceqanet.lci.ca.gov/2023070088",
+        "source_title": "Merced County NOP, Zeta Solar and Battery Energy Storage System Project (SCH 2023070088)",
+        "source_date": "2023-07-06",
+        "source_type": "county_or_state_gov",
+        "notes": "County CEQA notice confirms 75 MW and the Merced County site (storage up to 8 hours). It predates construction, so status and 2027 year are not independently confirmed.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "planned",
+          "capacity_mw": 75,
+          "location": "Near Dos Palos and Los Banos, Merced County, CA",
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-67712",
@@ -43926,7 +45231,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://investors.portlandgeneral.com/node/20466",
+        "source_title": "PGE release on Constable, Seaside and Sundial battery facilities",
+        "source_date": "2025-08-07",
+        "source_type": "developer_release",
+        "notes": "PGE gives Constable 75 MW, four-hour class, in commercial operation Dec 2024 in Hillsboro (Washington County), matching the row.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 75,
+          "location": "Hillsboro, OR",
+          "developer": "Portland General Electric",
+          "in_service": "2024-12"
+        }
+      }
     },
     {
       "id": "eia-68661",
@@ -43972,7 +45295,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://avantus.com/news/Avantus-Aratina1-Project-Officially-Online",
+        "source_title": "Avantus: Aratina 1 project officially online",
+        "source_date": "2026-07-20",
+        "source_type": "developer_release",
+        "notes": "Avantus confirms Aratina 1 (200 MW solar, 500 MWh storage) in commercial operation July 2026, matching status and year; it does not split capacity by phase 1A, so MW/MWh are not checked. Avantus says Kern County while the row says San Bernardino County (site near the county line).",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": null,
+          "location": "Kern County, CA",
+          "developer": "Avantus",
+          "in_service": "2026-07"
+        }
+      }
     },
     {
       "id": "eia-69407",
@@ -44018,7 +45359,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only EIA/ERCOT-derived aggregator pages found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "No primary source found within the search budget.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-70365",
@@ -44064,7 +45423,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only aggregator pages found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "No primary source found within the search budget.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-70366",
@@ -44110,7 +45487,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "Alluvial June 2026 release covers solar only",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Alluvial Power release covers the 150 MW Boot Hill Solar project in Ford County only; a Ford County permit approval for the storage was seen only in a third-party meeting summary.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-70454",
@@ -44156,7 +45551,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "TECO 2026 TYSP does not name planned battery sites in readable part",
+        "source_url": "https://www.psc.state.fl.us/library/filings/2026/01922-2026/01922-2026.pdf",
+        "source_title": "Tampa Electric Ten-Year Site Plan 2026",
+        "source_date": "2026-04-01",
+        "source_type": "state_puc_filing",
+        "notes": "TECO 2026 plan lists only the existing 10 MW Big Bend battery (2019) and about 115 MW of unnamed planned storage; no Big Bend III entry found.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-70545",
@@ -44202,7 +45615,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only aggregator pages found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "No primary source found within the search budget.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-70913",
@@ -44248,7 +45679,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "ambiguous",
+        "reason_detail": "2023 PSC docket gives 76.6 MW/304 MWh and 2025 COD, older than EIA",
+        "source_url": "https://psc.wi.gov/Pages/CommissionActions/CasePages/ElkCreekSolarProject.aspx",
+        "source_title": "Wisconsin PSC docket 9819-CE-100, Elk Creek Solar Project",
+        "source_date": "2023-10-17",
+        "source_type": "state_puc_filing",
+        "notes": "PSC approved a 300 MW solar plus 76.6 MW / 304 MWh BESS in Oct 2023 with 2025 completion; EIA Oct 2026 now shows Xcel (NSP-Minnesota) and 2028. No newer primary source found, so no change.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "planned",
+          "capacity_mw": 76.6,
+          "location": "Town of Spring Brook, Dunn County, WI",
+          "developer": "Elk Creek Solar PV I, LLC (Tyr Energy)",
+          "in_service": "2025 (planned, per 2023 filing)"
+        }
+      }
     },
     {
       "id": "iso-spp-gen-2021-048",
@@ -44572,7 +46021,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only aggregator pages found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "No primary source found within the search budget.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-65422",
@@ -44618,7 +46085,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only EIA-derived aggregators; FPL TYSP fetch failed",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "FPL battery at solar energy center; only EIA-derived aggregator pages found. FPL 2026-2035 Ten Year Site Plan PDF on the NextEra investor site failed to load, and the regional council review of it does not name this site.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-65429",
@@ -44664,7 +46149,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only EIA-derived aggregators; FPL TYSP fetch failed",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "FPL battery at solar energy center; only EIA-derived aggregator pages found. FPL 2026-2035 Ten Year Site Plan PDF on the NextEra investor site failed to load, and the regional council review of it does not name this site.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-65433",
@@ -44710,7 +46213,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "not searched separately; FPL TYSP fetch failed",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "FPL battery at solar energy center; only EIA-derived aggregator pages found. FPL 2026-2035 Ten Year Site Plan PDF on the NextEra investor site failed to load, and the regional council review of it does not name this site.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-65866",
@@ -44756,7 +46277,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "not searched separately; FPL TYSP fetch failed",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "FPL battery at solar energy center; only EIA-derived aggregator pages found. FPL 2026-2035 Ten Year Site Plan PDF on the NextEra investor site failed to load, and the regional council review of it does not name this site.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-65886",
@@ -44802,7 +46341,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only EIA-derived aggregators; FPL TYSP fetch failed",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "FPL battery at solar energy center; only EIA-derived aggregator pages found. FPL 2026-2035 Ten Year Site Plan PDF on the NextEra investor site failed to load, and the regional council review of it does not name this site.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-65888",
@@ -44848,7 +46405,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "not searched separately; FPL TYSP fetch failed",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "FPL battery at solar energy center; only EIA-derived aggregator pages found. FPL 2026-2035 Ten Year Site Plan PDF on the NextEra investor site failed to load, and the regional council review of it does not name this site.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-65927",
@@ -44894,7 +46469,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only EIA-derived aggregators; FPL TYSP fetch failed",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "FPL battery at solar energy center; only EIA-derived aggregator pages found. FPL 2026-2035 Ten Year Site Plan PDF on the NextEra investor site failed to load, and the regional council review of it does not name this site.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-64545",
@@ -44940,7 +46533,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.enelgreenpower.com/our-projects/operating/ranchland-wind-storage-farm",
+        "source_title": "Enel Green Power: Ranchland wind and storage",
+        "source_date": null,
+        "source_type": "developer_release",
+        "notes": "Enel lists the storage as in operation in Callahan County, matching status and location. Enel gives 87 MWdc, a DC rating not comparable to the 73 MW AC row, and no date or MWh.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 87,
+          "location": "Callahan and Eastland Counties, TX",
+          "developer": "Enel Green Power",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-66006",
@@ -44986,7 +46597,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only aggregators and press; owner unclear",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "No primary source found within the search budget.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "iso-spp-gen-2023-sr25",
@@ -45146,7 +46775,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://southerncompany.mediaroom.com/2022-03-29-Battery-based-energy-storage-projects-at-Southern-Powers-Garland-and-Tranquillity-solar-facilities-are-now-operational",
+        "source_title": "Battery-based energy storage projects at Southern Power's Garland and Tranquillity solar facilities are now operational",
+        "source_date": "2022-03-29",
+        "source_type": "developer_release",
+        "notes": "Southern Power gives 72 MW / 288 MWh, fully operational as of March 2022, matching MW, MWh and status. No start date given, so the 2021 year is left as is.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 72,
+          "location": "Tranquillity Solar Facility, Fresno County, CA",
+          "developer": "Southern Power (with KKR and AIP partners)",
+          "in_service": "by 2022-03"
+        }
+      }
     },
     {
       "id": "eia-66801",
@@ -45192,7 +46839,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "ambiguous",
+        "reason_detail": "Enel page stale (in development, 86.1 MW DC); operation only in press",
+        "source_url": "https://enelgreenpower.com/our-projects/in-development/fence-post-solar-storage-project",
+        "source_title": "Enel Green Power: Fence Post solar and storage project",
+        "source_date": null,
+        "source_type": "developer_release",
+        "notes": "Enel's undated page still lists the project as in development with 86.1 MW storage; Solar Builder (Feb 2024, secondary) reports the BESS in final commissioning. No basis to change the row.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "planned",
+          "capacity_mw": 86.1,
+          "location": "Navarro County, TX",
+          "developer": "Enel",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-67762",
@@ -45238,7 +46903,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://enelnorthamerica.com/about-us/newsroom/search-press/press/2024/08/stampede-nestle",
+        "source_title": "Enel North America: Stampede solar plus storage begins operations",
+        "source_date": "2024-08-21",
+        "source_type": "developer_release",
+        "notes": "Enel release confirms the project in Hopkins County began operations in 2024 with the battery in final commissioning. It gives 86 MWdc, a DC rating not comparable to the 72 MW AC row.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 86,
+          "location": "Hopkins County, TX",
+          "developer": "Enel North America",
+          "in_service": "2024"
+        }
+      }
     },
     {
       "id": "dc-cyrusone-sanantonio",
@@ -45311,7 +46994,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "ambiguous",
+        "reason_detail": "county permit ceiling up to 90 MW vs EIA 70 MW; construction start press only",
+        "source_url": "https://ceqanet.lci.ca.gov/2019039044/5",
+        "source_title": "San Diego County NOD, JVR Energy Park minor deviation PDS2025-MUP-18-022M2",
+        "source_date": "2025-09-17",
+        "source_type": "county_or_state_gov",
+        "notes": "County Sept 2025 minor deviation approves 90 MW solar and up to 90 MW storage, a permit ceiling. Solar Power World (Dec 2025, secondary) reports construction began, consistent with the row.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "planned",
+          "capacity_mw": 90,
+          "location": "Jacumba Hot Springs, San Diego County, CA",
+          "developer": "JVR Energy Park LLC (BayWa r.e.)",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-65588",
@@ -45357,7 +47058,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only aggregators and trade press found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Searches returned aggregator pages and trade press only; no Engie release or government record for Antlia read.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-66691",
@@ -45403,22 +47122,40 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "undisclosed",
+        "reason_detail": "state record omits battery MW",
+        "source_url": "https://assets.comptroller.texas.gov/ch313/1676/1676-haskell-briggs-cert.pdf",
+        "source_title": "Briggs Solar Chapter 313 application certification (Texas Comptroller)",
+        "source_date": "2022-04-13",
+        "source_type": "county_or_state_gov",
+        "notes": "Texas Comptroller Chapter 313 record lists Briggs Solar with batteries in Haskell County, commercial operation December 2027, matching status and year, but gives no battery MW or MWh.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "planned",
+          "capacity_mw": null,
+          "location": "Haskell County, TX",
+          "developer": "Briggs Solar, LLC",
+          "in_service": "2027-12"
+        }
+      }
     },
     {
       "id": "eia-66726",
       "name": "Inland Empire Energy Storage",
       "type": "bess",
       "capacity_mw": 70,
-      "verdict": "confirmed",
+      "verdict": "changed",
       "reason": null,
       "reason_detail": null,
       "source": {
-        "url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
-        "title": "EIA-860M monthly generator inventory, october_generator2026",
-        "type": "eia",
-        "date": "2026-10",
-        "date_basis": "data_month"
+        "url": "https://www.businesswire.com/news/home/20241204033271/en/Strata-Clean-Energy-Announces-Successful-Completion-of-70-MW280-MWh-Inland-Empire-Energy-Storage-Project-in-California",
+        "title": "Strata Clean Energy Announces Successful Completion of 70 MW/280 MWh Inland Empire Energy Storage Project in California",
+        "type": "developer_release",
+        "date": "2024-12-04",
+        "date_basis": "published"
       },
       "as_stated": {
         "status": "operating",
@@ -45428,17 +47165,37 @@
         "in_service": 2024
       },
       "quote": null,
-      "notes": "EIA-860M october_generator2026 matches the record's status, MW, operator and year. Checked on Steve's Mac (PR #52).",
+      "notes": "EIA-860M october_generator2026 matches the record; a newer primary source differs (web check 2026-12-18). Developer release confirms 70 MW, operating since 9 Oct 2024, but states 280 MWh, not 200 MWh.",
       "fields": {
         "source_date": {
           "old": null,
-          "new": "2026-10",
-          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
-          "source_type": "eia",
-          "source_date": "2026-10",
+          "new": "2024-12-04",
+          "source_url": "https://www.businesswire.com/news/home/20241204033271/en/Strata-Clean-Energy-Announces-Successful-Completion-of-70-MW280-MWh-Inland-Empire-Energy-Storage-Project-in-California",
+          "source_type": "developer_release",
+          "source_date": "2024-12-04",
           "review": "approved",
           "hold_reason": null,
-          "route": "eia_refresh"
+          "route": "eia_overrides"
+        },
+        "capacity_mwh": {
+          "old": 200,
+          "new": 280,
+          "source_url": "https://www.businesswire.com/news/home/20241204033271/en/Strata-Clean-Energy-Announces-Successful-Completion-of-70-MW280-MWh-Inland-Empire-Energy-Storage-Project-in-California",
+          "source_type": "developer_release",
+          "source_date": "2024-12-04",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_overrides"
+        },
+        "source": {
+          "old": "https://www.eia.gov/electricity/data/eia860m/",
+          "new": "https://www.businesswire.com/news/home/20241204033271/en/Strata-Clean-Energy-Announces-Successful-Completion-of-70-MW280-MWh-Inland-Empire-Energy-Storage-Project-in-California",
+          "source_url": "https://www.businesswire.com/news/home/20241204033271/en/Strata-Clean-Energy-Announces-Successful-Completion-of-70-MW280-MWh-Inland-Empire-Energy-Storage-Project-in-California",
+          "source_type": "developer_release",
+          "source_date": "2024-12-04",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_overrides"
         }
       },
       "eia860m_check": {
@@ -45449,7 +47206,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-18",
+      "web_check": {
+        "verdict": "changed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.businesswire.com/news/home/20241204033271/en/Strata-Clean-Energy-Announces-Successful-Completion-of-70-MW280-MWh-Inland-Empire-Energy-Storage-Project-in-California",
+        "source_title": "Strata Clean Energy Announces Successful Completion of 70 MW/280 MWh Inland Empire Energy Storage Project in California",
+        "source_date": "2024-12-04",
+        "source_type": "developer_release",
+        "notes": "Developer release confirms 70 MW, operating since 9 Oct 2024, but states 280 MWh, not 200 MWh.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 70,
+          "location": "Rialto, CA",
+          "developer": "Strata Clean Energy",
+          "in_service": "2024-10-09"
+        }
+      }
     },
     {
       "id": "eia-66787",
@@ -45495,7 +47270,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://ceqanet.lci.ca.gov/2024120596",
+        "source_title": "Pier S Battery Energy Storage System (BESS) Project, Mitigated Negative Declaration (Port of Long Beach)",
+        "source_date": "2024-12-13",
+        "source_type": "county_or_state_gov",
+        "notes": "State CEQA record (Port of Long Beach lead agency) describes a 70 MW BESS at Pier S, matching MW and planned status. It names the applicant Pier S Energy Storage LLC and gives no MWh or online year.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "planned",
+          "capacity_mw": 70,
+          "location": "2665 Pier S Lane, Long Beach, Los Angeles County, CA",
+          "developer": "Pier S Energy Storage LLC",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-67284",
@@ -45541,7 +47334,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only press and aggregators found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Enel Ganado storage appears only in trade press and aggregator pages in search results; no Enel release or filing read.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-67321",
@@ -45587,7 +47398,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "developer release would not load",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "An Invenergy release on its first Arizona solar facility was found but its link redirected in a loop and could not be read; only press and aggregators otherwise.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-69947",
@@ -45633,7 +47462,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "ambiguous",
+        "reason_detail": "developer sheet lists no Phase III",
+        "source_url": "https://edp.com/sites/default/files/document/2026-02/CA%20Scarlet%20Solar%20Energy%20Park.pdf",
+        "source_title": "Scarlet Solar Energy Park fact sheet (EDP)",
+        "source_date": null,
+        "source_type": "developer_release",
+        "notes": "EDP fact sheet covers two phases totalling 400 MW solar and 190 MW storage, online since 2024, with no Phase III breakdown, so the 70 MW under-construction Scarlet III row cannot be matched.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": null,
+          "location": "Fresno County, CA",
+          "developer": "EDP Renewables North America",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "iso-spp-gen-2018-052",
@@ -45765,7 +47612,26 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://terra-gen.com/3-2/",
+        "source_title": "Terra-Gen Announces Commercial Operations of Lockhart CL I & II Battery Energy Storage System Project",
+        "source_date": "2026-01-07",
+        "source_type": "developer_release",
+        "notes": "Terra-Gen release gives Lockhart CL I ESS at 69 MW, operating. It states CL I and II together are 515 MWh of four-hour storage, so the row's 69 MWh looks understated; per-phase MWh is not given, so no change staged.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 69,
+          "location": "San Bernardino County, CA",
+          "developer": "Terra-Gen",
+          "in_service": "2026-01"
+        }
+      },
+      "flag": "Terra-Gen gives 515 MWh of 4-hour storage for Lockhart CL I and II together; rows show 69 and 60 MWh (flagged, not changed)."
     },
     {
       "id": "eia-66423",
@@ -45811,7 +47677,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.businesswire.com/news/home/20231206351655/en/New-Southern-California-Energy-Storage-Project-Launches-Delivering-Clean-Power-and-Improved-State-Grid-Resiliency",
+        "source_title": "New Southern California Energy Storage Project Launches, Delivering Clean Power and Improved State Grid Resiliency",
+        "source_date": "2023-12-06",
+        "source_type": "developer_release",
+        "notes": "Developer release gives 68.8 MW / 275.2 MWh launched December 2023, matching the row.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 68.8,
+          "location": "Stanton, Orange County, CA",
+          "developer": "Wellhead, W Power, Energy Vault",
+          "in_service": "2023-12"
+        }
+      }
     },
     {
       "id": "eia-69524",
@@ -45857,7 +47741,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only aggregators and trade press found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Search found aggregator pages and a trade press item on PNM offtake contracts; no developer, utility or state record read.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-62235",
@@ -45903,7 +47805,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "not searched (budget)",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Not searched; batch search budget spent.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "bess-ferc-qf23-579-004",
@@ -46112,7 +48032,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "not searched (budget)",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Not searched; batch search budget spent.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-66357",
@@ -46158,7 +48096,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "undisclosed",
+        "reason_detail": "state record omits battery size",
+        "source_url": "https://www.energy.nv.gov/uploadedFiles/energynvgov/content/Programs/Yellow Pine Phase 1 RETA_Redacted.pdf",
+        "source_title": "Yellow Pine Phase 1 RETA application (Nevada Governor's Office of Energy)",
+        "source_date": null,
+        "source_type": "county_or_state_gov",
+        "notes": "Nevada state application confirms the 125 MWac solar project with battery storage in Clark County but gives no battery MW or MWh.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": "Unincorporated Clark County, NV",
+          "developer": "Yellow Pine Solar, LLC (NextEra Energy Resources)",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-67867",
@@ -46204,7 +48160,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "not searched (budget)",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Not searched; batch search budget spent.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-68576",
@@ -46250,7 +48224,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only aggregators found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Search returned aggregator pages only; no developer or government record read.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-68802",
@@ -46296,7 +48288,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only aggregators found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Search returned aggregator pages only (one names NextEra as operator); no developer or government record read.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-70420",
@@ -46342,22 +48352,40 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "ambiguous",
+        "reason_detail": "utility names Wheatridge Expansion not Optimization",
+        "source_url": "https://portlandgeneral.com/news/2026-02-pge-secures-more-than-1-000-mw-of-new-clean-energy-and-battery",
+        "source_title": "PGE secures more than 1,000 MW of new clean energy and battery",
+        "source_date": "2026-02-26",
+        "source_type": "utility_filing",
+        "notes": "PGE release describes a 125 MW Wheatridge Expansion battery, PGE owning 65 MW, targeting late 2027; that 65 MW share matches this row but the release does not name Optimization I, so it is not treated as a match.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "planned",
+          "capacity_mw": 125,
+          "location": "Morrow County, OR",
+          "developer": "Portland General Electric with unnamed co-owner",
+          "in_service": "2027 (late)"
+        }
+      }
     },
     {
       "id": "eia-70109",
       "name": "Jasmine",
       "type": "bess",
       "capacity_mw": 64,
-      "verdict": "confirmed",
+      "verdict": "changed",
       "reason": null,
       "reason_detail": null,
       "source": {
-        "url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
-        "title": "EIA-860M monthly generator inventory, october_generator2026",
-        "type": "eia",
-        "date": "2026-10",
-        "date_basis": "data_month"
+        "url": "https://www.aes.com/sustainability-impact/people-communities/projects/jasmine",
+        "title": "Jasmine solar + storage (AES project page)",
+        "type": "developer_release",
+        "date": "2026-12-18",
+        "date_basis": "accessed"
       },
       "as_stated": {
         "status": "under_construction",
@@ -46367,17 +48395,37 @@
         "in_service": 2027
       },
       "quote": null,
-      "notes": "EIA-860M october_generator2026 matches the record's status, MW, operator and year. Checked on Steve's Mac (PR #52).",
+      "notes": "EIA-860M october_generator2026 matches the record; a newer primary source differs (web check 2026-12-18). AES project page confirms under construction with operations in 2027 but gives 65 MW of storage versus 64 MW in the row; the gap may be rounding.",
       "fields": {
         "source_date": {
           "old": null,
-          "new": "2026-10",
-          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
-          "source_type": "eia",
-          "source_date": "2026-10",
+          "new": "2026-12-18",
+          "source_url": "https://www.aes.com/sustainability-impact/people-communities/projects/jasmine",
+          "source_type": "developer_release",
+          "source_date": "2026-12-18",
           "review": "approved",
           "hold_reason": null,
-          "route": "eia_refresh"
+          "route": "eia_overrides"
+        },
+        "capacity_mw": {
+          "old": 64,
+          "new": 65,
+          "source_url": "https://www.aes.com/sustainability-impact/people-communities/projects/jasmine",
+          "source_type": "developer_release",
+          "source_date": "2026-12-18",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_overrides"
+        },
+        "source": {
+          "old": "https://www.eia.gov/electricity/data/eia860m/",
+          "new": "https://www.aes.com/sustainability-impact/people-communities/projects/jasmine",
+          "source_url": "https://www.aes.com/sustainability-impact/people-communities/projects/jasmine",
+          "source_type": "developer_release",
+          "source_date": "2026-12-18",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_overrides"
         }
       },
       "eia860m_check": {
@@ -46388,7 +48436,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-18",
+      "web_check": {
+        "verdict": "changed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.aes.com/sustainability-impact/people-communities/projects/jasmine",
+        "source_title": "Jasmine solar + storage (AES project page)",
+        "source_date": null,
+        "source_type": "developer_release",
+        "notes": "AES project page confirms under construction with operations in 2027 but gives 65 MW of storage versus 64 MW in the row; the gap may be rounding.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "under_construction",
+          "capacity_mw": 65,
+          "location": "Southwestern Kern County, CA",
+          "developer": "AES",
+          "in_service": "2027"
+        }
+      }
     },
     {
       "id": "eia-62561",
@@ -46434,7 +48500,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "ambiguous",
+        "reason_detail": "2022 developer release older than row, differs",
+        "source_url": "https://www.enelnorthamerica.com/about-us/newsroom/search-press/press/2022/07/enel-green-power-installs-more-renewable-and-storage-capacity",
+        "source_title": "As Texas energy demand increases, Enel Green Power installs more renewable and storage capacity",
+        "source_date": "2022-07-20",
+        "source_type": "developer_release",
+        "notes": "Enel's July 2022 release gives the Roadrunner battery as 57 MW / 86 MWh grid-connected in 2022, versus 63 MW / 109 MWh online 2023 in the newer EIA row; the older release may predate an expansion, so no change staged.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 57,
+          "location": "Western ERCOT, TX",
+          "developer": "Enel Green Power",
+          "in_service": "2022-07"
+        }
+      }
     },
     {
       "id": "eia-62562",
@@ -46480,7 +48564,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "ambiguous",
+        "reason_detail": "2022 developer release older than row, differs",
+        "source_url": "https://www.enelnorthamerica.com/about-us/newsroom/search-press/press/2022/07/enel-green-power-installs-more-renewable-and-storage-capacity",
+        "source_title": "As Texas energy demand increases, Enel Green Power installs more renewable and storage capacity",
+        "source_date": "2022-07-20",
+        "source_type": "developer_release",
+        "notes": "Enel's July 2022 release gives the High Lonesome battery as 57 MW / 86 MWh grid-connected in 2022, versus 63 MW / 81 MWh online 2023 in the newer EIA row; the older release may predate a change, so no change staged.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 57,
+          "location": "Western ERCOT, TX",
+          "developer": "Enel Green Power",
+          "in_service": "2022-07"
+        }
+      }
     },
     {
       "id": "bess-ferc-qf25-355-000",
@@ -46770,7 +48872,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only aggregators and trade press found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Search returned aggregator pages and trade press only; no Arevon release or government record read.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-63943",
@@ -46816,7 +48936,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only aggregators found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Search returned aggregator pages only; no developer or government record read.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-64256",
@@ -46862,7 +49000,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.hawaiianelectric.com/hawaiis-largest-solar-facility-kuihelani-solar-plus-storage-begins-generating-electricity-for-maui",
+        "source_title": "Hawaii's largest solar facility, Kuihelani Solar-plus-Storage, begins generating electricity for Maui",
+        "source_date": "2024-06-10",
+        "source_type": "utility_filing",
+        "notes": "Hawaiian Electric release confirms a 60 MW solar plant with 240 MWh storage operating from 2024 under AES Hawaii; battery MW is not stated separately.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": null,
+          "location": "Central Maui, HI",
+          "developer": "AES Hawaii",
+          "in_service": "2024-05-31"
+        }
+      }
     },
     {
       "id": "eia-65963",
@@ -46908,7 +49064,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "ambiguous",
+        "reason_detail": "owner page gives complex totals only",
+        "source_url": "https://americas.rwe.com/our-energy/solar-energy/solar-projects-and-locations/mesquite-solar-complex/",
+        "source_title": "Mesquite Solar Complex (RWE)",
+        "source_date": null,
+        "source_type": "developer_release",
+        "notes": "RWE page gives 70 MW / 280 MWh storage across the complex including a 10 MW / 40 MWh 2024 addition, consistent with 60 MW / 240 MWh here, but does not assign storage to Mesquite Solar 5.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": null,
+          "location": "Maricopa County, AZ",
+          "developer": "RWE",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-66394",
@@ -46954,7 +49128,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.businesswire.com/news/home/20231205296479/en",
+        "source_title": "GridStor Goleta Energy Storage facility release (Business Wire)",
+        "source_date": "2023-12-05",
+        "source_type": "developer_release",
+        "notes": "GridStor release gives 60 MW / 160 MWh, dedicated December 2023, matching MW and MWh. EIA year 2024 may reflect formal commercial operation; release gives no COD.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 60,
+          "location": "Goleta, Santa Barbara County, CA",
+          "developer": "GridStor",
+          "in_service": "2023-12"
+        }
+      }
     },
     {
       "id": "eia-66699",
@@ -47000,7 +49192,26 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://terra-gen.com/3-2/",
+        "source_title": "Terra-Gen Announces Commercial Operations of Lockhart CL I & II Battery Energy Storage System Project",
+        "source_date": "2026-01-07",
+        "source_type": "developer_release",
+        "notes": "Terra-Gen release gives Lockhart CL II ESS at 59.7 MW, operating. CL I and II together are 515 MWh of four-hour storage, so the row's 60 MWh looks understated; per-phase MWh not given, so no change staged.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 59.7,
+          "location": "San Bernardino County, CA",
+          "developer": "Terra-Gen",
+          "in_service": "2026-01"
+        }
+      },
+      "flag": "Terra-Gen gives 515 MWh of 4-hour storage for Lockhart CL I and II together; rows show 69 and 60 MWh (flagged, not changed)."
     },
     {
       "id": "eia-67183",
@@ -47046,7 +49257,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://puc.idaho.gov/Fileroom/PublicFiles/ELEC/IPC/IPCE2305/OrdNotc/20230823Final_Order_No_35900.pdf",
+        "source_title": "Idaho PUC Final Order No. 35900",
+        "source_date": "2023-08-23",
+        "source_type": "state_puc_filing",
+        "notes": "Idaho PUC order approves an Idaho Power owned 60 MW storage project co-located with Franklin Solar in Twin Falls County, matching MW, owner and location; MWh and in-service date are not stated.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": 60,
+          "location": "Twin Falls County, ID",
+          "developer": "Idaho Power Company (build transfer from Duke Energy Renewables Solar)",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-68210",
@@ -47092,7 +49321,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "undisclosed",
+        "reason_detail": "city record omits MW and MWh",
+        "source_url": "https://dmdmaps.cabq.gov/DRB/PR-2024-011242/Emails/RE_%20[External]%20PR-2024-011242%20Site%20Plan%20for%20an%20ESS%20at%201401%20Innovation%20Parkway%20SE%20-Resubmittal.pdf",
+        "source_title": "City of Albuquerque PR-2024-011242 Site Plan for an ESS at 1401 Innovation Parkway SE",
+        "source_date": "2025-03-04",
+        "source_type": "county_or_state_gov",
+        "notes": "City of Albuquerque site plan file confirms PNM's Sandia ESS at the Sandia Science and Tech Park but gives no MW, MWh or online date.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "planned",
+          "capacity_mw": null,
+          "location": "1401 Innovation Parkway SE, Albuquerque, NM",
+          "developer": "Public Service Company of New Mexico",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-68495",
@@ -47138,7 +49385,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only aggregators found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Search returned aggregator pages only; no developer or government record read.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-68496",
@@ -47184,7 +49449,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only press and aggregators found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Only trade press and aggregator results (naming Ormat as operator, about 120 MWh) found; no Ormat release or government record read.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-68924",
@@ -90390,7 +92673,7 @@
     }
   ],
   "field_counts": {
-    "approved": 2101,
+    "approved": 2113,
     "held": 311
   }
 }

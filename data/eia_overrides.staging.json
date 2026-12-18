@@ -605,6 +605,36 @@
       "year_online": 2026,
       "source": "https://www.equinor.com/news/20260903-citrus-flatts-energy-center",
       "source_date": "2026-09-03"
+    },
+    "eia-69966": {
+      "capacity_mwh": 400,
+      "source": "https://www.prnewswire.com/news-releases/desri-and-tierra-adentro-growth-capital-announce-start-of-construction-on-foxtail-flats-and-four-mile-mesa-solar-and-storage-projects-in-san-juan-county-nm-302781926.html",
+      "source_date": "2026-05-26"
+    },
+    "eia-65664": {
+      "capacity_mw": 92,
+      "source": "https://edp.com/en/north-america/na/media/edp-renewables-and-redwood-coast-energy-celebrate-completion-of-sandrini-energy-storage",
+      "source_date": "2026-08-18"
+    },
+    "eia-69795": {
+      "capacity_mwh": 344,
+      "source": "https://aes-hawaii.com/keamuku-solar",
+      "source_date": "2026-09"
+    },
+    "eia-65395": {
+      "capacity_mwh": 300,
+      "source": "https://esvolta.squarespace.com/hummingbird",
+      "source_date": "2026-12-18"
+    },
+    "eia-66726": {
+      "capacity_mwh": 280,
+      "source": "https://www.businesswire.com/news/home/20241204033271/en/Strata-Clean-Energy-Announces-Successful-Completion-of-70-MW280-MWh-Inland-Empire-Energy-Storage-Project-in-California",
+      "source_date": "2024-12-04"
+    },
+    "eia-70109": {
+      "capacity_mw": 65,
+      "source": "https://www.aes.com/sustainability-impact/people-communities/projects/jasmine",
+      "source_date": "2026-12-18"
     }
   }
 }
