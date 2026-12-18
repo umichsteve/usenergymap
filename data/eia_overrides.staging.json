@@ -819,6 +819,42 @@
       "capacity_mw": 2,
       "source": "https://www.burbankca.gov/newsroom/-/newsdetail/20124/burbank-water-and-power-celebrates-ribbon-cutting-of-burbank-s-largest-solar-battery-system-at-the-hollywood-burbank-airport-regional-intermodal-transportation-center",
       "source_date": "2026-05-01"
+    },
+    "eia-64042": {
+      "capacity_mwh": 4.3,
+      "source": "https://www.nexamp.com/project/amherst-montague-road-solar-storage",
+      "source_date": "2026-12-18"
+    },
+    "eia-65697": {
+      "capacity_mwh": 5.14,
+      "source": "https://s27.q4cdn.com/273397814/files/doc_downloads/greenbonds/Walnut-Grove-Fact-Sheet-June-2022.pdf",
+      "source_date": "2022-06"
+    },
+    "eia-66218": {
+      "year_online": 2019,
+      "source": "https://der.nyserda.ny.gov/projects/2219/",
+      "source_date": "2026-12-18"
+    },
+    "eia-66228": {
+      "capacity_mwh": 4.07,
+      "year_online": 2019,
+      "source": "https://der.nyserda.ny.gov/projects/2374/",
+      "source_date": "2026-12-18"
+    },
+    "eia-67948": {
+      "capacity_mw": 1.425,
+      "source": "https://www.cbpower.coop/filesimages/AugustWattsWatt2023.pdf",
+      "source_date": "2023-08"
+    },
+    "eia-68069": {
+      "capacity_mw": 1.0,
+      "source": "https://nexamp.com/article/nexamp-and-energy-toolbase-deploy-front-of-the-meter-energy-storage-system-in-massachusetts",
+      "source_date": "2023-03-02"
+    },
+    "eia-2038": {
+      "capacity_mw": 1.5,
+      "source": "https://greatriverenergy.com/what-we-do/cambridge-energy-storage-project",
+      "source_date": "2025-05-21"
     }
   }
 }
