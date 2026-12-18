@@ -635,6 +635,38 @@
       "capacity_mw": 65,
       "source": "https://www.aes.com/sustainability-impact/people-communities/projects/jasmine",
       "source_date": "2026-12-18"
+    },
+    "eia-62964": {
+      "capacity_mwh": 200,
+      "year_online": 2024,
+      "source": "https://pt.invenergy.com/news/invenergy-announces-commercial-operations-at-its-10th-arizona-battery-energy-storage-center",
+      "source_date": "2024-08-29"
+    },
+    "eia-68953": {
+      "capacity_mwh": 200,
+      "source": "https://www.ameresco.com/renewables-now-ameresco-to-build-50-mw-bess-in-california/",
+      "source_date": "2023-11-21"
+    },
+    "eia-70912": {
+      "capacity_mwh": 200,
+      "source": "https://psc.wi.gov:443/Pages/CommissionActions/CasePages/DawnHarvestSolar.aspx",
+      "source_date": "2025-05-19"
+    },
+    "eia-70225": {
+      "capacity_mwh": 82,
+      "year_online": 2027,
+      "source": "https://www.avangrid.com/w/avangrid-to-build-battery-storage-project-in-oregon-invest-in-local-childcare-and-early-learning%C2%A0",
+      "source_date": "2026-06-24"
+    },
+    "eia-69539": {
+      "capacity_mwh": 320,
+      "source": "https://ceqanet.lci.ca.gov/Project/2025050381",
+      "source_date": "2025-07-14"
+    },
+    "eia-65058": {
+      "capacity_mwh": 144,
+      "source": "https://www.clearwayenergygroup.com/press-releases/clearway-completes-oahus-second-utility-scale-solar-battery-farm/",
+      "source_date": "2023-01-12"
     }
   }
 }
