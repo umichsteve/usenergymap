@@ -702,6 +702,41 @@
       "capacity_mwh": 60,
       "source": "https://www.businesswire.com/news/home/20260115405115/en",
       "source_date": "2026-01-15"
+    },
+    "eia-56981": {
+      "capacity_mwh": 5.0,
+      "source": "https://americas.rwe.com/storage/storage-projects",
+      "source_date": "2026-12-18"
+    },
+    "eia-56984": {
+      "capacity_mwh": 5.0,
+      "source": "https://americas.rwe.com/storage/storage-projects",
+      "source_date": "2026-12-18"
+    },
+    "eia-62753": {
+      "year_online": 2019,
+      "source": "https://quinbrook.com/?p=1872",
+      "source_date": "2026-12-18"
+    },
+    "eia-64296": {
+      "year_online": 2021,
+      "source": "https://www.engie-na.com/project/brazoria/",
+      "source_date": "2026-12-18"
+    },
+    "eia-66266": {
+      "capacity_mw": 9,
+      "source": "https://www.sdge.com/sites/default/files/BESS%20and%20Microgrids%20-%20Fact%20Sheet%20%281%29.pdf",
+      "source_date": "2024-02"
+    },
+    "eia-67118": {
+      "capacity_mwh": 40,
+      "source": "https://sdge.com/sites/default/files/FINAL%20S2470058%20SanteeBESS_FS_ONLINE%20%281%29_0.pdf",
+      "source_date": "2024-08"
+    },
+    "eia-68988": {
+      "capacity_mwh": 1000,
+      "source": "https://content.govdelivery.com/accounts/MNPUBUC/bulletins/363dc4d",
+      "source_date": "2023-07-06"
     }
   }
 }

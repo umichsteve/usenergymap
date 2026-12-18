@@ -2,8 +2,8 @@
   "about": "Staged verification results for projects.json. Nothing here is live. Each field change carries old, new, source and source date; Approved fields on non-EIA rows are promoted by node scripts/promote-staging.mjs (dry run: --check). Approved fields on eia- rows go to the EIA-860M refresh pipeline via data/eia_overrides.staging.json, because scripts/ingest_eia.py rebuilds every eia- row each month. EIA-860M check: every eia- and bess- row was also checked against EIA-860M october_generator2026 on Steve's Mac (PR #52); the result sits in each row's eia860m_check. Fields with route eia_refresh are set by scripts/ingest_eia.py itself. Fields hidden/hidden_reason keep a row in projects.json but off the site.",
   "checked_at": "2026-12-18",
   "counts": {
-    "changed": 130,
-    "confirmed": 1575,
+    "changed": 139,
+    "confirmed": 1566,
     "could_not_verify": 89
   },
   "rows": [
@@ -68459,7 +68459,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "no developer, county or utility record found in search",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Search found no project-specific page for Mount Whitney BESS in Waller County.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-70543",
@@ -68505,7 +68523,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "no developer, county or utility record found in search",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Search found no Texas page for Denali Energy Storage; the only Denali hit was an unrelated California queue project.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-55370",
@@ -68551,22 +68587,40 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only aggregator and encyclopedia pages found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Results were data aggregators and Wikipedia for the Green Mountain wind site; no owner or utility page for the storage unit.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-56475",
       "name": "Center Hybrid",
       "type": "bess",
       "capacity_mw": 10,
-      "verdict": "confirmed",
+      "verdict": "changed",
       "reason": null,
       "reason_detail": null,
       "source": {
-        "url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
-        "title": "EIA-860M monthly generator inventory, october_generator2026",
-        "type": "eia",
-        "date": "2026-10",
-        "date_basis": "data_month"
+        "url": "https://www.geaerospace.com/news/press-releases/ge-and-southern-california-edison-debut-worlds-first-battery-gas-turbine-hybrid",
+        "title": "GE and Southern California Edison Debut World's First Battery-Gas Turbine Hybrid",
+        "type": "developer_release",
+        "date": "2017-04-17",
+        "date_basis": "published"
       },
       "as_stated": {
         "status": "operating",
@@ -68576,7 +68630,7 @@
         "in_service": 2016
       },
       "quote": null,
-      "notes": "EIA-860M october_generator2026 matches the record's status, MW, operator and year. Checked on Steve's Mac (PR #52).",
+      "notes": "EIA-860M october_generator2026 matches the record; a newer primary source differs (web check 2026-12-18). Joint GE and SCE release describes the Norwalk LM6000 hybrid unit with a 10 MW / 4.3 MWh battery. The release is older than the EIA record, so the MWh difference should be reviewed before promoting.",
       "fields": {
         "source_date": {
           "old": null,
@@ -68587,6 +68641,16 @@
           "review": "approved",
           "hold_reason": null,
           "route": "eia_refresh"
+        },
+        "capacity_mwh": {
+          "old": 10,
+          "new": 4.3,
+          "source_url": "https://www.geaerospace.com/news/press-releases/ge-and-southern-california-edison-debut-worlds-first-battery-gas-turbine-hybrid",
+          "source_type": "developer_release",
+          "source_date": "2017-04-17",
+          "review": "held",
+          "hold_reason": "GE and SCE's 2017 release (4.3 MWh) is older than the EIA record (10 MWh); ambiguous.",
+          "route": "eia_overrides"
         }
       },
       "eia860m_check": {
@@ -68597,22 +68661,40 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-18",
+      "web_check": {
+        "verdict": "changed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.geaerospace.com/news/press-releases/ge-and-southern-california-edison-debut-worlds-first-battery-gas-turbine-hybrid",
+        "source_title": "GE and Southern California Edison Debut World's First Battery-Gas Turbine Hybrid",
+        "source_date": "2017-04-17",
+        "source_type": "developer_release",
+        "notes": "Joint GE and SCE release describes the Norwalk LM6000 hybrid unit with a 10 MW / 4.3 MWh battery. The release is older than the EIA record, so the MWh difference should be reviewed before promoting.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 10,
+          "location": "Norwalk, CA (Los Angeles County)",
+          "developer": "Southern California Edison with GE",
+          "in_service": "unveiled 2017-04-17"
+        }
+      }
     },
     {
       "id": "eia-56981",
       "name": "Pyron Wind Farm LLC Hybrid",
       "type": "bess",
       "capacity_mw": 10,
-      "verdict": "confirmed",
+      "verdict": "changed",
       "reason": null,
       "reason_detail": null,
       "source": {
-        "url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
-        "title": "EIA-860M monthly generator inventory, october_generator2026",
-        "type": "eia",
-        "date": "2026-10",
-        "date_basis": "data_month"
+        "url": "https://americas.rwe.com/storage/storage-projects",
+        "title": "RWE storage projects",
+        "type": "developer_release",
+        "date": "2026-12-18",
+        "date_basis": "accessed"
       },
       "as_stated": {
         "status": "operating",
@@ -68622,17 +68704,37 @@
         "in_service": 2018
       },
       "quote": null,
-      "notes": "EIA-860M october_generator2026 matches the record's status, MW, operator and year. Checked on Steve's Mac (PR #52).",
+      "notes": "EIA-860M october_generator2026 matches the record; a newer primary source differs (web check 2026-12-18). RWE's storage projects page lists Pyron Energy Storage as 9.9 MW / 5.0 MWh co-located at Pyron Wind Farm, participating in ERCOT ancillary markets; page is undated and gives no COD. Separate Texas Waves II Pyron (30 MW / 30 MWh) is a different unit.",
       "fields": {
         "source_date": {
           "old": null,
-          "new": "2026-10",
-          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
-          "source_type": "eia",
-          "source_date": "2026-10",
+          "new": "2026-12-18",
+          "source_url": "https://americas.rwe.com/storage/storage-projects",
+          "source_type": "developer_release",
+          "source_date": "2026-12-18",
           "review": "approved",
           "hold_reason": null,
-          "route": "eia_refresh"
+          "route": "eia_overrides"
+        },
+        "capacity_mwh": {
+          "old": 10,
+          "new": 5.0,
+          "source_url": "https://americas.rwe.com/storage/storage-projects",
+          "source_type": "developer_release",
+          "source_date": "2026-12-18",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_overrides"
+        },
+        "source": {
+          "old": "https://www.eia.gov/electricity/data/eia860m/",
+          "new": "https://americas.rwe.com/storage/storage-projects",
+          "source_url": "https://americas.rwe.com/storage/storage-projects",
+          "source_type": "developer_release",
+          "source_date": "2026-12-18",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_overrides"
         }
       },
       "eia860m_check": {
@@ -68643,22 +68745,40 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-18",
+      "web_check": {
+        "verdict": "changed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://americas.rwe.com/storage/storage-projects",
+        "source_title": "RWE storage projects",
+        "source_date": null,
+        "source_type": "developer_release",
+        "notes": "RWE's storage projects page lists Pyron Energy Storage as 9.9 MW / 5.0 MWh co-located at Pyron Wind Farm, participating in ERCOT ancillary markets; page is undated and gives no COD. Separate Texas Waves II Pyron (30 MW / 30 MWh) is a different unit.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": 9.9,
+          "location": "Pyron Wind Farm near Sweetwater, TX",
+          "developer": "RWE",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-56984",
       "name": "Inadale Wind Farm LLC Hybrid",
       "type": "bess",
       "capacity_mw": 10,
-      "verdict": "confirmed",
+      "verdict": "changed",
       "reason": null,
       "reason_detail": null,
       "source": {
-        "url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
-        "title": "EIA-860M monthly generator inventory, october_generator2026",
-        "type": "eia",
-        "date": "2026-10",
-        "date_basis": "data_month"
+        "url": "https://americas.rwe.com/storage/storage-projects",
+        "title": "RWE storage projects",
+        "type": "developer_release",
+        "date": "2026-12-18",
+        "date_basis": "accessed"
       },
       "as_stated": {
         "status": "operating",
@@ -68668,17 +68788,37 @@
         "in_service": 2018
       },
       "quote": null,
-      "notes": "EIA-860M october_generator2026 matches the record's status, MW, operator and year. Checked on Steve's Mac (PR #52).",
+      "notes": "EIA-860M october_generator2026 matches the record; a newer primary source differs (web check 2026-12-18). RWE's storage projects page lists Inadale Energy Storage as 9.9 MW / 5.0 MWh co-located at Inadale Wind Farm; page is undated and gives no COD.",
       "fields": {
         "source_date": {
           "old": null,
-          "new": "2026-10",
-          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
-          "source_type": "eia",
-          "source_date": "2026-10",
+          "new": "2026-12-18",
+          "source_url": "https://americas.rwe.com/storage/storage-projects",
+          "source_type": "developer_release",
+          "source_date": "2026-12-18",
           "review": "approved",
           "hold_reason": null,
-          "route": "eia_refresh"
+          "route": "eia_overrides"
+        },
+        "capacity_mwh": {
+          "old": 10,
+          "new": 5.0,
+          "source_url": "https://americas.rwe.com/storage/storage-projects",
+          "source_type": "developer_release",
+          "source_date": "2026-12-18",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_overrides"
+        },
+        "source": {
+          "old": "https://www.eia.gov/electricity/data/eia860m/",
+          "new": "https://americas.rwe.com/storage/storage-projects",
+          "source_url": "https://americas.rwe.com/storage/storage-projects",
+          "source_type": "developer_release",
+          "source_date": "2026-12-18",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_overrides"
         }
       },
       "eia860m_check": {
@@ -68689,7 +68829,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-18",
+      "web_check": {
+        "verdict": "changed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://americas.rwe.com/storage/storage-projects",
+        "source_title": "RWE storage projects",
+        "source_date": null,
+        "source_type": "developer_release",
+        "notes": "RWE's storage projects page lists Inadale Energy Storage as 9.9 MW / 5.0 MWh co-located at Inadale Wind Farm; page is undated and gives no COD.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": 9.9,
+          "location": "Inadale Wind Farm near Roscoe, TX",
+          "developer": "RWE",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-57082",
@@ -68735,7 +68893,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only secondary press found; owner or PUC record not found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Search returned press on a Younicos upgrade of the 10 MW Kaheawa storage system, but no owner or PUC document; the trade article could not be read (fetch service limit).",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-59444",
@@ -68781,7 +68957,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "ambiguous",
+        "reason_detail": "APS table lists Desert Star 10MW without saying solar or storage",
+        "source_url": "https://www.aps.com/en/About/Our-Company/Newsroom/Articles/Solar-After-Sunset-Arrives-in-the-Arizona-Desert",
+        "source_title": "Solar After Sunset Arrives in the Arizona Desert",
+        "source_date": "2023-08-04",
+        "source_type": "utility_filing",
+        "notes": "APS article (2023-08-04) lists Desert Star 10MW south of Buckeye in a table of solar plants and storage facilities, so the 10 MW cannot be tied to the battery.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": "south of Buckeye, AZ",
+          "developer": "Arizona Public Service",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-60123",
@@ -68827,7 +69021,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only EPC contractor page and press found",
+        "source_url": "https://www.mortenson.com/projects/upton-2-energy-storage",
+        "source_title": "Upton 2 Energy Storage",
+        "source_date": null,
+        "source_type": "secondary_press",
+        "notes": "Mortenson (EPC contractor, not owner) lists Upton 2 Energy Storage, 10 MW / 42 MWh DC, Upton County, completed 2018-12-30, with Luminant as partner; consistent with the row but not an owner source.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": 10,
+          "location": "Upton County, TX",
+          "developer": "Luminant (Vistra), per EPC page",
+          "in_service": "2018-12-30"
+        }
+      }
     },
     {
       "id": "eia-60641",
@@ -68873,7 +69085,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://convergentep.com/portfolio/lemoore-ca/",
+        "source_title": "Energy Storage for Ava Community Energy (Lemoore, California)",
+        "source_date": null,
+        "source_type": "developer_release",
+        "notes": "Convergent's portfolio page lists an operating 10 MW / 40 MWh project in Lemoore, Kings County; matched to Henrietta D by operator, county and size since the page does not use the Henrietta name.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 10,
+          "location": "Lemoore, Kings County, CA",
+          "developer": "Convergent Energy and Power",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-60649",
@@ -68919,7 +69149,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only press coverage of the Ormat announcement found",
+        "source_url": "https://www.nsenergybusiness.com/?p=256605",
+        "source_title": null,
+        "source_date": null,
+        "source_type": "secondary_press",
+        "notes": "Press reports Ormat said its subsidiary Viridity built and operates the approx. 10 MW Rabbit Hill system in Georgetown, TX, at full nameplate since April 2020, consistent with the row; no owner release was reached.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 10,
+          "location": "Georgetown, TX",
+          "developer": "Ormat / Viridity Energy Solutions",
+          "in_service": "2020-04"
+        }
+      }
     },
     {
       "id": "eia-61678",
@@ -68965,7 +69213,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only press coverage found",
+        "source_url": "https://www.energy-storage.news/news/nextera-energy-completes-integrated-pv-battery-project-in-arizona",
+        "source_title": null,
+        "source_date": null,
+        "source_type": "secondary_press",
+        "notes": "Trade press says the NextEra-owned Pinal Central project east of Casa Grande has a 10 MW battery with output sold to SRP; no MWh or owner release found.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 10,
+          "location": "east of Casa Grande, Pinal County, AZ",
+          "developer": "NextEra Energy Resources",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-61803",
@@ -69011,7 +69277,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "no ENGIE or utility page found for this site",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Only aggregator pages found; ENGIE's storage pages do not list Sierra Energy Storage.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-61861",
@@ -69057,7 +69341,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://blog.fluenceenergy.com/srp-aes-launch-arizonas-first-standalone-energy-storage-project-to-provide-flexible-peaking-capacity",
+        "source_title": "SRP, AES launch Arizona's first standalone energy storage project to provide flexible peaking capacity",
+        "source_date": "2018-05-30",
+        "source_type": "developer_release",
+        "notes": "SRP and AES release gives 10 MW / 40 MWh in Chandler under a 20-year agreement; it announces construction start, so 2019 in-service is not contradicted.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": 10,
+          "location": "Chandler, AZ (Maricopa County)",
+          "developer": "AES for SRP",
+          "in_service": "construction started 2018"
+        }
+      }
     },
     {
       "id": "eia-62609",
@@ -69103,7 +69405,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.tceq.texas.gov/downloads/air-quality/terp/ntig/ntig-report-cps-23-operational.pdf",
+        "source_title": "TCEQ TERP NTIG report, CPS Energy, operational period June 2023 to May 2024",
+        "source_date": "2024-06-26",
+        "source_type": "county_or_state_gov",
+        "notes": "State TERP report describes a 10 MW / 10 MWh lithium-ion BESS at 9800 West Commerce, operating during the reporting period.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 10,
+          "location": "9800 West Commerce, San Antonio, TX",
+          "developer": "CPS Energy (City of San Antonio)",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-62617",
@@ -69149,7 +69469,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.entergy.com/news/entergy-arkansas-searcy-solar-facility-now-online",
+        "source_title": "Entergy Arkansas Searcy Solar Energy Center Now Online",
+        "source_date": "2022-01-28",
+        "source_type": "developer_release",
+        "notes": "Entergy release says the Searcy solar facility is online with batteries storing up to 30 MWh, matching the row's MWh and 2022 start; battery MW is not stated.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": null,
+          "location": "Searcy, White County, AR",
+          "developer": "Entergy Arkansas",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-62729",
@@ -69195,22 +69533,40 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "no developer, county or utility record found in search",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Only aggregator and tracker pages found for Painter Energy Storage.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-62753",
       "name": "Prospect Storage",
       "type": "bess",
       "capacity_mw": 10,
-      "verdict": "confirmed",
+      "verdict": "changed",
       "reason": null,
       "reason_detail": null,
       "source": {
-        "url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
-        "title": "EIA-860M monthly generator inventory, october_generator2026",
-        "type": "eia",
-        "date": "2026-10",
-        "date_basis": "data_month"
+        "url": "https://quinbrook.com/?p=1872",
+        "title": "Battery project by Glidepath (Prospect Storage)",
+        "type": "developer_release",
+        "date": "2026-12-18",
+        "date_basis": "accessed"
       },
       "as_stated": {
         "status": "operating",
@@ -69220,17 +69576,37 @@
         "in_service": 2020
       },
       "quote": null,
-      "notes": "EIA-860M october_generator2026 matches the record's status, MW, operator and year. Checked on Steve's Mac (PR #52).",
+      "notes": "EIA-860M october_generator2026 matches the record; a newer primary source differs (web check 2026-12-18). Quinbrook page lists Prospect Storage as 9.9 MW / 9.9 MWh in Brazoria, commercial operation December 2019; GlidePath's 2019 construction release gave 10 MW / 10 MWh.",
       "fields": {
         "source_date": {
           "old": null,
-          "new": "2026-10",
-          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
-          "source_type": "eia",
-          "source_date": "2026-10",
+          "new": "2026-12-18",
+          "source_url": "https://quinbrook.com/?p=1872",
+          "source_type": "developer_release",
+          "source_date": "2026-12-18",
           "review": "approved",
           "hold_reason": null,
-          "route": "eia_refresh"
+          "route": "eia_overrides"
+        },
+        "year_online": {
+          "old": 2020,
+          "new": 2019,
+          "source_url": "https://quinbrook.com/?p=1872",
+          "source_type": "developer_release",
+          "source_date": "2026-12-18",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_overrides"
+        },
+        "source": {
+          "old": "https://www.eia.gov/electricity/data/eia860m/",
+          "new": "https://quinbrook.com/?p=1872",
+          "source_url": "https://quinbrook.com/?p=1872",
+          "source_type": "developer_release",
+          "source_date": "2026-12-18",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_overrides"
         }
       },
       "eia860m_check": {
@@ -69241,7 +69617,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-18",
+      "web_check": {
+        "verdict": "changed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://quinbrook.com/?p=1872",
+        "source_title": "Battery project by Glidepath (Prospect Storage)",
+        "source_date": null,
+        "source_type": "developer_release",
+        "notes": "Quinbrook page lists Prospect Storage as 9.9 MW / 9.9 MWh in Brazoria, commercial operation December 2019; GlidePath's 2019 construction release gave 10 MW / 10 MWh.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 9.9,
+          "location": "Brazoria, TX",
+          "developer": "GlidePath (Quinbrook)",
+          "in_service": "2019-12"
+        }
+      }
     },
     {
       "id": "eia-62801",
@@ -69287,7 +69681,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "undisclosed",
+        "reason_detail": "county CEQA record gives location but no MW or MWh",
+        "source_url": "https://ceqanet.lci.ca.gov/2019129057/2",
+        "source_title": "Orni 34 LLC Local Grid Resiliency Project Battery Energy Storage Project",
+        "source_date": "2019-12-17",
+        "source_type": "county_or_state_gov",
+        "notes": "Santa Barbara County CEQA record (received 2019-12-17) describes the Vallecito BESS near Carpinteria without a rating; Clean Coalition (not owner) reported 10 MW / 40 MWh with COD planned December 2020, which differs from the row's 10 MWh.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": 10,
+          "location": "Carpinteria, Santa Barbara County, CA",
+          "developer": null,
+          "in_service": "planned 2020-12"
+        }
+      }
     },
     {
       "id": "eia-63458",
@@ -69333,7 +69745,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://newsroom.nexteraenergy.com/Oklahomas-first-battery-energy-storage-system-provides-window-into-the-future-of-renewable-energy-in-region",
+        "source_title": "Oklahoma's first battery energy storage system provides window into the future of renewable energy in region",
+        "source_date": "2020-11-17",
+        "source_type": "developer_release",
+        "notes": "NextEra release describes a 10 MW, 2-hour system (20 MWh) co-located with Rush Springs Wind, operating since March 2020.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 10,
+          "location": "near Marlow, Grady County, OK",
+          "developer": "NextEra Energy Resources",
+          "in_service": "2020-03"
+        }
+      }
     },
     {
       "id": "eia-64293",
@@ -69379,7 +69809,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.engie-na.com/alvin",
+        "source_title": "Alvin - ENGIE North America",
+        "source_date": null,
+        "source_type": "developer_release",
+        "notes": "ENGIE project page lists 10 MWac storage in Brazoria County, ERCOT, in operation since 2020; no MWh given.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 10,
+          "location": "Brazoria County, TX",
+          "developer": "ENGIE North America",
+          "in_service": "2020"
+        }
+      }
     },
     {
       "id": "eia-64294",
@@ -69425,22 +69873,40 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.engie-na.com/project/odessa-sw/",
+        "source_title": "Odessa - ENGIE North America",
+        "source_date": null,
+        "source_type": "developer_release",
+        "notes": "ENGIE project page lists 10 MWac storage in Ector County, ERCOT, in operation since 2020; no MWh given.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 10,
+          "location": "Ector County, TX",
+          "developer": "ENGIE North America",
+          "in_service": "2020"
+        }
+      }
     },
     {
       "id": "eia-64296",
       "name": "Brazoria",
       "type": "bess",
       "capacity_mw": 10,
-      "verdict": "confirmed",
+      "verdict": "changed",
       "reason": null,
       "reason_detail": null,
       "source": {
-        "url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
-        "title": "EIA-860M monthly generator inventory, october_generator2026",
-        "type": "eia",
-        "date": "2026-10",
-        "date_basis": "data_month"
+        "url": "https://www.engie-na.com/project/brazoria/",
+        "title": "Brazoria - ENGIE North America",
+        "type": "developer_release",
+        "date": "2026-12-18",
+        "date_basis": "accessed"
       },
       "as_stated": {
         "status": "operating",
@@ -69450,17 +69916,37 @@
         "in_service": 2020
       },
       "quote": null,
-      "notes": "EIA-860M october_generator2026 matches the record's status, MW, operator and year. Checked on Steve's Mac (PR #52).",
+      "notes": "EIA-860M october_generator2026 matches the record; a newer primary source differs (web check 2026-12-18). ENGIE project page lists Brazoria BESS at 10 MWac, ERCOT, COD 2021 and in operation since 2021; row says 2020.",
       "fields": {
         "source_date": {
           "old": null,
-          "new": "2026-10",
-          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
-          "source_type": "eia",
-          "source_date": "2026-10",
+          "new": "2026-12-18",
+          "source_url": "https://www.engie-na.com/project/brazoria/",
+          "source_type": "developer_release",
+          "source_date": "2026-12-18",
           "review": "approved",
           "hold_reason": null,
-          "route": "eia_refresh"
+          "route": "eia_overrides"
+        },
+        "year_online": {
+          "old": 2020,
+          "new": 2021,
+          "source_url": "https://www.engie-na.com/project/brazoria/",
+          "source_type": "developer_release",
+          "source_date": "2026-12-18",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_overrides"
+        },
+        "source": {
+          "old": "https://www.eia.gov/electricity/data/eia860m/",
+          "new": "https://www.engie-na.com/project/brazoria/",
+          "source_url": "https://www.engie-na.com/project/brazoria/",
+          "source_type": "developer_release",
+          "source_date": "2026-12-18",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_overrides"
         }
       },
       "eia860m_check": {
@@ -69471,7 +69957,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-18",
+      "web_check": {
+        "verdict": "changed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.engie-na.com/project/brazoria/",
+        "source_title": "Brazoria - ENGIE North America",
+        "source_date": null,
+        "source_type": "developer_release",
+        "notes": "ENGIE project page lists Brazoria BESS at 10 MWac, ERCOT, COD 2021 and in operation since 2021; row says 2020.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 10,
+          "location": "Brazoria County, TX",
+          "developer": "ENGIE North America",
+          "in_service": "2021"
+        }
+      }
     },
     {
       "id": "eia-64297",
@@ -69517,7 +70021,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.engie-na.com/project/heights/",
+        "source_title": "Heights - ENGIE North America",
+        "source_date": null,
+        "source_type": "developer_release",
+        "notes": "ENGIE project page lists 10 MWac storage in Galveston County, ERCOT, in operation since 2020; no MWh given.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 10,
+          "location": "Galveston County, TX",
+          "developer": "ENGIE North America",
+          "in_service": "2020"
+        }
+      }
     },
     {
       "id": "eia-64298",
@@ -69563,7 +70085,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.engie-na.com/project/magnolia/",
+        "source_title": "Magnolia - ENGIE North America",
+        "source_date": null,
+        "source_type": "developer_release",
+        "notes": "ENGIE project page lists 10 MWac storage in Harris County, ERCOT, in operation since 2020; no MWh given. The page puts the site in Harris County while the row says Galveston County; coordinates sit near the county line, so location should be checked.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 10,
+          "location": "Harris County, TX",
+          "developer": "ENGIE North America",
+          "in_service": "2020"
+        }
+      }
     },
     {
       "id": "eia-64314",
@@ -69609,7 +70149,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.engie-na.com/project/dickinson/",
+        "source_title": "Dickinson - ENGIE North America",
+        "source_date": null,
+        "source_type": "developer_release",
+        "notes": "ENGIE project page lists 10 MWac storage in Galveston County, ERCOT, in operation since 2021; no MWh given.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 10,
+          "location": "Galveston County, TX",
+          "developer": "ENGIE North America",
+          "in_service": "2021"
+        }
+      }
     },
     {
       "id": "eia-64315",
@@ -69655,7 +70213,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "no ENGIE project page found for Loop 463",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "ENGIE has pages for its other 10 MW Texas sites but none was found for Loop 463; only aggregator pages.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-64316",
@@ -69701,7 +70277,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.engie-na.com/project/lopeno/",
+        "source_title": "Lopeno - ENGIE North America",
+        "source_date": null,
+        "source_type": "developer_release",
+        "notes": "ENGIE project page lists 10 MWac storage in Zapata County, ERCOT, in operation since 2022; no MWh given.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 10,
+          "location": "Zapata County, TX",
+          "developer": "ENGIE North America",
+          "in_service": "2022"
+        }
+      }
     },
     {
       "id": "eia-64319",
@@ -69747,7 +70341,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.engie-na.com/project/ranchtown/",
+        "source_title": "Ranchtown - ENGIE North America",
+        "source_date": null,
+        "source_type": "developer_release",
+        "notes": "ENGIE project page lists 10 MWac storage in Bexar County, ERCOT, in operation since 2021; no MWh given.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 10,
+          "location": "Bexar County, TX",
+          "developer": "ENGIE North America",
+          "in_service": "2021"
+        }
+      }
     },
     {
       "id": "eia-64321",
@@ -69793,7 +70405,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.engie-na.com/sweeny",
+        "source_title": "Sweeny - ENGIE North America",
+        "source_date": null,
+        "source_type": "developer_release",
+        "notes": "ENGIE project page lists 10 MWac storage in Brazoria County, ERCOT, in operation since 2021; no MWh given.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 10,
+          "location": "Brazoria County, TX",
+          "developer": "ENGIE North America",
+          "in_service": "2021"
+        }
+      }
     },
     {
       "id": "eia-64423",
@@ -69839,7 +70469,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only affiliate name KCE TX 7 LLC found",
+        "source_url": "https://interchange.puc.texas.gov/Documents/50523_1_1051367.PDF",
+        "source_title": "KCE TX 2, LLC notice of self-certification of EWG status (PUCT Docket 50523)",
+        "source_date": "2019-10-24",
+        "source_type": "state_puc_filing",
+        "notes": "A PUCT filing lists KCE TX 7, LLC as an affiliate of KCE TX 2 but gives no site, capacity or date for Flat Top; no other primary source found.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": "Key Capture Energy",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-64424",
@@ -69885,7 +70533,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "undisclosed",
+        "reason_detail": "PUCT plan confirms site, gives no MW or MWh",
+        "source_url": "https://interchange.puc.texas.gov/Documents/53385_1973_1374866.PDF",
+        "source_title": "Key Capture Energy emergency operations plan, TX 8 Worsham (PUCT Project 53385, Item 1973)",
+        "source_date": "2024-03-13",
+        "source_type": "state_puc_filing",
+        "notes": "PUCT Project 53385 emergency operations plan filed by Key Capture Energy confirms TX 8 Worsham Storage as a KCE-operated BESS in Pecos, Reeves County. The filing states no MW, MWh or in-service year, so those rest on EIA.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": null,
+          "location": "Pecos, Reeves County, TX",
+          "developer": "Key Capture Energy",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-64425",
@@ -69931,7 +70597,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://interchange.puc.texas.gov/Documents/50523_1_1051367.PDF",
+        "source_title": "KCE TX 2, LLC notice of self-certification of EWG status (PUCT Docket 50523)",
+        "source_date": "2019-10-24",
+        "source_type": "state_puc_filing",
+        "notes": "PUCT EWG filing describes an approximately 9.9 MW battery in Calhoun County interconnecting to South Texas Electric Cooperative, with test power expected Nov 2019, consistent with 10 MW and a 2020 start. No MWh given.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 9.9,
+          "location": "4577 State Hwy 35 South, Port Lavaca, Calhoun County, TX",
+          "developer": "Key Capture Energy (KCE TX 2, LLC)",
+          "in_service": "test power Nov 2019, COD shortly after"
+        }
+      }
     },
     {
       "id": "eia-64450",
@@ -69977,7 +70661,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.ncelectriccooperatives.com/who-we-are/spotlight/halifax-electric-north-carolinas-electric-cooperatives-bring-solar-energy-and-battery-storage-to-northeastern-n-c",
+        "source_title": "Halifax Electric, North Carolina's Electric Cooperatives bring solar energy and battery storage to northeastern N.C.",
+        "source_date": "2021-07-13",
+        "source_type": "developer_release",
+        "notes": "Offtaker North Carolina's Electric Cooperatives describes the Grissom project (6.9 MWdc solar, 10 MWh battery) as operating in July 2021, matching MWh and year. Battery MW is not stated.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": null,
+          "location": "Enfield, NC (Halifax EMC Medoc substation)",
+          "developer": "Pine Gate Renewables",
+          "in_service": "2021"
+        }
+      }
     },
     {
       "id": "eia-64546",
@@ -70023,7 +70725,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.fpl.com/content/dam/fplgp/us/en/landing/pdf/P100003741-wynwood.pdf",
+        "source_title": "FPL Wynwood energy storage project fact sheet",
+        "source_date": null,
+        "source_type": "developer_release",
+        "notes": "FPL fact sheet gives 10 MW / 40 MWh (4 hours) at the Wynwood substation site, matching the row. The sheet predates construction (says planning is underway), so operating status and 2019 year rest on EIA.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": 10,
+          "location": "NW 23rd St next to FPL substation, Wynwood, Miami, FL",
+          "developer": "Florida Power & Light",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-64612",
@@ -70069,7 +70789,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.businesswire.com/news/home/20220329006073/es",
+        "source_title": "SDG&E release: Kearny energy storage facility begins commercial operation",
+        "source_date": "2022-03-29",
+        "source_type": "developer_release",
+        "notes": "SDG&E release gives the Kearny facility as 20 MW / 80 MWh, in commercial operation March 2022; this row (North, 10 MW / 40 MWh) plus Kearny South together match. SDG&E's storage map also lists Kearny at 20 MW.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 20,
+          "location": "Kearny Mesa, San Diego, CA",
+          "developer": "SDG&E",
+          "in_service": "2022-03"
+        }
+      }
     },
     {
       "id": "eia-64614",
@@ -70115,7 +70853,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.businesswire.com/news/home/20220329006073/es",
+        "source_title": "SDG&E release: Kearny energy storage facility begins commercial operation",
+        "source_date": "2022-03-29",
+        "source_type": "developer_release",
+        "notes": "SDG&E release gives the Kearny facility as 20 MW / 80 MWh, in commercial operation March 2022; this row (South, 10 MW / 40 MWh) plus Kearny North together match. SDG&E's storage map also lists Kearny at 20 MW.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 20,
+          "location": "Kearny Mesa, San Diego, CA",
+          "developer": "SDG&E",
+          "in_service": "2022-03"
+        }
+      }
     },
     {
       "id": "eia-64616",
@@ -70161,7 +70917,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "ambiguous",
+        "reason_detail": "press project 20 MW, unclear if same",
+        "source_url": "https://mainebiz.biz/article/south-portland-may-become-8m-site-for-4500-batteries/",
+        "source_title": "South Portland may become $8M site for 4,500 batteries",
+        "source_date": null,
+        "source_type": "secondary_press",
+        "notes": "Mainebiz reports a 20 MW New England Battery Storage proposal before the South Portland Planning Board; it does not name South Portland ESS, LLC and differs from the row's 10 MW. No primary source found.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": 20,
+          "location": "Near 2290 Broadway, South Portland, ME",
+          "developer": "New England Battery Storage",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-64915",
@@ -70207,7 +70981,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.jupiterpower.io/articles/battery-storage-improves-reliability-of-areas-renewable-energy-facilities",
+        "source_title": "Jupiter Power: Battery storage improves reliability of area's renewable energy facilities",
+        "source_date": "2022-04-09",
+        "source_type": "developer_release",
+        "notes": "Jupiter Power lists Flower Valley 1 at 9.9 MW in Reeves County among its existing facilities, matching the row's 10 MW. MWh and in-service year are not stated.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 9.9,
+          "location": "Reeves County, TX",
+          "developer": "Jupiter Power",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-64916",
@@ -70253,7 +71045,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.jupiterpower.io/articles/battery-storage-improves-reliability-of-areas-renewable-energy-facilities",
+        "source_title": "Jupiter Power: Battery storage improves reliability of area's renewable energy facilities",
+        "source_date": "2022-04-09",
+        "source_type": "developer_release",
+        "notes": "Jupiter Power lists Swoose 1 as a 9.9 MW Ward County battery in operation, matching the row's 10 MW. MWh and in-service year are not stated.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 9.9,
+          "location": "Ward County, TX",
+          "developer": "Jupiter Power",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-65499",
@@ -70299,7 +71109,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.businesswire.com/news/home/20250423481583/en",
+        "source_title": "Lightshift Energy to develop second battery project in Danville, VA",
+        "source_date": "2025-04-23",
+        "source_type": "developer_release",
+        "notes": "Lightshift release says Danville I (10.5 MW) has operated since October 2022, matching status and year; the 10.5 vs 10 MW gap looks like rounding so MW is not changed. MWh not stated.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 10.5,
+          "location": "Danville, VA",
+          "developer": "Lightshift Energy with Danville Utilities",
+          "in_service": "2022-10"
+        }
+      }
     },
     {
       "id": "eia-65809",
@@ -70345,7 +71173,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "undisclosed",
+        "reason_detail": "developer names no individual sites",
+        "source_url": "https://www.prnewswire.com/news-releases/hunt-energy-network-acquires-100mw-battery-from-recurrent-energy-302695223.html",
+        "source_title": "Hunt Energy Network Acquires 100MW Battery from Recurrent Energy",
+        "source_date": "2026-02-24",
+        "source_type": "developer_release",
+        "notes": "Hunt Energy Network release (Feb 24, 2026, prnewswire) says HEN has deployed 32 distribution-level BESS of 10 MW each across ERCOT since 2021, consistent with this row, but names no sites; HEN Infrastructure's PUCT emergency operations plan (Project 53385, Apr 2022) also names no facilities.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": 10,
+          "location": null,
+          "developer": "Hunt Energy Network",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-65811",
@@ -70391,7 +71237,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "undisclosed",
+        "reason_detail": "developer names no individual sites",
+        "source_url": "https://www.prnewswire.com/news-releases/hunt-energy-network-acquires-100mw-battery-from-recurrent-energy-302695223.html",
+        "source_title": "Hunt Energy Network Acquires 100MW Battery from Recurrent Energy",
+        "source_date": "2026-02-24",
+        "source_type": "developer_release",
+        "notes": "Hunt Energy Network release (Feb 24, 2026, prnewswire) says HEN has deployed 32 distribution-level BESS of 10 MW each across ERCOT since 2021, consistent with this row, but names no sites; HEN Infrastructure's PUCT emergency operations plan (Project 53385, Apr 2022) also names no facilities.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": 10,
+          "location": null,
+          "developer": "Hunt Energy Network",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-65812",
@@ -70437,7 +71301,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "undisclosed",
+        "reason_detail": "developer names no individual sites",
+        "source_url": "https://www.prnewswire.com/news-releases/hunt-energy-network-acquires-100mw-battery-from-recurrent-energy-302695223.html",
+        "source_title": "Hunt Energy Network Acquires 100MW Battery from Recurrent Energy",
+        "source_date": "2026-02-24",
+        "source_type": "developer_release",
+        "notes": "Hunt Energy Network release (Feb 24, 2026, prnewswire) says HEN has deployed 32 distribution-level BESS of 10 MW each across ERCOT since 2021, consistent with this row, but names no sites; HEN Infrastructure's PUCT emergency operations plan (Project 53385, Apr 2022) also names no facilities.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": 10,
+          "location": null,
+          "developer": "Hunt Energy Network",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-65813",
@@ -70483,7 +71365,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "undisclosed",
+        "reason_detail": "developer names no individual sites",
+        "source_url": "https://www.prnewswire.com/news-releases/hunt-energy-network-acquires-100mw-battery-from-recurrent-energy-302695223.html",
+        "source_title": "Hunt Energy Network Acquires 100MW Battery from Recurrent Energy",
+        "source_date": "2026-02-24",
+        "source_type": "developer_release",
+        "notes": "Hunt Energy Network release (Feb 24, 2026, prnewswire) says HEN has deployed 32 distribution-level BESS of 10 MW each across ERCOT since 2021, consistent with this row, but names no sites; HEN Infrastructure's PUCT emergency operations plan (Project 53385, Apr 2022) also names no facilities.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": 10,
+          "location": null,
+          "developer": "Hunt Energy Network",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-65814",
@@ -70529,7 +71429,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "undisclosed",
+        "reason_detail": "developer names no individual sites",
+        "source_url": "https://www.prnewswire.com/news-releases/hunt-energy-network-acquires-100mw-battery-from-recurrent-energy-302695223.html",
+        "source_title": "Hunt Energy Network Acquires 100MW Battery from Recurrent Energy",
+        "source_date": "2026-02-24",
+        "source_type": "developer_release",
+        "notes": "Hunt Energy Network release (Feb 24, 2026, prnewswire) says HEN has deployed 32 distribution-level BESS of 10 MW each across ERCOT since 2021, consistent with this row, but names no sites; HEN Infrastructure's PUCT emergency operations plan (Project 53385, Apr 2022) also names no facilities.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": 10,
+          "location": null,
+          "developer": "Hunt Energy Network",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-65829",
@@ -70575,7 +71493,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "undisclosed",
+        "reason_detail": "developer names no individual sites",
+        "source_url": "https://www.prnewswire.com/news-releases/hunt-energy-network-acquires-100mw-battery-from-recurrent-energy-302695223.html",
+        "source_title": "Hunt Energy Network Acquires 100MW Battery from Recurrent Energy",
+        "source_date": "2026-02-24",
+        "source_type": "developer_release",
+        "notes": "Hunt Energy Network release (Feb 24, 2026, prnewswire) says HEN has deployed 32 distribution-level BESS of 10 MW each across ERCOT since 2021, consistent with this row, but names no sites; HEN Infrastructure's PUCT emergency operations plan (Project 53385, Apr 2022) also names no facilities.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": 10,
+          "location": null,
+          "developer": "Hunt Energy Network",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-65830",
@@ -70621,7 +71557,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "undisclosed",
+        "reason_detail": "developer names no individual sites",
+        "source_url": "https://www.prnewswire.com/news-releases/hunt-energy-network-acquires-100mw-battery-from-recurrent-energy-302695223.html",
+        "source_title": "Hunt Energy Network Acquires 100MW Battery from Recurrent Energy",
+        "source_date": "2026-02-24",
+        "source_type": "developer_release",
+        "notes": "Hunt Energy Network release (Feb 24, 2026, prnewswire) says HEN has deployed 32 distribution-level BESS of 10 MW each across ERCOT since 2021, consistent with this row, but names no sites; HEN Infrastructure's PUCT emergency operations plan (Project 53385, Apr 2022) also names no facilities.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": 10,
+          "location": null,
+          "developer": "Hunt Energy Network",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-65831",
@@ -70667,7 +71621,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "undisclosed",
+        "reason_detail": "developer names no individual sites",
+        "source_url": "https://www.prnewswire.com/news-releases/hunt-energy-network-acquires-100mw-battery-from-recurrent-energy-302695223.html",
+        "source_title": "Hunt Energy Network Acquires 100MW Battery from Recurrent Energy",
+        "source_date": "2026-02-24",
+        "source_type": "developer_release",
+        "notes": "Hunt Energy Network release (Feb 24, 2026, prnewswire) says HEN has deployed 32 distribution-level BESS of 10 MW each across ERCOT since 2021, consistent with this row, but names no sites; HEN Infrastructure's PUCT emergency operations plan (Project 53385, Apr 2022) also names no facilities.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": 10,
+          "location": null,
+          "developer": "Hunt Energy Network",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-65832",
@@ -70713,7 +71685,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "undisclosed",
+        "reason_detail": "developer names no individual sites",
+        "source_url": "https://www.prnewswire.com/news-releases/hunt-energy-network-acquires-100mw-battery-from-recurrent-energy-302695223.html",
+        "source_title": "Hunt Energy Network Acquires 100MW Battery from Recurrent Energy",
+        "source_date": "2026-02-24",
+        "source_type": "developer_release",
+        "notes": "Hunt Energy Network release (Feb 24, 2026, prnewswire) says HEN has deployed 32 distribution-level BESS of 10 MW each across ERCOT since 2021, consistent with this row, but names no sites; HEN Infrastructure's PUCT emergency operations plan (Project 53385, Apr 2022) also names no facilities.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": 10,
+          "location": null,
+          "developer": "Hunt Energy Network",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-65833",
@@ -70759,7 +71749,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "undisclosed",
+        "reason_detail": "developer names no individual sites",
+        "source_url": "https://www.prnewswire.com/news-releases/hunt-energy-network-acquires-100mw-battery-from-recurrent-energy-302695223.html",
+        "source_title": "Hunt Energy Network Acquires 100MW Battery from Recurrent Energy",
+        "source_date": "2026-02-24",
+        "source_type": "developer_release",
+        "notes": "Hunt Energy Network release (Feb 24, 2026, prnewswire) says HEN has deployed 32 distribution-level BESS of 10 MW each across ERCOT since 2021, consistent with this row, but names no sites; HEN Infrastructure's PUCT emergency operations plan (Project 53385, Apr 2022) also names no facilities.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": 10,
+          "location": null,
+          "developer": "Hunt Energy Network",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-65835",
@@ -70805,7 +71813,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "undisclosed",
+        "reason_detail": "developer names no individual sites",
+        "source_url": "https://www.prnewswire.com/news-releases/hunt-energy-network-acquires-100mw-battery-from-recurrent-energy-302695223.html",
+        "source_title": "Hunt Energy Network Acquires 100MW Battery from Recurrent Energy",
+        "source_date": "2026-02-24",
+        "source_type": "developer_release",
+        "notes": "Hunt Energy Network release (Feb 24, 2026, prnewswire) says HEN has deployed 32 distribution-level BESS of 10 MW each across ERCOT since 2021, consistent with this row, but names no sites; HEN Infrastructure's PUCT emergency operations plan (Project 53385, Apr 2022) also names no facilities.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": 10,
+          "location": null,
+          "developer": "Hunt Energy Network",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-65836",
@@ -70851,7 +71877,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "undisclosed",
+        "reason_detail": "developer names no individual sites",
+        "source_url": "https://www.prnewswire.com/news-releases/hunt-energy-network-acquires-100mw-battery-from-recurrent-energy-302695223.html",
+        "source_title": "Hunt Energy Network Acquires 100MW Battery from Recurrent Energy",
+        "source_date": "2026-02-24",
+        "source_type": "developer_release",
+        "notes": "Hunt Energy Network release (Feb 24, 2026, prnewswire) says HEN has deployed 32 distribution-level BESS of 10 MW each across ERCOT since 2021, consistent with this row, but names no sites; HEN Infrastructure's PUCT emergency operations plan (Project 53385, Apr 2022) also names no facilities.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": 10,
+          "location": null,
+          "developer": "Hunt Energy Network",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-65837",
@@ -70897,7 +71941,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "undisclosed",
+        "reason_detail": "developer names no individual sites",
+        "source_url": "https://www.prnewswire.com/news-releases/hunt-energy-network-acquires-100mw-battery-from-recurrent-energy-302695223.html",
+        "source_title": "Hunt Energy Network Acquires 100MW Battery from Recurrent Energy",
+        "source_date": "2026-02-24",
+        "source_type": "developer_release",
+        "notes": "Hunt Energy Network release (Feb 24, 2026, prnewswire) says HEN has deployed 32 distribution-level BESS of 10 MW each across ERCOT since 2021, consistent with this row, but names no sites; HEN Infrastructure's PUCT emergency operations plan (Project 53385, Apr 2022) also names no facilities.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": 10,
+          "location": null,
+          "developer": "Hunt Energy Network",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-65897",
@@ -70943,7 +72005,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only aggregator listings found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Only aggregator listings (expected COD Sept 2026) found for Industrial Parkway Storage; no developer, utility, county or CEC record located. CAISO is blocked here.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-65962",
@@ -70989,7 +72069,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "ambiguous",
+        "reason_detail": "RWE gives complex totals, not per phase",
+        "source_url": "https://americas.rwe.com/our-energy/solar-energy/solar-projects-and-locations/mesquite-solar-complex/",
+        "source_title": "RWE: Mesquite Solar complex",
+        "source_date": null,
+        "source_type": "developer_release",
+        "notes": "RWE gives 70 MW / 280 MWh of storage across the complex, including a 2024 addition of 10 MW / 40 MWh with a 52.5 MW solar project, which may be this row (EIA 10 MW / 48 MWh, 2024); RWE does not assign it to Mesquite Solar 4, so nothing is changed.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": 70,
+          "location": "Mesquite Solar complex, Maricopa County, AZ",
+          "developer": "RWE",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-66265",
@@ -71035,22 +72133,40 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.sdgetoday.com/news/sdge-unveils-four-advanced-microgrids-boost-grid-resilience-and-reliability",
+        "source_title": "SDG&E unveils four advanced microgrids to boost grid resilience and reliability",
+        "source_date": "2024-02-13",
+        "source_type": "developer_release",
+        "notes": "SDG&E unveiled the Paradise microgrid in Feb 2024 and its fact sheet lists Paradise at 10 MW, matching MW, operator and year. SDG&E gives 39 MW and 180 MWh combined for the four microgrids (Clairemont 9, Elliott 10, Paradise 10, Boulevard 10 MW on its fact sheet), far above the 10 MWh per site in this row, but no per-site MWh is published so MWh is not changed.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 10,
+          "location": "Paradise substation, San Diego County, CA",
+          "developer": "SDG&E",
+          "in_service": "2024-02"
+        }
+      }
     },
     {
       "id": "eia-66266",
       "name": "Clairemont Energy Storage",
       "type": "bess",
       "capacity_mw": 10,
-      "verdict": "confirmed",
+      "verdict": "changed",
       "reason": null,
       "reason_detail": null,
       "source": {
-        "url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
-        "title": "EIA-860M monthly generator inventory, october_generator2026",
-        "type": "eia",
-        "date": "2026-10",
-        "date_basis": "data_month"
+        "url": "https://www.sdge.com/sites/default/files/BESS%20and%20Microgrids%20-%20Fact%20Sheet%20%281%29.pdf",
+        "title": "SDG&E BESS and Microgrids fact sheet",
+        "type": "developer_release",
+        "date": "2024-02",
+        "date_basis": "published"
       },
       "as_stated": {
         "status": "operating",
@@ -71060,17 +72176,37 @@
         "in_service": 2024
       },
       "quote": null,
-      "notes": "EIA-860M october_generator2026 matches the record's status, MW, operator and year. Checked on Steve's Mac (PR #52).",
+      "notes": "EIA-860M october_generator2026 matches the record; a newer primary source differs (web check 2026-12-18). SDG&E's fact sheet and storage map both list Clairemont at 9 MW, and the Feb 13, 2024 release gives 39 MW for the four microgrids (9+10+10+10); EIA's 10 MW may be inverter nameplate. SDG&E gives 39 MW and 180 MWh combined for the four microgrids (Clairemont 9, Elliott 10, Paradise 10, Boulevard 10 MW on its fact sheet), far above the 10 MWh per site in this row, but no per-site MWh is published so MWh is not changed.",
       "fields": {
         "source_date": {
           "old": null,
-          "new": "2026-10",
-          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
-          "source_type": "eia",
-          "source_date": "2026-10",
+          "new": "2024-02",
+          "source_url": "https://www.sdge.com/sites/default/files/BESS%20and%20Microgrids%20-%20Fact%20Sheet%20%281%29.pdf",
+          "source_type": "developer_release",
+          "source_date": "2024-02",
           "review": "approved",
           "hold_reason": null,
-          "route": "eia_refresh"
+          "route": "eia_overrides"
+        },
+        "capacity_mw": {
+          "old": 10,
+          "new": 9,
+          "source_url": "https://www.sdge.com/sites/default/files/BESS%20and%20Microgrids%20-%20Fact%20Sheet%20%281%29.pdf",
+          "source_type": "developer_release",
+          "source_date": "2024-02",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_overrides"
+        },
+        "source": {
+          "old": "https://www.eia.gov/electricity/data/eia860m/",
+          "new": "https://www.sdge.com/sites/default/files/BESS%20and%20Microgrids%20-%20Fact%20Sheet%20%281%29.pdf",
+          "source_url": "https://www.sdge.com/sites/default/files/BESS%20and%20Microgrids%20-%20Fact%20Sheet%20%281%29.pdf",
+          "source_type": "developer_release",
+          "source_date": "2024-02",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_overrides"
         }
       },
       "eia860m_check": {
@@ -71081,7 +72217,26 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-18",
+      "web_check": {
+        "verdict": "changed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.sdge.com/sites/default/files/BESS%20and%20Microgrids%20-%20Fact%20Sheet%20%281%29.pdf",
+        "source_title": "SDG&E BESS and Microgrids fact sheet",
+        "source_date": "2024-02",
+        "source_type": "developer_release",
+        "notes": "SDG&E's fact sheet and storage map both list Clairemont at 9 MW, and the Feb 13, 2024 release gives 39 MW for the four microgrids (9+10+10+10); EIA's 10 MW may be inverter nameplate. SDG&E gives 39 MW and 180 MWh combined for the four microgrids (Clairemont 9, Elliott 10, Paradise 10, Boulevard 10 MW on its fact sheet), far above the 10 MWh per site in this row, but no per-site MWh is published so MWh is not changed.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 9,
+          "location": "Clairemont substation, San Diego, CA",
+          "developer": "SDG&E",
+          "in_service": "2024-02"
+        }
+      },
+      "flag": "SDG&E gives 180 MWh for its four microgrids (Clairemont, Elliott, Paradise, Boulevard); rows carry 10 MWh each (flagged, not changed)."
     },
     {
       "id": "eia-66278",
@@ -71127,7 +72282,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.sdgetoday.com/news/sdge-unveils-four-advanced-microgrids-boost-grid-resilience-and-reliability",
+        "source_title": "SDG&E unveils four advanced microgrids to boost grid resilience and reliability",
+        "source_date": "2024-02-13",
+        "source_type": "developer_release",
+        "notes": "SDG&E's Feb 2024 release names Elliott (Tierrasanta) at 10 MW, matching MW, operator and year. SDG&E gives 39 MW and 180 MWh combined for the four microgrids (Clairemont 9, Elliott 10, Paradise 10, Boulevard 10 MW on its fact sheet), far above the 10 MWh per site in this row, but no per-site MWh is published so MWh is not changed.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 10,
+          "location": "Elliott substation, Tierrasanta, San Diego, CA",
+          "developer": "SDG&E",
+          "in_service": "2024-02"
+        }
+      }
     },
     {
       "id": "eia-66279",
@@ -71173,22 +72346,40 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.sdgetoday.com/news/sdge-unveils-four-advanced-microgrids-boost-grid-resilience-and-reliability",
+        "source_title": "SDG&E unveils four advanced microgrids to boost grid resilience and reliability",
+        "source_date": "2024-02-13",
+        "source_type": "developer_release",
+        "notes": "SDG&E unveiled the Boulevard microgrid in Feb 2024 and its fact sheet lists Boulevard at 10 MW, matching MW, operator and year. SDG&E gives 39 MW and 180 MWh combined for the four microgrids (Clairemont 9, Elliott 10, Paradise 10, Boulevard 10 MW on its fact sheet), far above the 10 MWh per site in this row, but no per-site MWh is published so MWh is not changed.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 10,
+          "location": "Boulevard substation, San Diego County, CA",
+          "developer": "SDG&E",
+          "in_service": "2024-02"
+        }
+      }
     },
     {
       "id": "eia-66280",
       "name": "Pala Gomez Creek BESS",
       "type": "bess",
       "capacity_mw": 10,
-      "verdict": "confirmed",
+      "verdict": "changed",
       "reason": null,
       "reason_detail": null,
       "source": {
-        "url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
-        "title": "EIA-860M monthly generator inventory, october_generator2026",
-        "type": "eia",
-        "date": "2026-10",
-        "date_basis": "data_month"
+        "url": "https://www.businesswire.com/news/home/20220316005987/en",
+        "title": "San Diego Gas & Electric Orders Mitsubishi Power Emerald Storage Solution to Add Capacity for High Energy Demand",
+        "type": "developer_release",
+        "date": "2022-03-16",
+        "date_basis": "published"
       },
       "as_stated": {
         "status": "operating",
@@ -71198,7 +72389,7 @@
         "in_service": 2024
       },
       "quote": null,
-      "notes": "EIA-860M october_generator2026 matches the record's status, MW, operator and year. Checked on Steve's Mac (PR #52).",
+      "notes": "EIA-860M october_generator2026 matches the record; a newer primary source differs (web check 2026-12-18). Mitsubishi Power release on the SDG&E order gives Pala-Gomez Creek as 10 MW / 60 MWh (six-hour system, repowering an existing site); SDG&E's own storage map (sdge.com S2550013) confirms 10 MW. The MWh source is the supplier's 2022 pre-COD release, not SDG&E, so review before applying.",
       "fields": {
         "source_date": {
           "old": null,
@@ -71209,6 +72400,16 @@
           "review": "approved",
           "hold_reason": null,
           "route": "eia_refresh"
+        },
+        "capacity_mwh": {
+          "old": 10,
+          "new": 60,
+          "source_url": "https://www.businesswire.com/news/home/20220316005987/en",
+          "source_type": "developer_release",
+          "source_date": "2022-03-16",
+          "review": "held",
+          "hold_reason": "Only the battery supplier's 2022 release gives 60 MWh, not the owner; ambiguous.",
+          "route": "eia_overrides"
         }
       },
       "eia860m_check": {
@@ -71219,7 +72420,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-18",
+      "web_check": {
+        "verdict": "changed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.businesswire.com/news/home/20220316005987/en",
+        "source_title": "San Diego Gas & Electric Orders Mitsubishi Power Emerald Storage Solution to Add Capacity for High Energy Demand",
+        "source_date": "2022-03-16",
+        "source_type": "developer_release",
+        "notes": "Mitsubishi Power release on the SDG&E order gives Pala-Gomez Creek as 10 MW / 60 MWh (six-hour system, repowering an existing site); SDG&E's own storage map (sdge.com S2550013) confirms 10 MW. The MWh source is the supplier's 2022 pre-COD release, not SDG&E, so review before applying.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "planned (expected online early 2023)",
+          "capacity_mw": 10,
+          "location": "Pala, CA (San Diego County)",
+          "developer": "San Diego Gas & Electric (system by Mitsubishi Power)",
+          "in_service": "early 2023 (expected)"
+        }
+      }
     },
     {
       "id": "eia-66410",
@@ -71265,7 +72484,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "undisclosed",
+        "reason_detail": "developer page confirms a BESS but no size or status",
+        "source_url": "https://www.diodeventures.com/projects/hamilton-county-texas-usa",
+        "source_title": "Hamilton County, Texas, USA (Grizzly Ridge Solar)",
+        "source_date": null,
+        "source_type": "developer_release",
+        "notes": "Diode Ventures project page says Grizzly Ridge Solar (100 MWac) includes a BESS but gives no MW, MWh, status or COD.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": "Hamilton County, TX",
+          "developer": "Diode Ventures (developed and sold)",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-66782",
@@ -71311,7 +72548,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "no site-level primary source; Hunt says 32 sites of 10 MW each",
+        "source_url": "https://www.huntconsolidated.com/?p=6567",
+        "source_title": "Hunt Energy Network Acquires 100MW Battery from Recurrent Energy",
+        "source_date": "2026-02-24",
+        "source_type": "developer_release",
+        "notes": "Hunt Energy Network release says it has deployed 32 distribution-level 10 MW BESS sites in ERCOT since 2021 but names none, so this site is not individually confirmed. HEN Infrastructure EOP filing at PUCT (53385 item 229, 2022) lists no sites.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": "Hunt Energy Network",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-66783",
@@ -71357,7 +72612,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "no site-level primary source; Hunt says 32 sites of 10 MW each",
+        "source_url": "https://www.huntconsolidated.com/?p=6567",
+        "source_title": "Hunt Energy Network Acquires 100MW Battery from Recurrent Energy",
+        "source_date": "2026-02-24",
+        "source_type": "developer_release",
+        "notes": "Hunt Energy Network release says it has deployed 32 distribution-level 10 MW BESS sites in ERCOT since 2021 but names none, so this site is not individually confirmed. HEN Infrastructure EOP filing at PUCT (53385 item 229, 2022) lists no sites.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": "Hunt Energy Network",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-66784",
@@ -71403,7 +72676,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "no site-level primary source; Hunt says 32 sites of 10 MW each",
+        "source_url": "https://www.huntconsolidated.com/?p=6567",
+        "source_title": "Hunt Energy Network Acquires 100MW Battery from Recurrent Energy",
+        "source_date": "2026-02-24",
+        "source_type": "developer_release",
+        "notes": "Hunt Energy Network release says it has deployed 32 distribution-level 10 MW BESS sites in ERCOT since 2021 but names none, so this site is not individually confirmed. HEN Infrastructure EOP filing at PUCT (53385 item 229, 2022) lists no sites.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": "Hunt Energy Network",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-66788",
@@ -71449,7 +72740,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "no site-level primary source; Hunt says 32 sites of 10 MW each",
+        "source_url": "https://www.huntconsolidated.com/?p=6567",
+        "source_title": "Hunt Energy Network Acquires 100MW Battery from Recurrent Energy",
+        "source_date": "2026-02-24",
+        "source_type": "developer_release",
+        "notes": "Hunt Energy Network release says it has deployed 32 distribution-level 10 MW BESS sites in ERCOT since 2021 but names none, so this site is not individually confirmed. HEN Infrastructure EOP filing at PUCT (53385 item 229, 2022) lists no sites.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": "Hunt Energy Network",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-66789",
@@ -71495,7 +72804,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "no site-level primary source; Hunt says 32 sites of 10 MW each",
+        "source_url": "https://www.huntconsolidated.com/?p=6567",
+        "source_title": "Hunt Energy Network Acquires 100MW Battery from Recurrent Energy",
+        "source_date": "2026-02-24",
+        "source_type": "developer_release",
+        "notes": "Hunt Energy Network release says it has deployed 32 distribution-level 10 MW BESS sites in ERCOT since 2021 but names none, so this site is not individually confirmed. HEN Infrastructure EOP filing at PUCT (53385 item 229, 2022) lists no sites.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": "Hunt Energy Network",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-66790",
@@ -71541,7 +72868,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "no site-level primary source; Hunt says 32 sites of 10 MW each",
+        "source_url": "https://www.huntconsolidated.com/?p=6567",
+        "source_title": "Hunt Energy Network Acquires 100MW Battery from Recurrent Energy",
+        "source_date": "2026-02-24",
+        "source_type": "developer_release",
+        "notes": "Hunt Energy Network release says it has deployed 32 distribution-level 10 MW BESS sites in ERCOT since 2021 but names none, so this site is not individually confirmed. HEN Infrastructure EOP filing at PUCT (53385 item 229, 2022) lists no sites.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": "Hunt Energy Network",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-66791",
@@ -71587,7 +72932,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "no site-level primary source; Hunt says 32 sites of 10 MW each",
+        "source_url": "https://www.huntconsolidated.com/?p=6567",
+        "source_title": "Hunt Energy Network Acquires 100MW Battery from Recurrent Energy",
+        "source_date": "2026-02-24",
+        "source_type": "developer_release",
+        "notes": "Hunt Energy Network release says it has deployed 32 distribution-level 10 MW BESS sites in ERCOT since 2021 but names none, so this site is not individually confirmed. HEN Infrastructure EOP filing at PUCT (53385 item 229, 2022) lists no sites.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": "Hunt Energy Network",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-66792",
@@ -71633,7 +72996,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "no site-level primary source; Hunt says 32 sites of 10 MW each",
+        "source_url": "https://www.huntconsolidated.com/?p=6567",
+        "source_title": "Hunt Energy Network Acquires 100MW Battery from Recurrent Energy",
+        "source_date": "2026-02-24",
+        "source_type": "developer_release",
+        "notes": "Hunt Energy Network release says it has deployed 32 distribution-level 10 MW BESS sites in ERCOT since 2021 but names none, so this site is not individually confirmed. HEN Infrastructure EOP filing at PUCT (53385 item 229, 2022) lists no sites.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": "Hunt Energy Network",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-66794",
@@ -71679,7 +73060,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "no site-level primary source; Hunt says 32 sites of 10 MW each",
+        "source_url": "https://www.huntconsolidated.com/?p=6567",
+        "source_title": "Hunt Energy Network Acquires 100MW Battery from Recurrent Energy",
+        "source_date": "2026-02-24",
+        "source_type": "developer_release",
+        "notes": "Hunt Energy Network release says it has deployed 32 distribution-level 10 MW BESS sites in ERCOT since 2021 but names none, so this site is not individually confirmed. HEN Infrastructure EOP filing at PUCT (53385 item 229, 2022) lists no sites.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": "Hunt Energy Network",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-66795",
@@ -71725,7 +73124,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "no site-level primary source; Hunt says 32 sites of 10 MW each",
+        "source_url": "https://www.huntconsolidated.com/?p=6567",
+        "source_title": "Hunt Energy Network Acquires 100MW Battery from Recurrent Energy",
+        "source_date": "2026-02-24",
+        "source_type": "developer_release",
+        "notes": "Hunt Energy Network release says it has deployed 32 distribution-level 10 MW BESS sites in ERCOT since 2021 but names none, so this site is not individually confirmed. HEN Infrastructure EOP filing at PUCT (53385 item 229, 2022) lists no sites.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": "Hunt Energy Network",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-66926",
@@ -71771,7 +73188,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://prnewswire.com/news-releases/susi-partners--smt-energy-to-double-size-of-texas-battery-storage-portfolio-302006476.html",
+        "source_title": "SUSI Partners & SMT Energy to double size of Texas battery storage portfolio",
+        "source_date": "2023-12-05",
+        "source_type": "developer_release",
+        "notes": "SMT/SUSI release (Dec 2023) calls its ten-site South Texas portfolio a fully operational 100 MW; SMT's PUCT emergency operations plan (June 2023, interchange.puc.texas.gov 53385_1457) lists this site by name. Release photo caption names a 10 MW BESS in Mercedes, TX.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 10,
+          "location": "South Texas (site named in SMT EOP filing, PUCT control 53385 item 1457)",
+          "developer": "SMT Energy / SUSI Partners",
+          "in_service": "2023"
+        }
+      }
     },
     {
       "id": "eia-66927",
@@ -71817,7 +73252,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://prnewswire.com/news-releases/susi-partners--smt-energy-to-double-size-of-texas-battery-storage-portfolio-302006476.html",
+        "source_title": "SUSI Partners & SMT Energy to double size of Texas battery storage portfolio",
+        "source_date": "2023-12-05",
+        "source_type": "developer_release",
+        "notes": "SMT/SUSI release (Dec 2023) calls its ten-site South Texas portfolio a fully operational 100 MW; SMT's PUCT emergency operations plan (June 2023, interchange.puc.texas.gov 53385_1457) lists this site by name. Per-site MW is not stated; 10 MW matches the 100 MW total over the ten named sites.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": null,
+          "location": "South Texas (site named in SMT EOP filing, PUCT control 53385 item 1457)",
+          "developer": "SMT Energy / SUSI Partners",
+          "in_service": "2023"
+        }
+      }
     },
     {
       "id": "eia-66928",
@@ -71863,7 +73316,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://prnewswire.com/news-releases/susi-partners--smt-energy-to-double-size-of-texas-battery-storage-portfolio-302006476.html",
+        "source_title": "SUSI Partners & SMT Energy to double size of Texas battery storage portfolio",
+        "source_date": "2023-12-05",
+        "source_type": "developer_release",
+        "notes": "SMT/SUSI release (Dec 2023) calls its ten-site South Texas portfolio a fully operational 100 MW; SMT's PUCT emergency operations plan (June 2023, interchange.puc.texas.gov 53385_1457) lists this site by name. Release photo caption names SMT Santa Rosa as a 10 MW facility.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 10,
+          "location": "South Texas (site named in SMT EOP filing, PUCT control 53385 item 1457)",
+          "developer": "SMT Energy / SUSI Partners",
+          "in_service": "2023"
+        }
+      }
     },
     {
       "id": "eia-66929",
@@ -71909,7 +73380,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://prnewswire.com/news-releases/susi-partners--smt-energy-to-double-size-of-texas-battery-storage-portfolio-302006476.html",
+        "source_title": "SUSI Partners & SMT Energy to double size of Texas battery storage portfolio",
+        "source_date": "2023-12-05",
+        "source_type": "developer_release",
+        "notes": "SMT/SUSI release (Dec 2023) calls its ten-site South Texas portfolio a fully operational 100 MW; SMT's PUCT emergency operations plan (June 2023, interchange.puc.texas.gov 53385_1457) lists this site by name. Per-site MW is not stated; 10 MW matches the 100 MW total over the ten named sites.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": null,
+          "location": "South Texas (site named in SMT EOP filing, PUCT control 53385 item 1457)",
+          "developer": "SMT Energy / SUSI Partners",
+          "in_service": "2023"
+        }
+      }
     },
     {
       "id": "eia-66930",
@@ -71955,7 +73444,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://prnewswire.com/news-releases/susi-partners--smt-energy-to-double-size-of-texas-battery-storage-portfolio-302006476.html",
+        "source_title": "SUSI Partners & SMT Energy to double size of Texas battery storage portfolio",
+        "source_date": "2023-12-05",
+        "source_type": "developer_release",
+        "notes": "SMT/SUSI release (Dec 2023) calls its ten-site South Texas portfolio a fully operational 100 MW; SMT's PUCT emergency operations plan (June 2023, interchange.puc.texas.gov 53385_1457) lists this site by name. Per-site MW is not stated; 10 MW matches the 100 MW total over the ten named sites.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": null,
+          "location": "South Texas (site named in SMT EOP filing, PUCT control 53385 item 1457)",
+          "developer": "SMT Energy / SUSI Partners",
+          "in_service": "2023"
+        }
+      }
     },
     {
       "id": "eia-66931",
@@ -72001,7 +73508,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://prnewswire.com/news-releases/susi-partners--smt-energy-to-double-size-of-texas-battery-storage-portfolio-302006476.html",
+        "source_title": "SUSI Partners & SMT Energy to double size of Texas battery storage portfolio",
+        "source_date": "2023-12-05",
+        "source_type": "developer_release",
+        "notes": "SMT/SUSI release (Dec 2023) calls its ten-site South Texas portfolio a fully operational 100 MW; SMT's PUCT emergency operations plan (June 2023, interchange.puc.texas.gov 53385_1457) lists this site by name. Per-site MW is not stated; 10 MW matches the 100 MW total over the ten named sites.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": null,
+          "location": "South Texas (site named in SMT EOP filing, PUCT control 53385 item 1457)",
+          "developer": "SMT Energy / SUSI Partners",
+          "in_service": "2023"
+        }
+      }
     },
     {
       "id": "eia-66932",
@@ -72047,7 +73572,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://prnewswire.com/news-releases/susi-partners--smt-energy-to-double-size-of-texas-battery-storage-portfolio-302006476.html",
+        "source_title": "SUSI Partners & SMT Energy to double size of Texas battery storage portfolio",
+        "source_date": "2023-12-05",
+        "source_type": "developer_release",
+        "notes": "SMT/SUSI release (Dec 2023) calls its ten-site South Texas portfolio a fully operational 100 MW; SMT's PUCT emergency operations plan (June 2023, interchange.puc.texas.gov 53385_1457) lists this site by name. Per-site MW is not stated; 10 MW matches the 100 MW total over the ten named sites.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": null,
+          "location": "South Texas (site named in SMT EOP filing, PUCT control 53385 item 1457)",
+          "developer": "SMT Energy / SUSI Partners",
+          "in_service": "2023"
+        }
+      }
     },
     {
       "id": "eia-66933",
@@ -72093,7 +73636,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://prnewswire.com/news-releases/susi-partners--smt-energy-to-double-size-of-texas-battery-storage-portfolio-302006476.html",
+        "source_title": "SUSI Partners & SMT Energy to double size of Texas battery storage portfolio",
+        "source_date": "2023-12-05",
+        "source_type": "developer_release",
+        "notes": "SMT/SUSI release (Dec 2023) calls its ten-site South Texas portfolio a fully operational 100 MW; SMT's PUCT emergency operations plan (June 2023, interchange.puc.texas.gov 53385_1457) lists this site by name. Per-site MW is not stated; 10 MW matches the 100 MW total over the ten named sites.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": null,
+          "location": "South Texas (site named in SMT EOP filing, PUCT control 53385 item 1457)",
+          "developer": "SMT Energy / SUSI Partners",
+          "in_service": "2023"
+        }
+      }
     },
     {
       "id": "eia-66934",
@@ -72139,7 +73700,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://prnewswire.com/news-releases/susi-partners--smt-energy-to-double-size-of-texas-battery-storage-portfolio-302006476.html",
+        "source_title": "SUSI Partners & SMT Energy to double size of Texas battery storage portfolio",
+        "source_date": "2023-12-05",
+        "source_type": "developer_release",
+        "notes": "SMT/SUSI release (Dec 2023) calls its ten-site South Texas portfolio a fully operational 100 MW; SMT's PUCT emergency operations plan (June 2023, interchange.puc.texas.gov 53385_1457) lists this site by name. Per-site MW is not stated; 10 MW matches the 100 MW total over the ten named sites.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": null,
+          "location": "South Texas (site named in SMT EOP filing, PUCT control 53385 item 1457)",
+          "developer": "SMT Energy / SUSI Partners",
+          "in_service": "2023"
+        }
+      }
     },
     {
       "id": "eia-66935",
@@ -72185,7 +73764,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://prnewswire.com/news-releases/susi-partners--smt-energy-to-double-size-of-texas-battery-storage-portfolio-302006476.html",
+        "source_title": "SUSI Partners & SMT Energy to double size of Texas battery storage portfolio",
+        "source_date": "2023-12-05",
+        "source_type": "developer_release",
+        "notes": "SMT/SUSI release (Dec 2023) calls its ten-site South Texas portfolio a fully operational 100 MW; SMT's PUCT emergency operations plan (June 2023, interchange.puc.texas.gov 53385_1457) lists this site by name. Per-site MW is not stated; 10 MW matches the 100 MW total over the ten named sites.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": null,
+          "location": "South Texas (site named in SMT EOP filing, PUCT control 53385 item 1457)",
+          "developer": "SMT Energy / SUSI Partners",
+          "in_service": "2023"
+        }
+      }
     },
     {
       "id": "eia-67040",
@@ -72231,7 +73828,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "co-op releases name no site or per-site size",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "NC Electric Cooperatives pages describe 2022 FlexGen substation batteries (40 MW over 10 sites, incl. Hubert and Fayetteville) but never name this site or give a 10 MW / 20 MWh unit; the 2024 site may be a later project.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": "North Carolina Electric Membership Corp",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-67042",
@@ -72277,22 +73892,40 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "co-op releases name no site or per-site size",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "NC Electric Cooperatives pages describe 2022 FlexGen substation batteries (40 MW over 10 sites, incl. Hubert and Fayetteville) but never name this site or give a 10 MW / 20 MWh unit; the 2024 site may be a later project.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": "North Carolina Electric Membership Corp",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-67118",
       "name": "Santee BESS",
       "type": "bess",
       "capacity_mw": 10,
-      "verdict": "confirmed",
+      "verdict": "changed",
       "reason": null,
       "reason_detail": null,
       "source": {
-        "url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
-        "title": "EIA-860M monthly generator inventory, october_generator2026",
-        "type": "eia",
-        "date": "2026-10",
-        "date_basis": "data_month"
+        "url": "https://sdge.com/sites/default/files/FINAL%20S2470058%20SanteeBESS_FS_ONLINE%20%281%29_0.pdf",
+        "title": "SDG&E Santee BESS fact sheet",
+        "type": "utility_filing",
+        "date": "2024-08",
+        "date_basis": "published"
       },
       "as_stated": {
         "status": "operating",
@@ -72302,17 +73935,37 @@
         "in_service": 2026
       },
       "quote": null,
-      "notes": "EIA-860M october_generator2026 matches the record's status, MW, operator and year. Checked on Steve's Mac (PR #52).",
+      "notes": "EIA-860M october_generator2026 matches the record; a newer primary source differs (web check 2026-12-18). SDG&E's own project fact sheet gives Santee BESS as 10 MW / 40 MWh on SDG&E land at Santee Substation; SDG&E storage map also lists Santee at 10 MW. Fact sheet predates COD, so status and year_online (2026) are not contradicted, only MWh differs.",
       "fields": {
         "source_date": {
           "old": null,
-          "new": "2026-10",
-          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
-          "source_type": "eia",
-          "source_date": "2026-10",
+          "new": "2024-08",
+          "source_url": "https://sdge.com/sites/default/files/FINAL%20S2470058%20SanteeBESS_FS_ONLINE%20%281%29_0.pdf",
+          "source_type": "utility_filing",
+          "source_date": "2024-08",
           "review": "approved",
           "hold_reason": null,
-          "route": "eia_refresh"
+          "route": "eia_overrides"
+        },
+        "capacity_mwh": {
+          "old": 10,
+          "new": 40,
+          "source_url": "https://sdge.com/sites/default/files/FINAL%20S2470058%20SanteeBESS_FS_ONLINE%20%281%29_0.pdf",
+          "source_type": "utility_filing",
+          "source_date": "2024-08",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_overrides"
+        },
+        "source": {
+          "old": "https://www.eia.gov/electricity/data/eia860m/",
+          "new": "https://sdge.com/sites/default/files/FINAL%20S2470058%20SanteeBESS_FS_ONLINE%20%281%29_0.pdf",
+          "source_url": "https://sdge.com/sites/default/files/FINAL%20S2470058%20SanteeBESS_FS_ONLINE%20%281%29_0.pdf",
+          "source_type": "utility_filing",
+          "source_date": "2024-08",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_overrides"
         }
       },
       "eia860m_check": {
@@ -72323,7 +73976,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-18",
+      "web_check": {
+        "verdict": "changed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://sdge.com/sites/default/files/FINAL%20S2470058%20SanteeBESS_FS_ONLINE%20%281%29_0.pdf",
+        "source_title": "SDG&E Santee BESS fact sheet",
+        "source_date": "2024-08",
+        "source_type": "utility_filing",
+        "notes": "SDG&E's own project fact sheet gives Santee BESS as 10 MW / 40 MWh on SDG&E land at Santee Substation; SDG&E storage map also lists Santee at 10 MW. Fact sheet predates COD, so status and year_online (2026) are not contradicted, only MWh differs.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "under construction (construction start Jan 2024, est. completion Q1 2025)",
+          "capacity_mw": 10,
+          "location": "Santee Substation site, Santee, CA",
+          "developer": "San Diego Gas & Electric",
+          "in_service": "Q1 2025 (estimated)"
+        }
+      }
     },
     {
       "id": "eia-67493",
@@ -72369,7 +74040,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "no site-level primary source; Hunt says 32 sites of 10 MW each",
+        "source_url": "https://www.huntconsolidated.com/?p=6567",
+        "source_title": "Hunt Energy Network Acquires 100MW Battery from Recurrent Energy",
+        "source_date": "2026-02-24",
+        "source_type": "developer_release",
+        "notes": "Hunt Energy Network release says it has deployed 32 distribution-level 10 MW BESS sites in ERCOT since 2021 but names none, so this site is not individually confirmed. HEN Infrastructure EOP filing at PUCT (53385 item 229, 2022) lists no sites.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": "Hunt Energy Network",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-67494",
@@ -72415,7 +74104,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "no site-level primary source; Hunt says 32 sites of 10 MW each",
+        "source_url": "https://www.huntconsolidated.com/?p=6567",
+        "source_title": "Hunt Energy Network Acquires 100MW Battery from Recurrent Energy",
+        "source_date": "2026-02-24",
+        "source_type": "developer_release",
+        "notes": "Hunt Energy Network release says it has deployed 32 distribution-level 10 MW BESS sites in ERCOT since 2021 but names none, so this site is not individually confirmed. HEN Infrastructure EOP filing at PUCT (53385 item 229, 2022) lists no sites.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": "Hunt Energy Network",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-67495",
@@ -72461,7 +74168,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "no site-level primary source; Hunt says 32 sites of 10 MW each",
+        "source_url": "https://www.huntconsolidated.com/?p=6567",
+        "source_title": "Hunt Energy Network Acquires 100MW Battery from Recurrent Energy",
+        "source_date": "2026-02-24",
+        "source_type": "developer_release",
+        "notes": "Hunt Energy Network release says it has deployed 32 distribution-level 10 MW BESS sites in ERCOT since 2021 but names none, so this site is not individually confirmed. HEN Infrastructure EOP filing at PUCT (53385 item 229, 2022) lists no sites.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": "Hunt Energy Network",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-67496",
@@ -72507,7 +74232,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "no site-level primary source; Hunt says 32 sites of 10 MW each",
+        "source_url": "https://www.huntconsolidated.com/?p=6567",
+        "source_title": "Hunt Energy Network Acquires 100MW Battery from Recurrent Energy",
+        "source_date": "2026-02-24",
+        "source_type": "developer_release",
+        "notes": "Hunt Energy Network release says it has deployed 32 distribution-level 10 MW BESS sites in ERCOT since 2021 but names none, so this site is not individually confirmed. HEN Infrastructure EOP filing at PUCT (53385 item 229, 2022) lists no sites.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": "Hunt Energy Network",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-67570",
@@ -72553,7 +74296,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "ambiguous",
+        "reason_detail": "city CUP for a battery farm not tied to this owner",
+        "source_url": "https://cedarhilltx.com/DocumentCenter/View/38215/2022_Development-Cases",
+        "source_title": "City of Cedar Hill 2022 Development Cases",
+        "source_date": "2021-11-29",
+        "source_type": "county_or_state_gov",
+        "notes": "Cedar Hill approved CUP-405-2021 (Generator Farm, battery farm/electrical generating plant) but the case names no applicant or MW, so it cannot be tied to Cedar Hill ESS Assets with certainty. No developer release found.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": "1109 N. J Elmer Weaver Fwy, Cedar Hill, TX",
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-67843",
@@ -72599,7 +74360,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only EIA-derived aggregators found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Searches found only third-party trackers built from EIA and ERCOT data; no developer, utility or government page for SBESS TX7 LLC Farmersville West.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-67845",
@@ -72645,7 +74424,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only EIA-derived aggregators found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "No developer or government source found for SBESS TX5 LLC Junction BESS in Kimble County; results were EIA-derived trackers and an older Junction TX plant (EIA 65830).",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-67882",
@@ -72691,7 +74488,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "no project-level NineDot or NYSERDA record found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "NYSERDA's NineDot case study mentions Staten Island sites without names or sizes, and the NYSERDA DER page found covers a different NineDot site (Gabby Giffords, 4.95 MW). Only aggregators list Empire Clean Energy.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": "NineDot Energy",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-67949",
@@ -72737,7 +74552,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "HEN PUCT filing lacks site detail",
+        "source_url": "https://interchange.puc.texas.gov/Documents/53385_229_1200734.PDF",
+        "source_title": "HEN Infrastructure, L.L.C. Emergency Operations Plan, PUCT Control No. 53385",
+        "source_date": "2022-04-18",
+        "source_type": "state_puc_filing",
+        "notes": "HEN's 2022 PUCT emergency operations plan describes its storage fleet generically and does not list Poteet. No other primary source found.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": "Hunt Energy Network (HEN Infrastructure)",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-67963",
@@ -72783,7 +74616,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "HEN PUCT filing lacks site detail",
+        "source_url": "https://interchange.puc.texas.gov/Documents/53385_229_1200734.PDF",
+        "source_title": "HEN Infrastructure, L.L.C. Emergency Operations Plan, PUCT Control No. 53385",
+        "source_date": "2022-04-18",
+        "source_type": "state_puc_filing",
+        "notes": "HEN's 2022 PUCT emergency operations plan does not list Tynan or any site-level capacity. No other primary source found.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": "Hunt Energy Network (HEN Infrastructure)",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-68684",
@@ -72829,7 +74680,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "ambiguous",
+        "reason_detail": "Prologis Arlington site not named Century",
+        "source_url": "https://prologis.com/node/72146",
+        "source_title": "Prologis: Texas battery energy storage (Arlington, Interchange 20)",
+        "source_date": null,
+        "source_type": "developer_release",
+        "notes": "Prologis and the City of Arlington (news release 2024-07-10) describe a 9.95 MW BESS at Interchange 20 in Arlington energized in mid 2024, which fits this row's location, size and year, but neither source uses the name Century BESS, so the match is not certain.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 9.95,
+          "location": "Prologis Interchange 20, Arlington, TX (1700 E Mayfield Rd area)",
+          "developer": "Prologis",
+          "in_service": "2024"
+        }
+      }
     },
     {
       "id": "eia-68685",
@@ -72875,7 +74744,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "Prologis pages do not list this site",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Prologis pages found name only its Arlington Interchange 20 BESS and portfolio totals (10 Texas projects, about 100 MW by end of 2025); Liggett Switch is not named in any primary source found.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": "Prologis",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-68686",
@@ -72921,7 +74808,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "Prologis pages do not list this site",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Prologis pages found name only its Arlington Interchange 20 BESS and portfolio totals (10 Texas projects, about 100 MW by end of 2025); Citrus City BESS is not named in any primary source found.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": "Prologis",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-68687",
@@ -72967,7 +74872,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "Prologis pages do not list this site",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Prologis pages found name only its Arlington Interchange 20 BESS and portfolio totals (10 Texas projects, about 100 MW by end of 2025); Rio Grande City BESS 2 is not named in any primary source found.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": "Prologis",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-68954",
@@ -73013,22 +74936,40 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "no RWE project page found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Only aggregator trackers and an RWE job posting in Alpaugh were found; no RWE release or CPUC or county record giving this BESS's size or COD.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": "RWE",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-68988",
       "name": "Sherco LDES",
       "type": "bess",
       "capacity_mw": 10,
-      "verdict": "confirmed",
+      "verdict": "changed",
       "reason": null,
       "reason_detail": null,
       "source": {
-        "url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
-        "title": "EIA-860M monthly generator inventory, october_generator2026",
-        "type": "eia",
-        "date": "2026-10",
-        "date_basis": "data_month"
+        "url": "https://content.govdelivery.com/accounts/MNPUBUC/bulletins/363dc4d",
+        "title": "Minnesota PUC approves Xcel 10 MW / 1,000 MWh multiday battery pilot at Sherco",
+        "type": "state_puc_filing",
+        "date": "2023-07-06",
+        "date_basis": "published"
       },
       "as_stated": {
         "status": "planned",
@@ -73038,17 +74979,37 @@
         "in_service": 2028
       },
       "quote": null,
-      "notes": "EIA-860M october_generator2026 matches the record's status, MW, operator and year. Checked on Steve's Mac (PR #52).",
+      "notes": "EIA-860M october_generator2026 matches the record; a newer primary source differs (web check 2026-12-18). MN PUC approved a 10 MW / 1,000 MWh (100-hour) Form Energy iron-air pilot at Sherco on 2023-07-06; DOE's MIND project categorical exclusion (2025) confirms 10 MW, 100 hours, with construction pending permits. The 2025 in-service date in the 2023 release is out of date, so year_online 2028 is left as is.",
       "fields": {
         "source_date": {
           "old": null,
-          "new": "2026-10",
-          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
-          "source_type": "eia",
-          "source_date": "2026-10",
+          "new": "2023-07-06",
+          "source_url": "https://content.govdelivery.com/accounts/MNPUBUC/bulletins/363dc4d",
+          "source_type": "state_puc_filing",
+          "source_date": "2023-07-06",
           "review": "approved",
           "hold_reason": null,
-          "route": "eia_refresh"
+          "route": "eia_overrides"
+        },
+        "capacity_mwh": {
+          "old": null,
+          "new": 1000,
+          "source_url": "https://content.govdelivery.com/accounts/MNPUBUC/bulletins/363dc4d",
+          "source_type": "state_puc_filing",
+          "source_date": "2023-07-06",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_overrides"
+        },
+        "source": {
+          "old": "https://www.eia.gov/electricity/data/eia860m/",
+          "new": "https://content.govdelivery.com/accounts/MNPUBUC/bulletins/363dc4d",
+          "source_url": "https://content.govdelivery.com/accounts/MNPUBUC/bulletins/363dc4d",
+          "source_type": "state_puc_filing",
+          "source_date": "2023-07-06",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_overrides"
         }
       },
       "eia860m_check": {
@@ -73059,7 +75020,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-18",
+      "web_check": {
+        "verdict": "changed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://content.govdelivery.com/accounts/MNPUBUC/bulletins/363dc4d",
+        "source_title": "Minnesota PUC approves Xcel 10 MW / 1,000 MWh multiday battery pilot at Sherco",
+        "source_date": "2023-07-06",
+        "source_type": "state_puc_filing",
+        "notes": "MN PUC approved a 10 MW / 1,000 MWh (100-hour) Form Energy iron-air pilot at Sherco on 2023-07-06; DOE's MIND project categorical exclusion (2025) confirms 10 MW, 100 hours, with construction pending permits. The 2025 in-service date in the 2023 release is out of date, so year_online 2028 is left as is.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "planned",
+          "capacity_mw": 10,
+          "location": "Sherco Generating Plant, Becker, Sherburne County, MN",
+          "developer": "Xcel Energy (Northern States Power Co) with Form Energy",
+          "in_service": "2025 (as expected in 2023 approval)"
+        }
+      }
     },
     {
       "id": "eia-69226",
@@ -73105,7 +75084,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only aggregator trackers found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "No GoldenMax release or Texas government record found for Knapp BESS; only third-party trackers citing EIA and ERCOT.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": "GoldenMax Energy",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-69234",
@@ -73151,7 +75148,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only aggregator trackers found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "No CleanAmps release or government record found for Meadow Park Energy Center; trackers attribute it variously, which leaves the owner unclear.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-69246",
@@ -73197,7 +75212,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "Prologis pages do not list this site",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "No primary source names the Camarine Houston BESS; Prologis's Houston news concerns a separate 400 MW deal.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": "Prologis",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-69252",
@@ -73243,7 +75276,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "ambiguous",
+        "reason_detail": "press names SMT Energy site, link unclear",
+        "source_url": "https://www.yahoo.com/news/battery-storage-coming-harlingens-west-035900200.html",
+        "source_title": "Battery storage site coming to Harlingen's west side (Valley Morning Star)",
+        "source_date": "2022-05-11",
+        "source_type": "secondary_press",
+        "notes": "A 2022 local press report describes a 10 MW battery planned by SMT Energy on Harlingen's west side, which may be this project, but it is press only and does not name Harlingen ESS Assets LLC.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "planned",
+          "capacity_mw": 10,
+          "location": "West Harlingen, off Tucker Rd and Lincoln Ave, TX",
+          "developer": "SMT Energy",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-69296",
@@ -73289,7 +75340,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://grenergy.eu/en-us/?p=201",
+        "source_title": "Grenergy: BESS Project La Feria",
+        "source_date": null,
+        "source_type": "developer_release",
+        "notes": "Grenergy's project card lists La Feria as operating since 2026, 9.9 MW with 25 MWh installed, in Cameron County; matches the row.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 9.9,
+          "location": "Cameron County, TX",
+          "developer": "Grenergy",
+          "in_service": "2026"
+        }
+      }
     },
     {
       "id": "eia-69297",
@@ -73335,7 +75404,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "ambiguous",
+        "reason_detail": "developer page still says in development",
+        "source_url": "https://grenergy.eu/en-us/?p=191",
+        "source_title": "Grenergy: BESS Stadium USA",
+        "source_date": null,
+        "source_type": "developer_release",
+        "notes": "Grenergy's page gives 9.9 MW and 25 MWh in Jim Wells County (matches) but still describes the project as being developed; Energy-Storage.news (2026-05-21, secondary) says Grenergy operates Stadium, so operating status is not confirmed by a primary source.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "under_construction",
+          "capacity_mw": 9.9,
+          "location": "Jim Wells County, TX",
+          "developer": "Grenergy",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-69300",
@@ -73381,7 +75468,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "sponsor release names no sites",
+        "source_url": "https://www.stem.com/stem-regis-energy-partners-excelsior-energy-capital-announce-texas-storage-portfolio/",
+        "source_title": "Stem, Regis Energy Partners and Excelsior Energy Capital announce $400M Texas storage portfolio",
+        "source_date": "2022-12-06",
+        "source_type": "developer_release",
+        "notes": "The 2022 Stem and Regis release describes 9.9 MW ERCOT standalone projects under REX Storage Holdings but names no sites, so Regis Continental cannot be tied to it; only aggregators list the site.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": "REX Storage Holdings (Regis Energy Partners and Excelsior Energy Capital)",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-69301",
@@ -73427,7 +75532,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "sponsor release names no sites",
+        "source_url": "https://www.stem.com/stem-regis-energy-partners-excelsior-energy-capital-announce-texas-storage-portfolio/",
+        "source_title": "Stem, Regis Energy Partners and Excelsior Energy Capital announce $400M Texas storage portfolio",
+        "source_date": "2022-12-06",
+        "source_type": "developer_release",
+        "notes": "The 2022 Stem and Regis release describes 9.9 MW ERCOT standalone projects under REX Storage Holdings but names no sites, so Regis Gregory cannot be tied to it; only aggregators list the site.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": "REX Storage Holdings (Regis Energy Partners and Excelsior Energy Capital)",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-69302",
@@ -73473,7 +75596,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "sponsor release names no sites",
+        "source_url": "https://www.stem.com/stem-regis-energy-partners-excelsior-energy-capital-announce-texas-storage-portfolio/",
+        "source_title": "Stem, Regis Energy Partners and Excelsior Energy Capital announce $400M Texas storage portfolio",
+        "source_date": "2022-12-06",
+        "source_type": "developer_release",
+        "notes": "The 2022 Stem and Regis release describes 9.9 MW ERCOT standalone projects under REX Storage Holdings but names no sites, so Regis Palacios cannot be tied to it; only aggregators list the site.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": "REX Storage Holdings (Regis Energy Partners and Excelsior Energy Capital)",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-69318",
@@ -73519,7 +75660,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only aggregator trackers found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "No developer or government record found for Apple BESS; trackers disagree on owner and COD.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-69323",
@@ -73565,7 +75724,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only aggregator trackers found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "No developer or government record found for Highway 6 BESS; trackers disagree on owner and COD.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-69324",
@@ -73611,7 +75788,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only aggregator trackers found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "No developer or government record found for Buda BESS; trackers disagree on owner and COD.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-69331",
@@ -73657,7 +75852,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "sponsor release names no sites",
+        "source_url": "https://www.stem.com/stem-regis-energy-partners-excelsior-energy-capital-announce-texas-storage-portfolio/",
+        "source_title": "Stem, Regis Energy Partners and Excelsior Energy Capital announce $400M Texas storage portfolio",
+        "source_date": "2022-12-06",
+        "source_type": "developer_release",
+        "notes": "The 2022 Stem and Regis release describes 9.9 MW ERCOT standalone projects under REX Storage Holdings but names no sites, so Regis Carrizo Springs cannot be tied to it; only aggregators list the site.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": "REX Storage Holdings (Regis Energy Partners and Excelsior Energy Capital)",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-69332",
@@ -73703,7 +75916,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "sponsor release names no sites",
+        "source_url": "https://www.stem.com/stem-regis-energy-partners-excelsior-energy-capital-announce-texas-storage-portfolio/",
+        "source_title": "Stem, Regis Energy Partners and Excelsior Energy Capital announce $400M Texas storage portfolio",
+        "source_date": "2022-12-06",
+        "source_type": "developer_release",
+        "notes": "The 2022 Stem and Regis release describes 9.9 MW ERCOT standalone projects under REX Storage Holdings but names no sites, so Regis Escondido cannot be tied to it; only aggregators list the site.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": "REX Storage Holdings (Regis Energy Partners and Excelsior Energy Capital)",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-69333",
@@ -73749,7 +75980,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "sponsor release names no sites",
+        "source_url": "https://www.stem.com/stem-regis-energy-partners-excelsior-energy-capital-announce-texas-storage-portfolio/",
+        "source_title": "Stem, Regis Energy Partners and Excelsior Energy Capital announce $400M Texas storage portfolio",
+        "source_date": "2022-12-06",
+        "source_type": "developer_release",
+        "notes": "The 2022 Stem and Regis release describes 9.9 MW ERCOT standalone projects under REX Storage Holdings but names no sites, so Regis Goodwin cannot be tied to it; only aggregators list the site.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": "REX Storage Holdings (Regis Energy Partners and Excelsior Energy Capital)",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-69335",
@@ -73795,7 +76044,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "sponsor release names no sites",
+        "source_url": "https://www.stem.com/stem-regis-energy-partners-excelsior-energy-capital-announce-texas-storage-portfolio/",
+        "source_title": "Stem, Regis Energy Partners and Excelsior Energy Capital announce $400M Texas storage portfolio",
+        "source_date": "2022-12-06",
+        "source_type": "developer_release",
+        "notes": "The 2022 Stem and Regis release describes 9.9 MW ERCOT standalone projects under REX Storage Holdings but names no sites, so Regis Hidden Valley cannot be tied to it; only aggregators list the site.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": "REX Storage Holdings (Regis Energy Partners and Excelsior Energy Capital)",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-69336",
@@ -73841,7 +76108,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "sponsor release names no sites",
+        "source_url": "https://www.stem.com/stem-regis-energy-partners-excelsior-energy-capital-announce-texas-storage-portfolio/",
+        "source_title": "Stem, Regis Energy Partners and Excelsior Energy Capital announce $400M Texas storage portfolio",
+        "source_date": "2022-12-06",
+        "source_type": "developer_release",
+        "notes": "The 2022 Stem and Regis release describes 9.9 MW ERCOT standalone projects under REX Storage Holdings but names no sites, so Regis Gears Harris cannot be tied to it; only aggregators list the site.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": "REX Storage Holdings (Regis Energy Partners and Excelsior Energy Capital)",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-69337",
@@ -73887,7 +76172,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "sponsor release names no sites",
+        "source_url": "https://www.stem.com/stem-regis-energy-partners-excelsior-energy-capital-announce-texas-storage-portfolio/",
+        "source_title": "Stem, Regis Energy Partners and Excelsior Energy Capital announce $400M Texas storage portfolio",
+        "source_date": "2022-12-06",
+        "source_type": "developer_release",
+        "notes": "The 2022 Stem and Regis release describes 9.9 MW ERCOT standalone projects under REX Storage Holdings but names no sites, so Regis Laureles cannot be tied to it; only aggregators list the site.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": "REX Storage Holdings (Regis Energy Partners and Excelsior Energy Capital)",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-69338",
@@ -73933,7 +76236,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "sponsor release names no sites",
+        "source_url": "https://www.stem.com/stem-regis-energy-partners-excelsior-energy-capital-announce-texas-storage-portfolio/",
+        "source_title": "Stem, Regis Energy Partners and Excelsior Energy Capital announce $400M Texas storage portfolio",
+        "source_date": "2022-12-06",
+        "source_type": "developer_release",
+        "notes": "The 2022 Stem and Regis release describes 9.9 MW ERCOT standalone projects under REX Storage Holdings but names no sites, so Regis Leakey cannot be tied to it; only aggregators list the site.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": "REX Storage Holdings (Regis Energy Partners and Excelsior Energy Capital)",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-69339",
@@ -97325,7 +99646,7 @@
     }
   ],
   "field_counts": {
-    "approved": 2141,
-    "held": 316
+    "approved": 2155,
+    "held": 318
   }
 }
