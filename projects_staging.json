@@ -2,8 +2,8 @@
   "about": "Staged verification results for projects.json. Nothing here is live. Each field change carries old, new, source and source date; Approved fields on non-EIA rows are promoted by node scripts/promote-staging.mjs (dry run: --check). Approved fields on eia- rows go to the EIA-860M refresh pipeline via data/eia_overrides.staging.json, because scripts/ingest_eia.py rebuilds every eia- row each month. EIA-860M check: every eia- and bess- row was also checked against EIA-860M october_generator2026 on Steve's Mac (PR #52); the result sits in each row's eia860m_check. Fields with route eia_refresh are set by scripts/ingest_eia.py itself. Fields hidden/hidden_reason keep a row in projects.json but off the site.",
   "checked_at": "2026-12-18",
   "counts": {
-    "changed": 152,
-    "confirmed": 1553,
+    "changed": 166,
+    "confirmed": 1539,
     "could_not_verify": 89
   },
   "rows": [
@@ -84336,7 +84336,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only data aggregators found, no NCEMC project page",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Searches returned only EIA-derived aggregator listings (cleanview, infrasure, interconnection.fyi).",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-67044",
@@ -84382,7 +84400,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only data aggregators found, no NCEMC project page",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Searches returned only EIA-derived aggregator listings.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-67186",
@@ -84428,22 +84464,40 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "undisclosed",
+        "reason_detail": "developer release names Holden site, no per-site MW",
+        "source_url": "https://pv-magazine-usa.com/press-releases/massachusetts-municipal-wholesale-electric-company-mmwec-partners-with-lightshift-energy-to-pioneer-community-based-energy-storage-at-scale/",
+        "source_title": "MMWEC partners with Lightshift Energy to pioneer community-based energy storage at scale",
+        "source_date": "2024-05-02",
+        "source_type": "developer_release",
+        "notes": "MMWEC and Lightshift release lists Holden as under construction with summer 2024 start, consistent with the row, but gives no site capacity.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "under construction (as of May 2024), operations expected summer 2024",
+          "capacity_mw": null,
+          "location": "Holden, MA",
+          "developer": "Lightshift Energy with MMWEC",
+          "in_service": "summer 2024 (expected)"
+        }
+      }
     },
     {
       "id": "eia-67257",
       "name": "Bear Valley Battery Plant",
       "type": "bess",
       "capacity_mw": 5,
-      "verdict": "confirmed",
+      "verdict": "changed",
       "reason": null,
       "reason_detail": null,
       "source": {
-        "url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
-        "title": "EIA-860M monthly generator inventory, october_generator2026",
-        "type": "eia",
-        "date": "2026-10",
-        "date_basis": "data_month"
+        "url": "https://docs.cpuc.ca.gov/PublishedDocs/Efile/G000/M587/K210/587210817.PDF",
+        "title": "Proposed Decision Approving Settlement Agreement for BVES Application to Develop a Solar Facility and Battery Energy Storage System",
+        "type": "state_puc_filing",
+        "date": "2025-11-14",
+        "date_basis": "published"
       },
       "as_stated": {
         "status": "planned",
@@ -84453,17 +84507,37 @@
         "in_service": 2027
       },
       "quote": null,
-      "notes": "EIA-860M october_generator2026 matches the record's status, MW, operator and year. Checked on Steve's Mac (PR #52).",
+      "notes": "EIA-860M october_generator2026 matches the record; a newer primary source differs (web check 2026-12-18). CPUC proposed decision confirms a planned 5 MW BESS owned by BVES; it adds 20 MWh, which the row lacks. Status planned and 5 MW match.",
       "fields": {
         "source_date": {
           "old": null,
-          "new": "2026-10",
-          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
-          "source_type": "eia",
-          "source_date": "2026-10",
+          "new": "2025-11-14",
+          "source_url": "https://docs.cpuc.ca.gov/PublishedDocs/Efile/G000/M587/K210/587210817.PDF",
+          "source_type": "state_puc_filing",
+          "source_date": "2025-11-14",
           "review": "approved",
           "hold_reason": null,
-          "route": "eia_refresh"
+          "route": "eia_overrides"
+        },
+        "capacity_mwh": {
+          "old": null,
+          "new": 20,
+          "source_url": "https://docs.cpuc.ca.gov/PublishedDocs/Efile/G000/M587/K210/587210817.PDF",
+          "source_type": "state_puc_filing",
+          "source_date": "2025-11-14",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_overrides"
+        },
+        "source": {
+          "old": "https://www.eia.gov/electricity/data/eia860m/",
+          "new": "https://docs.cpuc.ca.gov/PublishedDocs/Efile/G000/M587/K210/587210817.PDF",
+          "source_url": "https://docs.cpuc.ca.gov/PublishedDocs/Efile/G000/M587/K210/587210817.PDF",
+          "source_type": "state_puc_filing",
+          "source_date": "2025-11-14",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_overrides"
         }
       },
       "eia860m_check": {
@@ -84474,7 +84548,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-18",
+      "web_check": {
+        "verdict": "changed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://docs.cpuc.ca.gov/PublishedDocs/Efile/G000/M587/K210/587210817.PDF",
+        "source_title": "Proposed Decision Approving Settlement Agreement for BVES Application to Develop a Solar Facility and Battery Energy Storage System",
+        "source_date": "2025-11-14",
+        "source_type": "state_puc_filing",
+        "notes": "CPUC proposed decision confirms a planned 5 MW BESS owned by BVES; it adds 20 MWh, which the row lacks. Status planned and 5 MW match.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "proposed; CPUC proposed decision approving settlement (A.24-05-020)",
+          "capacity_mw": 5,
+          "location": "BVES Meadow Substation, 42020 Garstin Drive, Big Bear Lake, CA",
+          "developer": "Bear Valley Electric Service (EPC: EDF Renewable Solutions)",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-67279",
@@ -84520,7 +84612,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only data aggregators found for Highland Ave",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "No Borrego or utility source naming the Highland Ave storage system was found.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-67282",
@@ -84566,7 +84676,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "ambiguous",
+        "reason_detail": "NYSERDA record found is Goshen Project 1, not Project 2",
+        "source_url": "https://der.nyserda.ny.gov/projects/3313/",
+        "source_title": "NYSERDA DER: FFP NY Goshen Project 1, LLC - 444 Big Island Road",
+        "source_date": null,
+        "source_type": "county_or_state_gov",
+        "notes": "NYSERDA lists FFP NY Goshen Project 1 at 5 MW / 10 MWh; the row is Project 2 (Varano), so the match is not certain.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "data monitoring since 2024-06",
+          "capacity_mw": 5,
+          "location": "444 Big Island Rd, Goshen, NY",
+          "developer": "ForeFront Power (storage)",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-67545",
@@ -84612,7 +84740,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://s3.amazonaws.com/com-mrenergy-cdn/general-uploads/Marshall-Solar-Plus-Fact-Sheet-2024-1211.pdf",
+        "source_title": "Marshall Solar Plus Fact Sheet",
+        "source_date": "2024-12",
+        "source_type": "developer_release",
+        "notes": "MRES fact sheet confirms 5 MW battery with 10 MW solar, owned by WMMPA, online late 2024. MWh not stated.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating (commercial operation late 2024)",
+          "capacity_mw": 5,
+          "location": "1200 N 7th St, Marshall, Lyon County, MN",
+          "developer": "Marshall Solar Plus LLC (WMMPA subsidiary), operated by MRES",
+          "in_service": "late 2024"
+        }
+      }
     },
     {
       "id": "eia-67880",
@@ -84658,7 +84804,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://edc.nyc/node/6494",
+        "source_title": "NYCEDC Advances NYC's Green Economy Action Plan with Next Round of Support for Battery Energy Storage Projects",
+        "source_date": "2024-04-23",
+        "source_type": "county_or_state_gov",
+        "notes": "NYCEDC release lists two systems of about 4.9 MW each (9.8 MW / 39.1 MWh total) at the site; the row appears to be one of them. Per-system MWh (about 19.6) is near but not equal to the row's 22, so MWh not changed.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "approved by NYCIDA, expected operational winter 2025",
+          "capacity_mw": 4.9,
+          "location": "4838 Arthur Kill Road, Staten Island, NY",
+          "developer": "NineDot Energy",
+          "in_service": "winter 2025 (expected)"
+        }
+      }
     },
     {
       "id": "eia-68215",
@@ -84704,7 +84868,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only data aggregators found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "No Agilitas or state source naming Braley Hill North storage was found.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-68218",
@@ -84750,7 +84932,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only data aggregators found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "No Agilitas or state source naming Randall Lane storage was found.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-68475",
@@ -84796,7 +84996,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.kearsargeenergy.com/riverpark",
+        "source_title": "Riverpark 3.0 (Kearsarge Energy)",
+        "source_date": null,
+        "source_type": "developer_release",
+        "notes": "Developer page gives 10 MW / 20 MWh total, operating May 2025; consistent with two 5 MW units (I and II). Implied 10 MWh per unit vs row 11, not changed since the split is not stated.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating since May 2025",
+          "capacity_mw": 10,
+          "location": "Teradyne campus, North Reading, MA",
+          "developer": "Kearsarge Energy with Reading Municipal Light Dept",
+          "in_service": "2025-05"
+        }
+      }
     },
     {
       "id": "eia-68476",
@@ -84842,7 +85060,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.kearsargeenergy.com/riverpark",
+        "source_title": "Riverpark 3.0 (Kearsarge Energy)",
+        "source_date": null,
+        "source_type": "developer_release",
+        "notes": "Same project page as Riverpark I: 10 MW / 20 MWh total across two units, operating May 2025. Per-unit MWh not stated.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating since May 2025",
+          "capacity_mw": 10,
+          "location": "Teradyne campus, North Reading, MA",
+          "developer": "Kearsarge Energy with Reading Municipal Light Dept",
+          "in_service": "2025-05"
+        }
+      }
     },
     {
       "id": "eia-68520",
@@ -84888,7 +85124,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "undisclosed",
+        "reason_detail": "Placer County MND gives 5 MW solar, BESS size not stated",
+        "source_url": "https://ceqanet.lci.ca.gov/2023010447",
+        "source_title": "Madena 4 Solar Energy Storage (PLN21-00411)",
+        "source_date": "2023-01-23",
+        "source_type": "county_or_state_gov",
+        "notes": "County CEQA record confirms a planned 5 MW solar project with BESS but gives no battery rating or schedule.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "CEQA MND received 2023-01-23; no NOD listed",
+          "capacity_mw": null,
+          "location": "Unincorporated Placer County near Commercial Pl and Townview Ct, APN 019-180-003",
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-68875",
@@ -84934,7 +85188,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "undisclosed",
+        "reason_detail": "developer release names Wakefield site, no per-site MW",
+        "source_url": "https://pv-magazine-usa.com/press-releases/massachusetts-municipal-wholesale-electric-company-mmwec-partners-with-lightshift-energy-to-pioneer-community-based-energy-storage-at-scale/",
+        "source_title": "MMWEC partners with Lightshift Energy to pioneer community-based energy storage at scale",
+        "source_date": "2024-05-02",
+        "source_type": "developer_release",
+        "notes": "Release names Wakefield in late-stage development, portfolio online 2024 to 2025; no site capacity or COD.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "late-stage development (as of May 2024)",
+          "capacity_mw": null,
+          "location": "Wakefield, MA",
+          "developer": "Lightshift Energy with MMWEC",
+          "in_service": "2024 to 2025 (portfolio)"
+        }
+      }
     },
     {
       "id": "eia-69250",
@@ -84980,7 +85252,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.3blmedia.com/news/duke-energy-tests-next-gen-energy-storage-historic-suwannee-site",
+        "source_title": "Duke Energy Tests Next-Gen Energy Storage at Historic Suwannee Site",
+        "source_date": "2025-06-03",
+        "source_type": "developer_release",
+        "notes": "Duke release confirms a 5 MW sodium-sulfur pilot at Suwannee in 2025. It says up to eight hours of storage, which would exceed the row's 5 MWh; MWh not stated outright so not changed.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "pilot test announced June 2025",
+          "capacity_mw": 5,
+          "location": "Former Suwannee River Steam Plant site near Live Oak, Suwannee County, FL",
+          "developer": "Duke Energy Florida",
+          "in_service": "2025"
+        }
+      }
     },
     {
       "id": "eia-69551",
@@ -85026,7 +85316,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "no primary source names Holyoke MA BESS 1",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Holyoke is not in the MMWEC and Lightshift release; only aggregator listings found.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-69603",
@@ -85072,7 +85380,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "undisclosed",
+        "reason_detail": "developer release names Ipswich site, no per-site MW",
+        "source_url": "https://pv-magazine-usa.com/press-releases/massachusetts-municipal-wholesale-electric-company-mmwec-partners-with-lightshift-energy-to-pioneer-community-based-energy-storage-at-scale/",
+        "source_title": "MMWEC partners with Lightshift Energy to pioneer community-based energy storage at scale",
+        "source_date": "2024-05-02",
+        "source_type": "developer_release",
+        "notes": "Release names Ipswich in late-stage development; no site capacity or COD.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "late-stage development (as of May 2024)",
+          "capacity_mw": null,
+          "location": "Ipswich, MA",
+          "developer": "Lightshift Energy with MMWEC",
+          "in_service": "2024 to 2025 (portfolio)"
+        }
+      }
     },
     {
       "id": "eia-69948",
@@ -85118,7 +85444,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only data aggregators found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "No Summit Ridge or Illinois source naming SV CSG Manteno storage was found.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-69949",
@@ -85164,7 +85508,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only data aggregators found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "No Summit Ridge or Illinois source naming SV CSG Bloomington storage was found.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-70327",
@@ -85210,7 +85572,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only data aggregators found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "No NineDot or NYC source naming Heron Clean Energy was found.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-70328",
@@ -85256,7 +85636,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only data aggregators found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "No NineDot or NYC source naming Jamaica Community Energy was found.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-70386",
@@ -85302,7 +85700,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "secondary press only: construction complete, commissioning Oct 2026",
+        "source_url": "https://energynews.pro/en/uriel-renovables-completes-two-10-mw-battery-storage-plants-in-the-united-states",
+        "source_title": "Uriel Renovables completes two 10 MW battery storage plants in the United States",
+        "source_date": "2026-10-22",
+        "source_type": "secondary_press",
+        "notes": "Press article citing the company says 5 MW / 20 MWh, construction complete and commissioning as of Oct 2026. No primary source found, so no change.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "construction complete, commissioning",
+          "capacity_mw": 5,
+          "location": "Chicopee, MA",
+          "developer": "Uriel Renovables",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-70387",
@@ -85348,7 +85764,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "secondary press only: inaugurated Sep 30, commissioning Oct 2026",
+        "source_url": "https://energynews.pro/en/uriel-renovables-completes-two-10-mw-battery-storage-plants-in-the-united-states",
+        "source_title": "Uriel Renovables completes two 10 MW battery storage plants in the United States",
+        "source_date": "2026-10-22",
+        "source_type": "secondary_press",
+        "notes": "Press article citing the company says 5 MW / 20 MWh, inaugurated Sep 30 and commissioning. No primary source found, so no change.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "construction complete, commissioning",
+          "capacity_mw": 5,
+          "location": "Framingham, Middlesex County, MA",
+          "developer": "Uriel Renovables",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-70464",
@@ -85394,7 +85828,26 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "trade and local press only: built, operational Aug 2026",
+        "source_url": "https://www.publicpower.org/periodical/article/construction-complete-city-utilities-springfield-mos-first-zinc-battery-energy-storage-system",
+        "source_title": "Construction complete on City Utilities of Springfield, Mo.'s first zinc battery energy storage system",
+        "source_date": "2026-07-29",
+        "source_type": "secondary_press",
+        "notes": "APPA and local press report the 5 MW zinc battery built and in commissioning July 2026, which would make the row's planned 2027 outdated. No CU release found, so not changed; worth a primary check.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "construction complete July 2026, full operation expected August 2026",
+          "capacity_mw": 5,
+          "location": "Near Blackman Water Treatment Plant, Springfield, MO",
+          "developer": "City Utilities of Springfield",
+          "in_service": "2026-08 (expected)"
+        }
+      },
+      "flag": "Trade and local press say Blackman BESS was built in July 2026; row says planned 2027 (press only, flagged, not changed)."
     },
     {
       "id": "eia-70910",
@@ -85440,22 +85893,40 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only data aggregators found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "No Madison Energy or state source naming Willard ZPB 414 was found.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-2830",
       "name": "Walter C Beckjord",
       "type": "bess",
       "capacity_mw": 4,
-      "verdict": "confirmed",
+      "verdict": "changed",
       "reason": null,
       "reason_detail": null,
       "source": {
-        "url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
-        "title": "EIA-860M monthly generator inventory, october_generator2026",
-        "type": "eia",
-        "date": "2026-10",
-        "date_basis": "data_month"
+        "url": "https://prnewswire.com/news-releases/batteries-spring-to-life-at-retired-duke-energy-coal-plant-300180985.html",
+        "title": "Batteries spring to life at retired Duke Energy coal plant",
+        "type": "developer_release",
+        "date": "2015-11-18",
+        "date_basis": "published"
       },
       "as_stated": {
         "status": "operating",
@@ -85465,7 +85936,7 @@
         "in_service": 2015
       },
       "quote": null,
-      "notes": "EIA-860M october_generator2026 matches the record's status, MW, operator and year. Checked on Steve's Mac (PR #52).",
+      "notes": "EIA-860M october_generator2026 matches the record; a newer primary source differs (web check 2026-12-18). Duke release gives 2 MW, operating Nov 2015; row says 4 MW. Release is from 2015, so a later expansion cannot be ruled out. Row county_name says Campbell County (KY) though the plant is in Clermont County, OH.",
       "fields": {
         "source_date": {
           "old": null,
@@ -85476,6 +85947,16 @@
           "review": "approved",
           "hold_reason": null,
           "route": "eia_refresh"
+        },
+        "capacity_mw": {
+          "old": 4,
+          "new": 2,
+          "source_url": "https://prnewswire.com/news-releases/batteries-spring-to-life-at-retired-duke-energy-coal-plant-300180985.html",
+          "source_type": "developer_release",
+          "source_date": "2015-11-18",
+          "review": "held",
+          "hold_reason": "Duke's 2015 release (2 MW) is older than the EIA record (4 MW); a later expansion is possible; ambiguous.",
+          "route": "eia_overrides"
         }
       },
       "eia860m_check": {
@@ -85486,7 +85967,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-18",
+      "web_check": {
+        "verdict": "changed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://prnewswire.com/news-releases/batteries-spring-to-life-at-retired-duke-energy-coal-plant-300180985.html",
+        "source_title": "Batteries spring to life at retired Duke Energy coal plant",
+        "source_date": "2015-11-18",
+        "source_type": "developer_release",
+        "notes": "Duke release gives 2 MW, operating Nov 2015; row says 4 MW. Release is from 2015, so a later expansion cannot be ruled out. Row county_name says Campbell County (KY) though the plant is in Clermont County, OH.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating since 2015-11-17",
+          "capacity_mw": 2,
+          "location": "Retired W.C. Beckjord plant, New Richmond, Clermont County, OH",
+          "developer": "Duke Energy",
+          "in_service": "2015-11-17"
+        }
+      }
     },
     {
       "id": "eia-60061",
@@ -85532,7 +86031,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://pv-magazine-usa.com/press-releases/fpl-unveils-first-solar-plus-storage-system-in-the-u-s-that-can-increase-solar-power-plant-output",
+        "source_title": "FPL unveils first solar-plus-storage system in the U.S. that can increase solar power plant output",
+        "source_date": "2018-02-12",
+        "source_type": "developer_release",
+        "notes": "FPL release confirms 4 MW / 16 MWh at Citrus Solar Energy Center, unveiled 2018.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "unveiled Feb 2018",
+          "capacity_mw": 4,
+          "location": "FPL Citrus Solar Energy Center, DeSoto County, FL",
+          "developer": "Florida Power & Light",
+          "in_service": "2018"
+        }
+      }
     },
     {
       "id": "eia-60791",
@@ -85578,7 +86095,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only aggregators and co-op trade documents found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "No primary source for SunAnza battery capacity was reached; row operator (AEPCO) vs Anza Electric Cooperative not checked.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-61956",
@@ -85624,7 +86159,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://ir.ameresco.com/news-events/press-releases/detail/351/ameresco-completes-10-megawatt-distributed-energy-security-project-at-marine-corps-recruit-depot-parris-island",
+        "source_title": "Ameresco Completes 10 Megawatt Distributed Energy Security Project at Marine Corps Recruit Depot Parris Island",
+        "source_date": "2019-06-19",
+        "source_type": "developer_release",
+        "notes": "Ameresco confirms a 4 MW / 8 MWh BESS. Project completion was announced June 2019 vs row year 2018; battery in-service date not stated, so year not changed.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "construction complete (June 2019)",
+          "capacity_mw": 4,
+          "location": "MCRD Parris Island, Beaufort County, SC",
+          "developer": "Ameresco",
+          "in_service": "2019-06 (completion announced)"
+        }
+      }
     },
     {
       "id": "eia-62373",
@@ -85670,7 +86223,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "secondary press only: 16 MWh Tesla, Weld County, late 2018",
+        "source_url": "https://electrek.co/2018/10/14/tesla-powerpack-project-save-colorado-ratepayers/",
+        "source_title": "Tesla Powerpack project to save Colorado ratepayers",
+        "source_date": "2018-10-14",
+        "source_type": "secondary_press",
+        "notes": "Press reports over 16 MWh of Tesla Powerpacks in Weld County online late 2018, consistent with the row; no MW given and no primary source found.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "expected online late 2018",
+          "capacity_mw": null,
+          "location": "Weld County, CO (I-25 south of CO-119, Firestone)",
+          "developer": "United Power",
+          "in_service": "2018-12 (expected)"
+        }
+      }
     },
     {
       "id": "eia-62969",
@@ -85716,7 +86287,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "searched; no project-level primary source found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Stem and Syncarpha materials found cover only Blandford; no primary source found for this project.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-62970",
@@ -85762,7 +86351,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "searched; no project-level primary source found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Stem and Syncarpha materials found cover only Blandford; no primary source found for this project.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-62974",
@@ -85808,7 +86415,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "searched; no project-level primary source found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Stem and Syncarpha materials found cover only Blandford; no primary source found for this project.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-62975",
@@ -85854,7 +86479,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://stem.com/wp-content/uploads/2024/07/Case-Study_Syncarpha-Capital_Jan-2023.pdf",
+        "source_title": "Stem case study: Syncarpha Capital (Jan 2023)",
+        "source_date": "2023-01",
+        "source_type": "developer_release",
+        "notes": "Stem case study lists Blandford storage at 4 MW / 8 MWh with 5 MW solar and commercial operation June 2020, matching the row.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 4,
+          "location": "Blandford, MA",
+          "developer": "Syncarpha Capital (storage by Stem)",
+          "in_service": "2020-06"
+        }
+      }
     },
     {
       "id": "eia-62977",
@@ -85900,7 +86543,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "searched; no project-level primary source found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Stem and Syncarpha materials found cover only Blandford; no primary source found for this project.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-63000",
@@ -85946,7 +86607,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "NYSERDA Route 52 Walden entry is a different PV-only system",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "NYSERDA DER lists Walden NY 1, LLC at 757 Route 52 (PV only, Ameresco), not this AES hybrid; no primary source found for the storage.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-63022",
@@ -85992,7 +86671,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://news.lockheedmartin.com/2018-08-21-AECOM-and-Lockheed-Martin-to-enhance-energy-resilience-at-Fort-Carson-with-DoDs-largest-peak-shaving-battery",
+        "source_title": "AECOM and Lockheed Martin to enhance energy resilience at Fort Carson with DoD's largest peak-shaving battery",
+        "source_date": "2018-08-21",
+        "source_type": "developer_release",
+        "notes": "Release gives 4.25 MW / 8.5 MWh, matching the row after rounding; it reports construction started in 2018 and gives no completion date, so operating status rests on EIA.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "under_construction (as of release)",
+          "capacity_mw": 4.25,
+          "location": "Fort Carson, CO",
+          "developer": "AECOM with Lockheed Martin GridStar units, Army ESPC",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-63044",
@@ -86038,7 +86735,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "searched; no project-level primary source found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Borrego release on 15 AES solar-plus-storage projects in MA and NY gives only portfolio totals, no project names; no project-level primary source found.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-63325",
@@ -86084,7 +86799,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "searched; no project-level primary source found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "No SCE or CPUC document found naming this facility; aggregator Cleanview lists Con Edison Development as operating entity, which differs from the row operator but is not a primary source.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-63326",
@@ -86130,7 +86863,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "searched; no project-level primary source found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "No SCE or CPUC document found naming this facility; aggregator Cleanview lists Con Edison Development as operating entity, which differs from the row operator but is not a primary source.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-63474",
@@ -86176,7 +86927,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "searched; no project-level primary source found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Borrego release on 15 AES solar-plus-storage projects in MA and NY gives only portfolio totals, no project names; no project-level primary source found.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-64147",
@@ -86222,7 +86991,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "searched; no project-level primary source found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Borrego release on 15 AES solar-plus-storage projects in MA and NY gives only portfolio totals, no project names; no project-level primary source found.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-64182",
@@ -86268,7 +87055,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "searched; no project-level primary source found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "mass.gov holds SMART/ASTGU filings for other BWC projects but none found for Lake Lashaway; AES portfolio release gives no project names.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-64213",
@@ -86314,7 +87119,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.businesswire.com/news/home/20220623005293/en/Two-SMART-Projects-from-Agilitas-Energy-Bringing-Renewable-Energy-to-Massachusetts",
+        "source_title": "Two SMART Projects from Agilitas Energy Bringing Renewable Energy to Massachusetts",
+        "source_date": "2022-06-23",
+        "source_type": "developer_release",
+        "notes": "Agilitas release says the Auburn project (7.3 MW DC solar, 3.6 MW / 9.5 MWh storage) is in commercial operation, consistent with the row's rounded 4 MW / 9 MWh and 2022.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 3.6,
+          "location": "Auburn, MA",
+          "developer": "Agilitas Energy",
+          "in_service": "2022"
+        }
+      }
     },
     {
       "id": "eia-64640",
@@ -86360,7 +87183,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://prnewswire.com/news-releases/duke-energy-places-advanced-microgrid-into-service-in-hot-springs-nc-301737424.html",
+        "source_title": "Duke Energy places advanced microgrid into service in Hot Springs, N.C.",
+        "source_date": "2023-02-02",
+        "source_type": "developer_release",
+        "notes": "Duke release announces the 4.4 MW battery and 2 MW solar microgrid placed into service; no MWh given. Announcement is Feb 2023 while the row says 2022, likely an EIA late-2022 operating date, so year not changed.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 4.4,
+          "location": "Hot Springs, Madison County, NC",
+          "developer": "Duke Energy",
+          "in_service": "2023-02 (announced)"
+        }
+      }
     },
     {
       "id": "eia-64695",
@@ -86406,7 +87247,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "ambiguous",
+        "reason_detail": "only an undated pre-construction KCEC flyer with different size",
+        "source_url": "https://kitcarson.com/wp-content/uploads/2022/03/KCEC-Angel-Fire-Array.pdf",
+        "source_title": "KCEC Angel Fire Array",
+        "source_date": "2022-03",
+        "source_type": "developer_release",
+        "notes": "KCEC flyer (uploaded March 2022) describes 3 Tesla Megapacks at 3.75 MW / 7.5 MWh with 7.5 MW solar, versus the row's 4 MW / 15 MWh. The flyer predates construction and the EIA record, so it is not treated as a newer source.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "planned (flyer)",
+          "capacity_mw": 3.75,
+          "location": "near Angel Fire, NM",
+          "developer": "Kit Carson Electric Cooperative",
+          "in_service": "expected 2022"
+        }
+      }
     },
     {
       "id": "eia-64696",
@@ -86452,7 +87311,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "searched; no project-level primary source found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Borrego release on 15 AES solar-plus-storage projects in MA and NY gives only portfolio totals, no project names; no project-level primary source found.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-64726",
@@ -86498,7 +87375,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "searched; no project-level primary source found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Borrego release on 15 AES solar-plus-storage projects in MA and NY gives only portfolio totals, no project names; no project-level primary source found.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-65015",
@@ -86544,22 +87439,40 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://pureskyenergy.com/solar-projects/massachusetts/wallum-ma-solar-farm",
+        "source_title": "Wallum MA Solar Farm (PureSky Energy)",
+        "source_date": null,
+        "source_type": "developer_release",
+        "notes": "PureSky project page lists Wallum Solar in Douglas, MA as active with 8.74 MW DC solar and 12.88 MWh storage, matching the row's 13 MWh; MW rating not stated.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating (Active)",
+          "capacity_mw": null,
+          "location": "Douglas, MA",
+          "developer": "PureSky Energy",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-65217",
       "name": "South Goshen Community Solar",
       "type": "bess",
       "capacity_mw": 4,
-      "verdict": "confirmed",
+      "verdict": "changed",
       "reason": null,
       "reason_detail": null,
       "source": {
-        "url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
-        "title": "EIA-860M monthly generator inventory, october_generator2026",
-        "type": "eia",
-        "date": "2026-10",
-        "date_basis": "data_month"
+        "url": "https://der.nyserda.ny.gov/projects/2839/",
+        "title": "NYSERDA DER: South Goshen",
+        "type": "county_or_state_gov",
+        "date": "2026-12-18",
+        "date_basis": "accessed"
       },
       "as_stated": {
         "status": "operating",
@@ -86569,7 +87482,7 @@
         "in_service": 2021
       },
       "quote": null,
-      "notes": "EIA-860M october_generator2026 matches the record's status, MW, operator and year. Checked on Steve's Mac (PR #52).",
+      "notes": "EIA-860M october_generator2026 matches the record; a newer primary source differs (web check 2026-12-18). NYSERDA DER registry lists South Goshen storage at 5,000 kW / 15,229 kWh with 6.9 MW solar. The 5 MW may be inverter rating versus an EIA AC limit, so reviewer should weigh before promoting.",
       "fields": {
         "source_date": {
           "old": null,
@@ -86580,6 +87493,26 @@
           "review": "approved",
           "hold_reason": null,
           "route": "eia_refresh"
+        },
+        "capacity_mw": {
+          "old": 4,
+          "new": 5.0,
+          "source_url": "https://der.nyserda.ny.gov/projects/2839/",
+          "source_type": "county_or_state_gov",
+          "source_date": "2026-12-18",
+          "review": "held",
+          "hold_reason": "NYSERDA's registry MW may be the inverter rating, not EIA's grid limit; ambiguous.",
+          "route": "eia_overrides"
+        },
+        "capacity_mwh": {
+          "old": 17,
+          "new": 15.2,
+          "source_url": "https://der.nyserda.ny.gov/projects/2839/",
+          "source_type": "county_or_state_gov",
+          "source_date": "2026-12-18",
+          "review": "held",
+          "hold_reason": "NYSERDA's registry MW may be the inverter rating, not EIA's grid limit; ambiguous.",
+          "route": "eia_overrides"
         }
       },
       "eia860m_check": {
@@ -86590,7 +87523,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-18",
+      "web_check": {
+        "verdict": "changed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://der.nyserda.ny.gov/projects/2839/",
+        "source_title": "NYSERDA DER: South Goshen",
+        "source_date": null,
+        "source_type": "county_or_state_gov",
+        "notes": "NYSERDA DER registry lists South Goshen storage at 5,000 kW / 15,229 kWh with 6.9 MW solar. The 5 MW may be inverter rating versus an EIA AC limit, so reviewer should weigh before promoting.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 5.0,
+          "location": "2461 NY 17A, Goshen, NY",
+          "developer": "AES Distributed Energy (PV); Clarkson Solar LLC / Community Energy Solar (storage)",
+          "in_service": "storage data from 2022-12"
+        }
+      }
     },
     {
       "id": "eia-65633",
@@ -86636,7 +87587,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://alliantenergy.com/alliantenergynews/newscenter/082423-boaz",
+        "source_title": "Alliant Energy completes Boaz microgrid battery system",
+        "source_date": "2023-08",
+        "source_type": "developer_release",
+        "notes": "Alliant release reports completion of the Boaz microgrid battery (Oct 2021 release places it in Richland County); neither release states MW or MWh, so capacity is not independently confirmed.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": null,
+          "location": "Boaz, Dayton Township, Richland County, WI",
+          "developer": "Alliant Energy",
+          "in_service": "2023"
+        }
+      }
     },
     {
       "id": "eia-66327",
@@ -86682,22 +87651,40 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "searched; no project-level primary source found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Idaho PUC Order 36817 (Oct 2025) checked; it covers Hemingway and Boise Bench, not Elmore. No Idaho Power page found for this unit.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-67281",
       "name": "FFP - NY Urbanski",
       "type": "bess",
       "capacity_mw": 4,
-      "verdict": "confirmed",
+      "verdict": "changed",
       "reason": null,
       "reason_detail": null,
       "source": {
-        "url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
-        "title": "EIA-860M monthly generator inventory, october_generator2026",
-        "type": "eia",
-        "date": "2026-10",
-        "date_basis": "data_month"
+        "url": "https://der.nyserda.ny.gov/projects/3313/",
+        "title": "NYSERDA DER: FFP NY Goshen Project 1, LLC - 444 Big Island Road",
+        "type": "county_or_state_gov",
+        "date": "2024-06",
+        "date_basis": "published"
       },
       "as_stated": {
         "status": "operating",
@@ -86707,7 +87694,7 @@
         "in_service": 2024
       },
       "quote": null,
-      "notes": "EIA-860M october_generator2026 matches the record's status, MW, operator and year. Checked on Steve's Mac (PR #52).",
+      "notes": "EIA-860M october_generator2026 matches the record; a newer primary source differs (web check 2026-12-18). NYSERDA DER lists FFP NY Goshen Project 1 storage at 5.0 MW / 10.0 MWh (MWh matches) with 5.1 MW solar, monitored since June 2024. Match is by the operator LLC name; the 5 MW may be inverter rating versus an EIA AC limit.",
       "fields": {
         "source_date": {
           "old": null,
@@ -86718,6 +87705,16 @@
           "review": "approved",
           "hold_reason": null,
           "route": "eia_refresh"
+        },
+        "capacity_mw": {
+          "old": 4,
+          "new": 5.0,
+          "source_url": "https://der.nyserda.ny.gov/projects/3313/",
+          "source_type": "county_or_state_gov",
+          "source_date": "2024-06",
+          "review": "held",
+          "hold_reason": "NYSERDA's registry MW may be the inverter rating, not EIA's grid limit; ambiguous.",
+          "route": "eia_overrides"
         }
       },
       "eia860m_check": {
@@ -86728,7 +87725,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-18",
+      "web_check": {
+        "verdict": "changed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://der.nyserda.ny.gov/projects/3313/",
+        "source_title": "NYSERDA DER: FFP NY Goshen Project 1, LLC - 444 Big Island Road",
+        "source_date": "2024-06",
+        "source_type": "county_or_state_gov",
+        "notes": "NYSERDA DER lists FFP NY Goshen Project 1 storage at 5.0 MW / 10.0 MWh (MWh matches) with 5.1 MW solar, monitored since June 2024. Match is by the operator LLC name; the 5 MW may be inverter rating versus an EIA AC limit.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 5.0,
+          "location": "444 Big Island Rd, Goshen, NY",
+          "developer": "ForeFront Power (storage); Distributed Solar Operations (PV)",
+          "in_service": "data from 2024-06"
+        }
+      }
     },
     {
       "id": "eia-68219",
@@ -86774,7 +87789,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only a 2021 MEPA ENF found; solar only, schedule superseded",
+        "source_url": "https://eeaonline.eea.state.ma.us/EEA/emepa/mepadocs/2021/070921em/nps/enf/Pages%20from%20ENF%20Snipatuit%20Road%20Solar.pdf",
+        "source_title": "MEPA ENF: Snipatuit Road Solar",
+        "source_date": "2021-07",
+        "source_type": "county_or_state_gov",
+        "notes": "2021 MEPA filing describes about 4.8 MW DC solar in Rochester with completion planned late 2022 and does not mention storage; no newer primary source found for the 2027 under-construction status.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "planned (2021)",
+          "capacity_mw": null,
+          "location": "Rochester, MA",
+          "developer": "Snipatuit Road Solar, LLC",
+          "in_service": "planned late 2022"
+        }
+      }
     },
     {
       "id": "eia-68519",
@@ -86820,7 +87853,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "searched; no project-level primary source found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Only a Placer County CEQA record for the sibling Madena 4 project was found; nothing for Madena 3 in Yuba County.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-69136",
@@ -86866,7 +87917,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://mendocinocounty.gov/home/showpublisheddocument/65162/638543836525870000",
+        "source_title": "Mendocino County U_2023-0008 Redemeyer Road Solar + Storage project materials",
+        "source_date": "2024-06-18",
+        "source_type": "county_or_state_gov",
+        "notes": "County file for use permit U_2023-0008 lists RPCA Solar 10, LLC with 4 MW AC solar and 4 MW / about 16 MWh storage, matching the row; it predates operation, so operating status rests on EIA (planning commission approval July 2024 per KZYX).",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "permit application (2024)",
+          "capacity_mw": 4,
+          "location": "Redemeyer Road, unincorporated Ukiah, Mendocino County, CA",
+          "developer": "RPCA Solar 10, LLC (Renewable Properties)",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-69195",
@@ -86912,7 +87981,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "searched; no project-level primary source found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Duke Energy releases found cover other batteries (Allen plant, Anderson County); no primary source names this site.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-69446",
@@ -86958,7 +88045,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "searched; no project-level primary source found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Duke Energy releases found cover other batteries (Allen plant, Anderson County); no primary source names this site.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-69871",
@@ -87004,7 +88109,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "searched; no project-level primary source found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "NC Electric Cooperatives pages give only fleet totals and county lists without this site; no primary source names it.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-69872",
@@ -87050,7 +88173,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "searched; no project-level primary source found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "NC Electric Cooperatives pages give only fleet totals and county lists without this site; no primary source names it.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-70242",
@@ -87096,7 +88237,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "ambiguous",
+        "reason_detail": "CVE release gives 13.6 MWh, no MW or COD",
+        "source_url": "https://www.nacleanenergy.com/solar/cve-north-america-begins-construction-of-its-first-solar-and-battery-energy-storage-system-in-new-york-state",
+        "source_title": "CVE North America Begins Construction of Its First Solar and Battery Energy Storage System in New York State",
+        "source_date": "2025-05-15",
+        "source_type": "developer_release",
+        "notes": "CVE North America announced construction start of its Riverhead solar plus storage project (7 MW solar, 13.6 MWh battery) in May 2025, consistent with under construction, but the release gives no battery MW or completion date. Local press also reports a separate 5 MW Calverton BESS, so the match is not certain.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "under_construction",
+          "capacity_mw": null,
+          "location": "Riverhead, NY",
+          "developer": "CVE North America",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-70311",
@@ -87142,7 +88301,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "NineDot subsidiary not found in NYC IDA records or NineDot releases searched",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Searched NineDot releases and NYCIDA board minutes and resolutions (2024 to 2026); other NineDot LLCs appear there but not this one. No primary source found for this site.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-70315",
@@ -87188,7 +88365,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "NineDot subsidiary not found in NYC IDA records or NineDot releases searched",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Searched NineDot releases and NYCIDA board minutes and resolutions (2024 to 2026); other NineDot LLCs appear there but not this one. No primary source found for this site.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-70320",
@@ -87234,7 +88429,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "NineDot subsidiary not found in NYC IDA records or NineDot releases searched",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Searched NineDot releases and NYCIDA board minutes and resolutions (2024 to 2026); other NineDot LLCs appear there but not this one. No primary source found for this site.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-70321",
@@ -87280,7 +88493,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "NineDot subsidiary not found in NYC IDA records or NineDot releases searched",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Searched NineDot releases and NYCIDA board minutes and resolutions (2024 to 2026); other NineDot LLCs appear there but not this one. No primary source found for this site.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-70326",
@@ -87326,7 +88557,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "NineDot subsidiary not found in NYC IDA records or NineDot releases searched",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Searched NineDot releases and NYCIDA board minutes and resolutions (2024 to 2026); other NineDot LLCs appear there but not this one. No primary source found for this site.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-70329",
@@ -87372,7 +88621,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "NineDot subsidiary not found in NYC IDA records or NineDot releases searched",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Searched NineDot releases and NYCIDA board minutes and resolutions (2024 to 2026); other NineDot LLCs appear there but not this one. No primary source found for this site.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-70550",
@@ -87418,7 +88685,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "ambiguous",
+        "reason_detail": "portfolio release does not name sites",
+        "source_url": "https://www.businesswire.com/news/home/20260416045735/en/Lightshift-Energy-and-the-Blue-Ridge-Power-Agency-Deploy-Battery-Storage-Portfolio-to-Improve-Rural-Energy-Affordability",
+        "source_title": "Lightshift Energy and the Blue Ridge Power Agency Deploy Battery Storage Portfolio to Improve Rural Energy Affordability",
+        "source_date": "2026-04-16",
+        "source_type": "developer_release",
+        "notes": "Lightshift's April 2026 release covers five unnamed distribution sites of about 5 MW each under construction for 2026, one for Craig-Botetourt Electric Cooperative, which fits this Craig County row, but the site is not named.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "under_construction",
+          "capacity_mw": 5,
+          "location": null,
+          "developer": "Lightshift Energy",
+          "in_service": "2026"
+        }
+      }
     },
     {
       "id": "eia-70551",
@@ -87464,22 +88749,40 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "ambiguous",
+        "reason_detail": "portfolio release does not name sites",
+        "source_url": "https://www.businesswire.com/news/home/20260416045735/en/Lightshift-Energy-and-the-Blue-Ridge-Power-Agency-Deploy-Battery-Storage-Portfolio-to-Improve-Rural-Energy-Affordability",
+        "source_title": "Lightshift Energy and the Blue Ridge Power Agency Deploy Battery Storage Portfolio to Improve Rural Energy Affordability",
+        "source_date": "2026-04-16",
+        "source_type": "developer_release",
+        "notes": "Lightshift's April 2026 release covers three unnamed CVEC sites (about 5 MW each, under construction for 2026); APPA (Nov 2026, secondary) names Piney River as a Lightshift CVEC project but gives no size or status.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "under_construction",
+          "capacity_mw": 5,
+          "location": null,
+          "developer": "Lightshift Energy",
+          "in_service": "2026"
+        }
+      }
     },
     {
       "id": "eia-70552",
       "name": "Colleen VA BESS 1",
       "type": "bess",
       "capacity_mw": 4,
-      "verdict": "confirmed",
+      "verdict": "changed",
       "reason": null,
       "reason_detail": null,
       "source": {
-        "url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
-        "title": "EIA-860M monthly generator inventory, october_generator2026",
-        "type": "eia",
-        "date": "2026-10",
-        "date_basis": "data_month"
+        "url": "https://www.businesswire.com/news/home/20260416045735/en/Lightshift-Energy-and-the-Blue-Ridge-Power-Agency-Deploy-Battery-Storage-Portfolio-to-Improve-Rural-Energy-Affordability",
+        "title": "Central Virginia Electric Cooperative release on Colleen VA BESS 1 (linked from Lightshift and BRPA release page)",
+        "type": "developer_release",
+        "date": "2026-11",
+        "date_basis": "published"
       },
       "as_stated": {
         "status": "under_construction",
@@ -87489,17 +88792,47 @@
         "in_service": 2026
       },
       "quote": null,
-      "notes": "EIA-860M october_generator2026 matches the record's status, MW, operator and year. Checked on Steve's Mac (PR #52).",
+      "notes": "EIA-860M october_generator2026 matches the record; a newer primary source differs (web check 2026-12-18). A CVEC release linked on the Business Wire page reports Colleen VA BESS 1 (4 MW / 20 MWh) complete with a ribbon cutting; APPA (Nov 15, 2026) reports the same. Capacity 4 MW matches.",
       "fields": {
         "source_date": {
           "old": null,
-          "new": "2026-10",
-          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
-          "source_type": "eia",
-          "source_date": "2026-10",
+          "new": "2026-11",
+          "source_url": "https://www.businesswire.com/news/home/20260416045735/en/Lightshift-Energy-and-the-Blue-Ridge-Power-Agency-Deploy-Battery-Storage-Portfolio-to-Improve-Rural-Energy-Affordability",
+          "source_type": "developer_release",
+          "source_date": "2026-11",
           "review": "approved",
           "hold_reason": null,
-          "route": "eia_refresh"
+          "route": "eia_overrides"
+        },
+        "status": {
+          "old": "under_construction",
+          "new": "operating",
+          "source_url": "https://www.businesswire.com/news/home/20260416045735/en/Lightshift-Energy-and-the-Blue-Ridge-Power-Agency-Deploy-Battery-Storage-Portfolio-to-Improve-Rural-Energy-Affordability",
+          "source_type": "developer_release",
+          "source_date": "2026-11",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_overrides"
+        },
+        "capacity_mwh": {
+          "old": null,
+          "new": 20,
+          "source_url": "https://www.businesswire.com/news/home/20260416045735/en/Lightshift-Energy-and-the-Blue-Ridge-Power-Agency-Deploy-Battery-Storage-Portfolio-to-Improve-Rural-Energy-Affordability",
+          "source_type": "developer_release",
+          "source_date": "2026-11",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_overrides"
+        },
+        "source": {
+          "old": "https://www.eia.gov/electricity/data/eia860m/",
+          "new": "https://www.businesswire.com/news/home/20260416045735/en/Lightshift-Energy-and-the-Blue-Ridge-Power-Agency-Deploy-Battery-Storage-Portfolio-to-Improve-Rural-Energy-Affordability",
+          "source_url": "https://www.businesswire.com/news/home/20260416045735/en/Lightshift-Energy-and-the-Blue-Ridge-Power-Agency-Deploy-Battery-Storage-Portfolio-to-Improve-Rural-Energy-Affordability",
+          "source_type": "developer_release",
+          "source_date": "2026-11",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_overrides"
         }
       },
       "eia860m_check": {
@@ -87510,7 +88843,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-18",
+      "web_check": {
+        "verdict": "changed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.businesswire.com/news/home/20260416045735/en/Lightshift-Energy-and-the-Blue-Ridge-Power-Agency-Deploy-Battery-Storage-Portfolio-to-Improve-Rural-Energy-Affordability",
+        "source_title": "Central Virginia Electric Cooperative release on Colleen VA BESS 1 (linked from Lightshift and BRPA release page)",
+        "source_date": "2026-11",
+        "source_type": "developer_release",
+        "notes": "A CVEC release linked on the Business Wire page reports Colleen VA BESS 1 (4 MW / 20 MWh) complete with a ribbon cutting; APPA (Nov 15, 2026) reports the same. Capacity 4 MW matches.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 4,
+          "location": "CVEC Colleen Substation, Arrington, Nelson County, VA",
+          "developer": "Lightshift Energy",
+          "in_service": "2026"
+        }
+      }
     },
     {
       "id": "eia-70553",
@@ -87556,7 +88907,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "ambiguous",
+        "reason_detail": "portfolio release does not name sites",
+        "source_url": "https://www.businesswire.com/news/home/20260416045735/en/Lightshift-Energy-and-the-Blue-Ridge-Power-Agency-Deploy-Battery-Storage-Portfolio-to-Improve-Rural-Energy-Affordability",
+        "source_title": "Lightshift Energy and the Blue Ridge Power Agency Deploy Battery Storage Portfolio to Improve Rural Energy Affordability",
+        "source_date": "2026-04-16",
+        "source_type": "developer_release",
+        "notes": "Lightshift's April 2026 release includes one site for the City of Salem Electric Department (about 5 MW, under construction for 2026), which fits this row, but no site name or exact MW is given.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "under_construction",
+          "capacity_mw": 5,
+          "location": null,
+          "developer": "Lightshift Energy",
+          "in_service": "2026"
+        }
+      }
     },
     {
       "id": "eia-1682",
@@ -87602,7 +88971,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://tmlp.com/about/cleary-flood-generation-station",
+        "source_title": "Cleary Flood Generation Station (TMLP)",
+        "source_date": null,
+        "source_type": "developer_release",
+        "notes": "Owner TMLP's page lists a 3 MW / 6 MWh lithium-ion battery at the Cleary Flood site, matching the row. No in-service year given.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 3,
+          "location": "Cleary Flood Generation Station, Taunton, MA",
+          "developer": "Taunton Municipal Lighting Plant",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-58405",
@@ -87648,22 +89035,40 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://pv-magazine-usa.com/?p=16042",
+        "source_title": "Younicos commissions upgraded 3 MW energy storage system on Kodiak Island, Alaska (press release)",
+        "source_date": "2017-11-30",
+        "source_type": "developer_release",
+        "notes": "Younicos and KEA release confirms the 3 MW system operating after a 2017 lithium-ion upgrade of the original system. No MWh given.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 3,
+          "location": "Kodiak Island, AK",
+          "developer": "Younicos / Kodiak Electric Association",
+          "in_service": "2012 (upgraded 2017)"
+        }
+      }
     },
     {
       "id": "eia-60906",
       "name": "Mt. Tom Solar Project Hybrid",
       "type": "bess",
       "capacity_mw": 3,
-      "verdict": "confirmed",
+      "verdict": "changed",
       "reason": null,
       "reason_detail": null,
       "source": {
-        "url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
-        "title": "EIA-860M monthly generator inventory, october_generator2026",
-        "type": "eia",
-        "date": "2026-10",
-        "date_basis": "data_month"
+        "url": "https://www.hged.com/smart-energy/clean-energy/energy-storage.aspx",
+        "title": "Energy Storage (Holyoke Gas & Electric)",
+        "type": "utility_filing",
+        "date": "2026-12-18",
+        "date_basis": "accessed"
       },
       "as_stated": {
         "status": "operating",
@@ -87673,17 +89078,37 @@
         "in_service": 2019
       },
       "quote": null,
-      "notes": "EIA-860M october_generator2026 matches the record's status, MW, operator and year. Checked on Steve's Mac (PR #52).",
+      "notes": "EIA-860M october_generator2026 matches the record; a newer primary source differs (web check 2026-12-18). Holyoke Gas & Electric's page lists the Mt. Tom battery at 3 MW / 6 MWh, ENGIE owned, in commercial operation in 2018. MW and MWh match; year differs from EIA's 2019.",
       "fields": {
         "source_date": {
           "old": null,
-          "new": "2026-10",
-          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
-          "source_type": "eia",
-          "source_date": "2026-10",
+          "new": "2026-12-18",
+          "source_url": "https://www.hged.com/smart-energy/clean-energy/energy-storage.aspx",
+          "source_type": "utility_filing",
+          "source_date": "2026-12-18",
           "review": "approved",
           "hold_reason": null,
-          "route": "eia_refresh"
+          "route": "eia_overrides"
+        },
+        "year_online": {
+          "old": 2019,
+          "new": 2018,
+          "source_url": "https://www.hged.com/smart-energy/clean-energy/energy-storage.aspx",
+          "source_type": "utility_filing",
+          "source_date": "2026-12-18",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_overrides"
+        },
+        "source": {
+          "old": "https://www.eia.gov/electricity/data/eia860m/",
+          "new": "https://www.hged.com/smart-energy/clean-energy/energy-storage.aspx",
+          "source_url": "https://www.hged.com/smart-energy/clean-energy/energy-storage.aspx",
+          "source_type": "utility_filing",
+          "source_date": "2026-12-18",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_overrides"
         }
       },
       "eia860m_check": {
@@ -87694,7 +89119,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-18",
+      "web_check": {
+        "verdict": "changed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.hged.com/smart-energy/clean-energy/energy-storage.aspx",
+        "source_title": "Energy Storage (Holyoke Gas & Electric)",
+        "source_date": null,
+        "source_type": "utility_filing",
+        "notes": "Holyoke Gas & Electric's page lists the Mt. Tom battery at 3 MW / 6 MWh, ENGIE owned, in commercial operation in 2018. MW and MWh match; year differs from EIA's 2019.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 3,
+          "location": "Mt. Tom, Holyoke, MA",
+          "developer": "ENGIE North America",
+          "in_service": "2018"
+        }
+      }
     },
     {
       "id": "eia-62219",
@@ -87740,22 +89183,40 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "no owner or MMWEC page with specs found",
+        "source_url": "https://www.nec.com/en/press/201908/global_20190819_02.html",
+        "source_title": "NEC press release on six New England municipal storage projects",
+        "source_date": "2019-08-19",
+        "source_type": "developer_release",
+        "notes": "NEC's Aug 2019 release lists Ashburnham among six MMWEC-partnered municipal storage projects but gives no MW, MWh or date.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-62585",
       "name": "Beebe Substation Battery Storage",
       "type": "bess",
       "capacity_mw": 3,
-      "verdict": "confirmed",
+      "verdict": "changed",
       "reason": null,
       "reason_detail": null,
       "source": {
-        "url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
-        "title": "EIA-860M monthly generator inventory, october_generator2026",
-        "type": "eia",
-        "date": "2026-10",
-        "date_basis": "data_month"
+        "url": "https://www.cleanegroup.org/wp-content/uploads/ESTAP-webinar-slides-6-25-2019.pdf",
+        "title": "ESTAP webinar slides (Wakefield MGLD presentation)",
+        "type": "utility_filing",
+        "date": "2019-06-25",
+        "date_basis": "published"
       },
       "as_stated": {
         "status": "operating",
@@ -87765,7 +89226,7 @@
         "in_service": 2019
       },
       "quote": null,
-      "notes": "EIA-860M october_generator2026 matches the record's status, MW, operator and year. Checked on Steve's Mac (PR #52).",
+      "notes": "EIA-860M october_generator2026 matches the record; a newer primary source differs (web check 2026-12-18). Wakefield MGLD's own presentation gives a 3 MW / 5 MWh design (2.4 MW / 4.8 MWh actual), completed Jan 31, 2019. MW matches; MWh differs from the row's 3.",
       "fields": {
         "source_date": {
           "old": null,
@@ -87776,6 +89237,16 @@
           "review": "approved",
           "hold_reason": null,
           "route": "eia_refresh"
+        },
+        "capacity_mwh": {
+          "old": 3,
+          "new": 5,
+          "source_url": "https://www.cleanegroup.org/wp-content/uploads/ESTAP-webinar-slides-6-25-2019.pdf",
+          "source_type": "utility_filing",
+          "source_date": "2019-06-25",
+          "review": "held",
+          "hold_reason": "Wakefield slides give 3 MW / 5 MWh design and 2.4 MW / 4.8 MWh actual; ambiguous.",
+          "route": "eia_overrides"
         }
       },
       "eia860m_check": {
@@ -87786,7 +89257,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-18",
+      "web_check": {
+        "verdict": "changed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.cleanegroup.org/wp-content/uploads/ESTAP-webinar-slides-6-25-2019.pdf",
+        "source_title": "ESTAP webinar slides (Wakefield MGLD presentation)",
+        "source_date": "2019-06-25",
+        "source_type": "utility_filing",
+        "notes": "Wakefield MGLD's own presentation gives a 3 MW / 5 MWh design (2.4 MW / 4.8 MWh actual), completed Jan 31, 2019. MW matches; MWh differs from the row's 3.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 3,
+          "location": "Beebe Substation, Wakefield, MA",
+          "developer": "Wakefield Municipal Gas & Light Dept / MMWEC",
+          "in_service": "2019-01"
+        }
+      }
     },
     {
       "id": "eia-62652",
@@ -87832,7 +89321,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only press found (3.3 MW, 2019)",
+        "source_url": "https://solarbuildermag.com/energy-storage/details-on-massachusetts-largest-solar-storage-farm-just-completed/",
+        "source_title": "Details on Massachusetts largest community solar + storage farm (just completed)",
+        "source_date": "2019-03-11",
+        "source_type": "secondary_press",
+        "notes": "Solar Builder (Mar 2019, secondary) reports Happy Hollow in Winchendon with a 3.3 MW battery, owned by SunRaise Investments and built by Borrego, consistent with the row. No primary source found.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 3.3,
+          "location": "Winchendon, MA",
+          "developer": "Borrego Solar / SunRaise Investments",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-62971",
@@ -87878,7 +89385,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "Syncarpha and Stem pages do not name this site",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Syncarpha and Stem case studies name other Massachusetts sites only. No primary source found for this site.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-62978",
@@ -87924,22 +89449,40 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "Syncarpha and Stem pages do not name this site",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Syncarpha and Stem case studies name other Massachusetts sites only. No primary source found for this site.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-62999",
       "name": "Finchville Solar, LLC Hybrid CSG",
       "type": "bess",
       "capacity_mw": 3,
-      "verdict": "confirmed",
+      "verdict": "changed",
       "reason": null,
       "reason_detail": null,
       "source": {
-        "url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
-        "title": "EIA-860M monthly generator inventory, october_generator2026",
-        "type": "eia",
-        "date": "2026-10",
-        "date_basis": "data_month"
+        "url": "https://der.nyserda.ny.gov/projects/2629/",
+        "title": "NYSERDA DER Integrated Data System, Finchville",
+        "type": "county_or_state_gov",
+        "date": "2026-12-18",
+        "date_basis": "accessed"
       },
       "as_stated": {
         "status": "operating",
@@ -87949,7 +89492,7 @@
         "in_service": 2020
       },
       "quote": null,
-      "notes": "EIA-860M october_generator2026 matches the record's status, MW, operator and year. Checked on Steve's Mac (PR #52).",
+      "notes": "EIA-860M october_generator2026 matches the record; a newer primary source differs (web check 2026-12-18). NYSERDA's DER record lists the Finchville storage at 1.92 MW / 4.36 MWh; MWh is consistent with the row but MW differs. The EIA figure may be an inverter or AC rating.",
       "fields": {
         "source_date": {
           "old": null,
@@ -87960,6 +89503,16 @@
           "review": "approved",
           "hold_reason": null,
           "route": "eia_refresh"
+        },
+        "capacity_mw": {
+          "old": 3,
+          "new": 1.92,
+          "source_url": "https://der.nyserda.ny.gov/projects/2629/",
+          "source_type": "county_or_state_gov",
+          "source_date": "2026-12-18",
+          "review": "held",
+          "hold_reason": "NYSERDA's registry MW may be the inverter rating, not EIA's grid limit; ambiguous.",
+          "route": "eia_overrides"
         }
       },
       "eia860m_check": {
@@ -87970,7 +89523,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-18",
+      "web_check": {
+        "verdict": "changed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://der.nyserda.ny.gov/projects/2629/",
+        "source_title": "NYSERDA DER Integrated Data System, Finchville",
+        "source_date": null,
+        "source_type": "county_or_state_gov",
+        "notes": "NYSERDA's DER record lists the Finchville storage at 1.92 MW / 4.36 MWh; MWh is consistent with the row but MW differs. The EIA figure may be an inverter or AC rating.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": 1.92,
+          "location": "273 Finchville Turnpike, Otisville, NY",
+          "developer": "AES Distributed Energy (PV); Borrego Solar (storage)",
+          "in_service": "2021-09 (monitoring start)"
+        }
+      }
     },
     {
       "id": "eia-63090",
@@ -88016,7 +89587,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "ambiguous",
+        "reason_detail": "only combined 15 MW for two sites, secondary",
+        "source_url": "https://www.cleanenergyresourceteams.org/story/connexus-energy-celebrates-its-innovative-solar-plus-storage-project",
+        "source_title": "Connexus Energy celebrates its innovative solar plus storage project",
+        "source_date": "2018-11",
+        "source_type": "secondary_press",
+        "notes": "CERTs (Nov 2018, secondary) reports Connexus battery storage at Ramsey and Athens totaling 15 MW, owned by NextEra, but gives no Athens-only size. No primary source found.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": "Athens Township, MN",
+          "developer": "NextEra Energy Resources",
+          "in_service": "2018"
+        }
+      }
     },
     {
       "id": "eia-63214",
@@ -88062,22 +89651,40 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "no owner or state record found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Only data aggregator listings found for Middleton Solar Park.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-63337",
       "name": "Lansing Renewables, LLC",
       "type": "bess",
       "capacity_mw": 3,
-      "verdict": "confirmed",
+      "verdict": "changed",
       "reason": null,
       "reason_detail": null,
       "source": {
-        "url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
-        "title": "EIA-860M monthly generator inventory, october_generator2026",
-        "type": "eia",
-        "date": "2026-10",
-        "date_basis": "data_month"
+        "url": "https://der.nyserda.ny.gov/projects/2363/",
+        "title": "NYSERDA DER Integrated Data System, Lansing Renewables, LLC",
+        "type": "county_or_state_gov",
+        "date": "2026-12-18",
+        "date_basis": "accessed"
       },
       "as_stated": {
         "status": "operating",
@@ -88087,7 +89694,7 @@
         "in_service": 2022
       },
       "quote": null,
-      "notes": "EIA-860M october_generator2026 matches the record's status, MW, operator and year. Checked on Steve's Mac (PR #52).",
+      "notes": "EIA-860M october_generator2026 matches the record; a newer primary source differs (web check 2026-12-18). NYSERDA's DER record lists the storage at 2.5 MW / 10 MWh. The MW gap may be rounding in the row; the MWh gap is real.",
       "fields": {
         "source_date": {
           "old": null,
@@ -88098,6 +89705,26 @@
           "review": "approved",
           "hold_reason": null,
           "route": "eia_refresh"
+        },
+        "capacity_mw": {
+          "old": 3,
+          "new": 2.5,
+          "source_url": "https://der.nyserda.ny.gov/projects/2363/",
+          "source_type": "county_or_state_gov",
+          "source_date": "2026-12-18",
+          "review": "held",
+          "hold_reason": "NYSERDA's registry MW may be the inverter rating, not EIA's grid limit; ambiguous.",
+          "route": "eia_overrides"
+        },
+        "capacity_mwh": {
+          "old": 3,
+          "new": 10,
+          "source_url": "https://der.nyserda.ny.gov/projects/2363/",
+          "source_type": "county_or_state_gov",
+          "source_date": "2026-12-18",
+          "review": "held",
+          "hold_reason": "NYSERDA's registry MW may be the inverter rating, not EIA's grid limit; ambiguous.",
+          "route": "eia_overrides"
         }
       },
       "eia860m_check": {
@@ -88108,22 +89735,40 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-18",
+      "web_check": {
+        "verdict": "changed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://der.nyserda.ny.gov/projects/2363/",
+        "source_title": "NYSERDA DER Integrated Data System, Lansing Renewables, LLC",
+        "source_date": null,
+        "source_type": "county_or_state_gov",
+        "notes": "NYSERDA's DER record lists the storage at 2.5 MW / 10 MWh. The MW gap may be rounding in the row; the MWh gap is real.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": 2.5,
+          "location": "339 Jerry Smith Rd, Lansing, NY",
+          "developer": "Nexamp",
+          "in_service": "2022-12 (monitoring start)"
+        }
+      }
     },
     {
       "id": "eia-63339",
       "name": "Hales Mills Solar, LLC",
       "type": "bess",
       "capacity_mw": 3,
-      "verdict": "confirmed",
+      "verdict": "changed",
       "reason": null,
       "reason_detail": null,
       "source": {
-        "url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
-        "title": "EIA-860M monthly generator inventory, october_generator2026",
-        "type": "eia",
-        "date": "2026-10",
-        "date_basis": "data_month"
+        "url": "https://der.nyserda.ny.gov/projects/3155/",
+        "title": "NYSERDA DER Integrated Data System, Hales Mills Solar, LLC",
+        "type": "county_or_state_gov",
+        "date": "2026-12-18",
+        "date_basis": "accessed"
       },
       "as_stated": {
         "status": "operating",
@@ -88133,7 +89778,7 @@
         "in_service": 2024
       },
       "quote": null,
-      "notes": "EIA-860M october_generator2026 matches the record's status, MW, operator and year. Checked on Steve's Mac (PR #52).",
+      "notes": "EIA-860M october_generator2026 matches the record; a newer primary source differs (web check 2026-12-18). NYSERDA's DER record lists 3.5 MW storage (no MWh given). The gap may be rounding in the row.",
       "fields": {
         "source_date": {
           "old": null,
@@ -88144,6 +89789,16 @@
           "review": "approved",
           "hold_reason": null,
           "route": "eia_refresh"
+        },
+        "capacity_mw": {
+          "old": 3,
+          "new": 3.5,
+          "source_url": "https://der.nyserda.ny.gov/projects/3155/",
+          "source_type": "county_or_state_gov",
+          "source_date": "2026-12-18",
+          "review": "held",
+          "hold_reason": "NYSERDA's registry MW may be the inverter rating, not EIA's grid limit; ambiguous.",
+          "route": "eia_overrides"
         }
       },
       "eia860m_check": {
@@ -88154,22 +89809,40 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-18",
+      "web_check": {
+        "verdict": "changed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://der.nyserda.ny.gov/projects/3155/",
+        "source_title": "NYSERDA DER Integrated Data System, Hales Mills Solar, LLC",
+        "source_date": null,
+        "source_type": "county_or_state_gov",
+        "notes": "NYSERDA's DER record lists 3.5 MW storage (no MWh given). The gap may be rounding in the row.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": 3.5,
+          "location": "171 Hales Mills Rd, Johnstown, NY",
+          "developer": "Nexamp",
+          "in_service": "2022-12 (monitoring start)"
+        }
+      }
     },
     {
       "id": "eia-63340",
       "name": "Owlville Creek Solar 2, LLC",
       "type": "bess",
       "capacity_mw": 3,
-      "verdict": "confirmed",
+      "verdict": "changed",
       "reason": null,
       "reason_detail": null,
       "source": {
-        "url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
-        "title": "EIA-860M monthly generator inventory, october_generator2026",
-        "type": "eia",
-        "date": "2026-10",
-        "date_basis": "data_month"
+        "url": "https://der.nyserda.ny.gov/facilities/2471/?project=2361",
+        "title": "NYSERDA DER Integrated Data System, Owlville Creek Solar 2, LLC",
+        "type": "county_or_state_gov",
+        "date": "2026-12-18",
+        "date_basis": "accessed"
       },
       "as_stated": {
         "status": "operating",
@@ -88179,7 +89852,7 @@
         "in_service": 2022
       },
       "quote": null,
-      "notes": "EIA-860M october_generator2026 matches the record's status, MW, operator and year. Checked on Steve's Mac (PR #52).",
+      "notes": "EIA-860M october_generator2026 matches the record; a newer primary source differs (web check 2026-12-18). NYSERDA's DER record lists 2.5 MW / 10 MWh storage. The MW gap may be rounding in the row.",
       "fields": {
         "source_date": {
           "old": null,
@@ -88190,6 +89863,26 @@
           "review": "approved",
           "hold_reason": null,
           "route": "eia_refresh"
+        },
+        "capacity_mw": {
+          "old": 3,
+          "new": 2.5,
+          "source_url": "https://der.nyserda.ny.gov/facilities/2471/?project=2361",
+          "source_type": "county_or_state_gov",
+          "source_date": "2026-12-18",
+          "review": "held",
+          "hold_reason": "NYSERDA's registry MW may be the inverter rating, not EIA's grid limit; ambiguous.",
+          "route": "eia_overrides"
+        },
+        "capacity_mwh": {
+          "old": 13,
+          "new": 10,
+          "source_url": "https://der.nyserda.ny.gov/facilities/2471/?project=2361",
+          "source_type": "county_or_state_gov",
+          "source_date": "2026-12-18",
+          "review": "held",
+          "hold_reason": "NYSERDA's registry MW may be the inverter rating, not EIA's grid limit; ambiguous.",
+          "route": "eia_overrides"
         }
       },
       "eia860m_check": {
@@ -88200,22 +89893,40 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-18",
+      "web_check": {
+        "verdict": "changed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://der.nyserda.ny.gov/facilities/2471/?project=2361",
+        "source_title": "NYSERDA DER Integrated Data System, Owlville Creek Solar 2, LLC",
+        "source_date": null,
+        "source_type": "county_or_state_gov",
+        "notes": "NYSERDA's DER record lists 2.5 MW / 10 MWh storage. The MW gap may be rounding in the row.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": 2.5,
+          "location": "4274 Perretta Drive, Canastota, NY",
+          "developer": "Nexamp",
+          "in_service": "2022-10 (monitoring start)"
+        }
+      }
     },
     {
       "id": "eia-63341",
       "name": "Owlville Creek Solar, LLC",
       "type": "bess",
       "capacity_mw": 3,
-      "verdict": "confirmed",
+      "verdict": "changed",
       "reason": null,
       "reason_detail": null,
       "source": {
-        "url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
-        "title": "EIA-860M monthly generator inventory, october_generator2026",
-        "type": "eia",
-        "date": "2026-10",
-        "date_basis": "data_month"
+        "url": "https://der.nyserda.ny.gov/projects/2358/",
+        "title": "NYSERDA DER Integrated Data System, Owlville Creek Solar, LLC",
+        "type": "county_or_state_gov",
+        "date": "2026-12-18",
+        "date_basis": "accessed"
       },
       "as_stated": {
         "status": "operating",
@@ -88225,7 +89936,7 @@
         "in_service": 2022
       },
       "quote": null,
-      "notes": "EIA-860M october_generator2026 matches the record's status, MW, operator and year. Checked on Steve's Mac (PR #52).",
+      "notes": "EIA-860M october_generator2026 matches the record; a newer primary source differs (web check 2026-12-18). NYSERDA's DER record lists 2.5 MW / 10 MWh storage. The MW gap may be rounding in the row.",
       "fields": {
         "source_date": {
           "old": null,
@@ -88236,6 +89947,26 @@
           "review": "approved",
           "hold_reason": null,
           "route": "eia_refresh"
+        },
+        "capacity_mw": {
+          "old": 3,
+          "new": 2.5,
+          "source_url": "https://der.nyserda.ny.gov/projects/2358/",
+          "source_type": "county_or_state_gov",
+          "source_date": "2026-12-18",
+          "review": "held",
+          "hold_reason": "NYSERDA's registry MW may be the inverter rating, not EIA's grid limit; ambiguous.",
+          "route": "eia_overrides"
+        },
+        "capacity_mwh": {
+          "old": 13,
+          "new": 10,
+          "source_url": "https://der.nyserda.ny.gov/projects/2358/",
+          "source_type": "county_or_state_gov",
+          "source_date": "2026-12-18",
+          "review": "held",
+          "hold_reason": "NYSERDA's registry MW may be the inverter rating, not EIA's grid limit; ambiguous.",
+          "route": "eia_overrides"
         }
       },
       "eia860m_check": {
@@ -88246,7 +89977,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-18",
+      "web_check": {
+        "verdict": "changed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://der.nyserda.ny.gov/projects/2358/",
+        "source_title": "NYSERDA DER Integrated Data System, Owlville Creek Solar, LLC",
+        "source_date": null,
+        "source_type": "county_or_state_gov",
+        "notes": "NYSERDA's DER record lists 2.5 MW / 10 MWh storage. The MW gap may be rounding in the row.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": 2.5,
+          "location": "7338 Beebe Bridge Rd, Canastota, NY",
+          "developer": "Nexamp",
+          "in_service": "2022-10 (monitoring start)"
+        }
+      }
     },
     {
       "id": "eia-63470",
@@ -88292,7 +90041,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "AES and Borrego releases do not name sites",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Borrego's June 2022 release covers 15 unnamed AES solar plus storage projects in MA and NY; AES's Massachusetts page lists no sites.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-63475",
@@ -88338,22 +90105,40 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "AES and Borrego releases do not name sites",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Borrego's June 2022 release covers 15 unnamed AES solar plus storage projects in MA and NY; AES's Massachusetts page lists no sites.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-63585",
       "name": "NY3 Battery",
       "type": "bess",
       "capacity_mw": 3,
-      "verdict": "confirmed",
+      "verdict": "changed",
       "reason": null,
       "reason_detail": null,
       "source": {
-        "url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
-        "title": "EIA-860M monthly generator inventory, october_generator2026",
-        "type": "eia",
-        "date": "2026-10",
-        "date_basis": "data_month"
+        "url": "https://www.oru.com/en/about-us/media-center/news/2021/04-20/oru-key-capture-energy-begins-operations-at-orus-first-energy-storage-facility",
+        "title": "Orange & Rockland and Key Capture Energy Begins Operations at O&R's First Energy Storage Facility",
+        "type": "utility_filing",
+        "date": "2021-04-20",
+        "date_basis": "published"
       },
       "as_stated": {
         "status": "operating",
@@ -88363,17 +90148,37 @@
         "in_service": 2020
       },
       "quote": null,
-      "notes": "EIA-860M october_generator2026 matches the record's status, MW, operator and year. Checked on Steve's Mac (PR #52).",
+      "notes": "EIA-860M october_generator2026 matches the record; a newer primary source differs (web check 2026-12-18). O&R release says its first storage facility, a 3 MW battery at Pomona (matching the row's coordinates), was commissioned April 20, 2021. No MWh given.",
       "fields": {
         "source_date": {
           "old": null,
-          "new": "2026-10",
-          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
-          "source_type": "eia",
-          "source_date": "2026-10",
+          "new": "2021-04-20",
+          "source_url": "https://www.oru.com/en/about-us/media-center/news/2021/04-20/oru-key-capture-energy-begins-operations-at-orus-first-energy-storage-facility",
+          "source_type": "utility_filing",
+          "source_date": "2021-04-20",
           "review": "approved",
           "hold_reason": null,
-          "route": "eia_refresh"
+          "route": "eia_overrides"
+        },
+        "year_online": {
+          "old": 2020,
+          "new": 2021,
+          "source_url": "https://www.oru.com/en/about-us/media-center/news/2021/04-20/oru-key-capture-energy-begins-operations-at-orus-first-energy-storage-facility",
+          "source_type": "utility_filing",
+          "source_date": "2021-04-20",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_overrides"
+        },
+        "source": {
+          "old": "https://www.eia.gov/electricity/data/eia860m/",
+          "new": "https://www.oru.com/en/about-us/media-center/news/2021/04-20/oru-key-capture-energy-begins-operations-at-orus-first-energy-storage-facility",
+          "source_url": "https://www.oru.com/en/about-us/media-center/news/2021/04-20/oru-key-capture-energy-begins-operations-at-orus-first-energy-storage-facility",
+          "source_type": "utility_filing",
+          "source_date": "2021-04-20",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_overrides"
         }
       },
       "eia860m_check": {
@@ -88384,7 +90189,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-18",
+      "web_check": {
+        "verdict": "changed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.oru.com/en/about-us/media-center/news/2021/04-20/oru-key-capture-energy-begins-operations-at-orus-first-energy-storage-facility",
+        "source_title": "Orange & Rockland and Key Capture Energy Begins Operations at O&R's First Energy Storage Facility",
+        "source_date": "2021-04-20",
+        "source_type": "utility_filing",
+        "notes": "O&R release says its first storage facility, a 3 MW battery at Pomona (matching the row's coordinates), was commissioned April 20, 2021. No MWh given.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 3,
+          "location": "Ladentown substation, Pomona, Rockland County, NY",
+          "developer": "Orange & Rockland (owner); Key Capture Energy (builder, O&M)",
+          "in_service": "2021-04-20"
+        }
+      }
     },
     {
       "id": "eia-63763",
@@ -88430,7 +90253,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "no owner or state record found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Only aggregator listings found for CES Agawam Tuckahoe.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-63805",
@@ -88476,7 +90317,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only aggregator listings found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "A targeted search returned only data aggregator pages built from EIA; no developer, town or state record found.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-64000",
@@ -88522,7 +90381,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "undisclosed",
+        "reason_detail": "AES portfolio release not itemized by project",
+        "source_url": "https://prnewswire.com/news-releases/borrego-completes-construction-on-15-solar-plus-energy-storage-systems-in-massachusetts-and-new-york-301569201.html",
+        "source_title": "Borrego Completes Construction on 15 Solar-Plus-Energy Storage Systems in Massachusetts and New York",
+        "source_date": "2022-06-16",
+        "source_type": "developer_release",
+        "notes": "The 2022 Borrego release for AES covers 15 MA and NY solar plus storage projects but lists no per-project sizes or names.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "construction complete (portfolio)",
+          "capacity_mw": null,
+          "location": null,
+          "developer": "AES Corporation (EPC Borrego)",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-64129",
@@ -88568,7 +90445,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "not searched (budget)",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Not searched; search budget spent on larger or better documented rows.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-64453",
@@ -88614,7 +90509,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "NYSERDA Volney record is a different solar-only project",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "The NYSERDA DER record found for Volney is ASA Volney NY Solar I (solar only, ASA Holdings), not this DG New York CS project; no primary source for Volney II storage found.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-64617",
@@ -88660,7 +90573,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only aggregators and portfolio trade press found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Search found aggregator pages and Kearsarge portfolio press; the Stem case study checked covers a Haverhill site, not William Way.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-64664",
@@ -88706,7 +90637,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "not searched (budget)",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Not searched; search budget spent on larger or better documented rows.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-64727",
@@ -88752,7 +90701,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "undisclosed",
+        "reason_detail": "AES portfolio release not itemized by project",
+        "source_url": "https://prnewswire.com/news-releases/borrego-completes-construction-on-15-solar-plus-energy-storage-systems-in-massachusetts-and-new-york-301569201.html",
+        "source_title": "Borrego Completes Construction on 15 Solar-Plus-Energy Storage Systems in Massachusetts and New York",
+        "source_date": "2022-06-16",
+        "source_type": "developer_release",
+        "notes": "The 2022 Borrego release for AES gives only portfolio totals (50 MW / 169 MWh across 15 projects), so this site cannot be matched.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "construction complete (portfolio)",
+          "capacity_mw": null,
+          "location": null,
+          "developer": "AES Corporation (EPC Borrego)",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-64760",
@@ -88798,7 +90765,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://energy.ri.gov/press-releases/governor-mckee-pascoag-utility-district-announce-opening-rhode-islands-first-utility",
+        "source_title": "Governor McKee, Pascoag Utility District announce opening of Rhode Island's first utility-scale battery storage facility",
+        "source_date": "2022-08-15",
+        "source_type": "county_or_state_gov",
+        "notes": "Rhode Island state release says Agilitas installed and operates a 3 MW battery for Pascoag Utility District, commercial operation July 7, 2022. The release does not use the name Ocean State BTM or give MWh.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating (COD 2022-07-07)",
+          "capacity_mw": 3,
+          "location": "Pascoag (Burrillville), RI",
+          "developer": "Agilitas Energy",
+          "in_service": "2022-07-07"
+        }
+      }
     },
     {
       "id": "eia-66330",
@@ -88844,7 +90829,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "Idaho PUC orders checked do not name Weiser",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Idaho PUC orders and testimony checked (IPC-E-23-20, 24-16, 24-45) and the Idaho Power battery page cover Boise Bench, Hemingway and other sites, not Weiser.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-66474",
@@ -88890,7 +90893,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://catalyze.com/projects/blackstone-community-solar/",
+        "source_title": "Blackstone Community Solar (Catalyze project page)",
+        "source_date": null,
+        "source_type": "developer_release",
+        "notes": "Catalyze project page lists Blackstone community solar (6.3 MW) with a 3 MW / 6.4 MWh battery, operational; no street address or in-service date given.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operational",
+          "capacity_mw": 3,
+          "location": "Blackstone, MA",
+          "developer": "Catalyze",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-66552",
@@ -88936,7 +90957,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "ambiguous",
+        "reason_detail": "NADB lists Mesa Heights 3 MW; status not given per site",
+        "source_url": "https://nadbank.org/our-projects/financed-projects/proyect/portafolio-de-almacenamiento-de-energia-enersmart-en-san-diego-california",
+        "source_title": "Portafolio de almacenamiento de energia EnerSmart en San Diego, California (NADBank)",
+        "source_date": "2021-11-03",
+        "source_type": "federal_gov",
+        "notes": "The NADBank financing page lists Mesa Heights as one 3 MWac system in the EnerSmart portfolio and marks the portfolio completed, which does not clearly fit EIA under construction for 2026; capacity matches, no change staged.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "portfolio listed as completed",
+          "capacity_mw": 3,
+          "location": "Mesa Heights, San Diego County, CA",
+          "developer": "EnerSmart Storage",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-66807",
@@ -88982,7 +91021,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.globenewswire.com/news-release/2023/11/14/2780143/0/en/B2U-Storage-Solutions-Commences-Operations-on-Second-Grid-Connected-Hybrid-Storage-Facility-Using-Second-Life-Batteries-in-Santa-Barbara-County-CA.html",
+        "source_title": "B2U Storage Solutions Commences Operations on Second Grid Connected Hybrid Storage Facility Using Second Life Batteries in Santa Barbara County, CA",
+        "source_date": "2023-11-14",
+        "source_type": "developer_release",
+        "notes": "B2U release says the SEPV Cuyama hybrid site near New Cuyama (1.5 MW solar, 12 MWh second-life batteries) began operations in November 2023; MW rating not stated.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": null,
+          "location": "near New Cuyama, Santa Barbara County, CA",
+          "developer": "B2U Storage Solutions",
+          "in_service": "2023-11"
+        }
+      }
     },
     {
       "id": "eia-67187",
@@ -89028,7 +91085,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.businesswire.com/news/home/20241107076905/en/Paxton-Municipal-Light-Department-Lightshift-Energy-and-MMWEC-Unveil-Battery-Storage-Project-at-Paxtons-Substation",
+        "source_title": "Paxton Municipal Light Department, Lightshift Energy, and MMWEC Unveil Battery Storage Project at Paxton's Substation",
+        "source_date": "2024-11-07",
+        "source_type": "developer_release",
+        "notes": "Lightshift, Paxton Municipal Light and MMWEC release unveils a 3 MW / 9 MWh battery at the Paxton substation, matching EIA.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "unveiled at ribbon cutting",
+          "capacity_mw": 3,
+          "location": "Paxton substation, Paxton, MA",
+          "developer": "Lightshift Energy with MMWEC and Paxton Municipal Light Department",
+          "in_service": "2024-11"
+        }
+      }
     },
     {
       "id": "eia-67242",
@@ -89074,7 +91149,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only aggregator listings found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Search found only aggregator and wiki pages for 5 Berry; no Madison Energy or state record.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-67886",
@@ -89120,7 +91213,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.businesswire.com/news/home/20220809005108/en/NineDot-Energy-Launches-Community-scale-Bronx-Battery-Energy-Storage-Site",
+        "source_title": "NineDot Energy Launches Community-scale Bronx Battery Energy Storage Site",
+        "source_date": "2022-08-09",
+        "source_type": "developer_release",
+        "notes": "NineDot release names the Gunther site in the Bronx at 3.08 MW / 12.32 MWh; NYSERDA case study says the 3 MW / 12 MWh Bronx site went live in 2023.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating (live 2023)",
+          "capacity_mw": 3.08,
+          "location": "Bronx, NY",
+          "developer": "NineDot Energy",
+          "in_service": "2023"
+        }
+      }
     },
     {
       "id": "eia-68018",
@@ -89166,7 +91277,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only aggregator listings found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Search found only aggregator pages for ZGlobal Merced BESS.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-68216",
@@ -89212,7 +91341,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "no Cushman Road release found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Search found Agilitas portfolio trade press but nothing naming Cushman Road.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-68493",
@@ -89258,7 +91405,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "ambiguous",
+        "reason_detail": "UMass page lists 1 MW / 4 MWh planned, predates EIA",
+        "source_url": "https://www.umass.edu/agriculture-food-environment/clean-energy/current-initiatives/energy-storage/umass-amherst-energy-storage-project",
+        "source_title": "UMass Amherst Energy Storage Project",
+        "source_date": "2019-07",
+        "source_type": "developer_release",
+        "notes": "The UMass page (last updated 2019) describes a planned 1 MW / 4 MWh battery at the Central Heating Plant, which differs from EIA 3 MW / 3 MWh; it is older and may describe a different phase, so no change is staged.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "planned (as of 2019 page)",
+          "capacity_mw": 1,
+          "location": "Central Heating Plant, UMass Amherst, MA",
+          "developer": "University of Massachusetts Amherst",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-68679",
@@ -89304,7 +91469,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only aggregator listings found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "One combined search for the SoCore Massachusetts sites returned only aggregator pages.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-68742",
@@ -89350,7 +91533,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only aggregator listings found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "One combined search for the SoCore Massachusetts sites returned only aggregator pages.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-68743",
@@ -89396,7 +91597,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only aggregator listings found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "One combined search for the SoCore Massachusetts sites returned only aggregator pages.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-68816",
@@ -89442,7 +91661,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only aggregator listings found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Search found aggregator pages; the Google blog post checked covers a Belgium data center, not Bayhill.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-68950",
@@ -89488,7 +91725,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only aggregator listings found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "One combined search for the SoCore Massachusetts sites returned only aggregator pages.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-69131",
@@ -89534,7 +91789,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "undisclosed",
+        "reason_detail": "MEPA filing omits battery size",
+        "source_url": "https://eeaonline.eea.state.ma.us/EEA/emepa/mepadocs/2021/070921em/sc/enf/16381enf%20Hampden%20Landfill%20Solar%20-%20Hampden.pdf",
+        "source_title": "MEPA ENF 16381, Hampden Landfill Solar",
+        "source_date": "2021-06-25",
+        "source_type": "county_or_state_gov",
+        "notes": "The 2021 MEPA ENF for Hampden Landfill Solar LLC (18 Cross Road, about 5.46 MWdc solar) mentions battery storage pads but gives no MW or MWh.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "permitting (2021)",
+          "capacity_mw": null,
+          "location": "18 Cross Road, Hampden, MA",
+          "developer": "Hampden Landfill Solar, LLC (c/o Ameresco)",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-69196",
@@ -89580,7 +91853,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only local press found",
+        "source_url": "https://www.thepaper.media/news/burke_county/new-battery-storage-near-lake-james-balancing-energy-needs-and-environmental-caution/article_534f5105-c318-4712-a232-3760ae51bc66.html",
+        "source_title": "New battery storage near Lake James balancing energy needs and environmental caution",
+        "source_date": null,
+        "source_type": "secondary_press",
+        "notes": "A local news article says Burke County approved the special use permit and building permits were not yet filed, which may conflict with EIA under construction; it is press only, so no change is staged.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "SUP approved, building permits pending (press)",
+          "capacity_mw": null,
+          "location": "Fish Hatchery Road near Lake James, Burke County, NC",
+          "developer": "Duke Energy",
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-70105",
@@ -89626,7 +91917,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only aggregator listings found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Search found only aggregator pages for Gardenia 1.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-70226",
@@ -89672,7 +91981,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only trade association press found",
+        "source_url": "https://www.publicpower.org/periodical/article/lincoln-electric-system-celebrates-launch-first-utility-scale-battery-energy-storage-system",
+        "source_title": "Lincoln Electric System celebrates launch of first utility-scale battery energy storage system",
+        "source_date": "2026-07-17",
+        "source_type": "secondary_press",
+        "notes": "APPA article says LES launched a 3 MW, four-hour Eos zinc battery at its S 2nd and N streets substation in July 2026, matching EIA; no LES release found.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "ribbon cutting, commissioning (July 2026)",
+          "capacity_mw": 3,
+          "location": "S 2nd and N streets substation, Lincoln, NE",
+          "developer": "Lincoln Electric System",
+          "in_service": "2026"
+        }
+      }
     },
     {
       "id": "eia-70314",
@@ -89718,22 +92045,40 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only aggregator listings found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "A NineDot search found no release naming Mourning Dove.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-70449",
       "name": "RITC Solar and Battery Rooftop System",
       "type": "bess",
       "capacity_mw": 3,
-      "verdict": "confirmed",
+      "verdict": "changed",
       "reason": null,
       "reason_detail": null,
       "source": {
-        "url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
-        "title": "EIA-860M monthly generator inventory, october_generator2026",
-        "type": "eia",
-        "date": "2026-10",
-        "date_basis": "data_month"
+        "url": "https://www.burbankca.gov/newsroom/-/newsdetail/20124/burbank-water-and-power-celebrates-ribbon-cutting-of-burbank-s-largest-solar-battery-system-at-the-hollywood-burbank-airport-regional-intermodal-transportation-center",
+        "title": "Burbank Water and Power Celebrates Ribbon Cutting of Burbank's Largest Solar Battery System at the Hollywood Burbank Airport Regional Intermodal Transportation Center",
+        "type": "county_or_state_gov",
+        "date": "2026-05-01",
+        "date_basis": "published"
       },
       "as_stated": {
         "status": "operating",
@@ -89743,17 +92088,37 @@
         "in_service": 2026
       },
       "quote": null,
-      "notes": "EIA-860M october_generator2026 matches the record's status, MW, operator and year. Checked on Steve's Mac (PR #52).",
+      "notes": "EIA-860M october_generator2026 matches the record; a newer primary source differs (web check 2026-12-18). City of Burbank release says the RITC system is 2 MW solar with a 2 MW / 8 MWh battery, fully in service by May 2026; EIA lists 3 MW. MWh, status and year match.",
       "fields": {
         "source_date": {
           "old": null,
-          "new": "2026-10",
-          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
-          "source_type": "eia",
-          "source_date": "2026-10",
+          "new": "2026-05-01",
+          "source_url": "https://www.burbankca.gov/newsroom/-/newsdetail/20124/burbank-water-and-power-celebrates-ribbon-cutting-of-burbank-s-largest-solar-battery-system-at-the-hollywood-burbank-airport-regional-intermodal-transportation-center",
+          "source_type": "county_or_state_gov",
+          "source_date": "2026-05-01",
           "review": "approved",
           "hold_reason": null,
-          "route": "eia_refresh"
+          "route": "eia_overrides"
+        },
+        "capacity_mw": {
+          "old": 3,
+          "new": 2,
+          "source_url": "https://www.burbankca.gov/newsroom/-/newsdetail/20124/burbank-water-and-power-celebrates-ribbon-cutting-of-burbank-s-largest-solar-battery-system-at-the-hollywood-burbank-airport-regional-intermodal-transportation-center",
+          "source_type": "county_or_state_gov",
+          "source_date": "2026-05-01",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_overrides"
+        },
+        "source": {
+          "old": "https://www.eia.gov/electricity/data/eia860m/",
+          "new": "https://www.burbankca.gov/newsroom/-/newsdetail/20124/burbank-water-and-power-celebrates-ribbon-cutting-of-burbank-s-largest-solar-battery-system-at-the-hollywood-burbank-airport-regional-intermodal-transportation-center",
+          "source_url": "https://www.burbankca.gov/newsroom/-/newsdetail/20124/burbank-water-and-power-celebrates-ribbon-cutting-of-burbank-s-largest-solar-battery-system-at-the-hollywood-burbank-airport-regional-intermodal-transportation-center",
+          "source_type": "county_or_state_gov",
+          "source_date": "2026-05-01",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_overrides"
         }
       },
       "eia860m_check": {
@@ -89764,7 +92129,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-18",
+      "web_check": {
+        "verdict": "changed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.burbankca.gov/newsroom/-/newsdetail/20124/burbank-water-and-power-celebrates-ribbon-cutting-of-burbank-s-largest-solar-battery-system-at-the-hollywood-burbank-airport-regional-intermodal-transportation-center",
+        "source_title": "Burbank Water and Power Celebrates Ribbon Cutting of Burbank's Largest Solar Battery System at the Hollywood Burbank Airport Regional Intermodal Transportation Center",
+        "source_date": "2026-05-01",
+        "source_type": "county_or_state_gov",
+        "notes": "City of Burbank release says the RITC system is 2 MW solar with a 2 MW / 8 MWh battery, fully in service by May 2026; EIA lists 3 MW. MWh, status and year match.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": "operating",
+          "capacity_mw": 2,
+          "location": "Regional Intermodal Transportation Center, Hollywood Burbank Airport, Burbank, CA",
+          "developer": "Burbank Water and Power",
+          "in_service": "2026-04"
+        }
+      }
     },
     {
       "id": "eia-70538",
@@ -89810,7 +92193,25 @@
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
       },
-      "checked_at": "2026-12-13"
+      "checked_at": "2026-12-13",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only 2021 trade press found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Search found only 2021 trade press on Agilitas Massachusetts projects; nothing current for Belchertown.",
+        "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
     },
     {
       "id": "eia-60231",
@@ -102056,7 +104457,7 @@
     }
   ],
   "field_counts": {
-    "approved": 2178,
-    "held": 320
+    "approved": 2189,
+    "held": 333
   }
 }
