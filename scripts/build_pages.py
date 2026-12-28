@@ -295,7 +295,8 @@ def tx_ercot_block(plist, tx):
     likely_txt = (f" ({fmt(likely)} of those inferred from co-located generation or a trade source"
                   f" rather than stated outright, marked likely)") if likely else ""
     pipe = [p for p in plist if p["status"] in PIPELINE]
-    unconf_txt = f" {fmt(unconf)} {"is" if unconf == 1 else "are"} not yet confirmed." if unconf else ""
+    unconf_verb = "is" if unconf == 1 else "are"
+    unconf_txt = f" {fmt(unconf)} {unconf_verb} not yet confirmed." if unconf else ""
     links = " and ".join(f'<a href="{esc(r["url"])}" target="_blank" rel="noopener">{esc(r["label"])}</a>' for r in a["sources"])
     return f"""
   <h2 id="ercot">How this map compares with the ERCOT large load queue</h2>
