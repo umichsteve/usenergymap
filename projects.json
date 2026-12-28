@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "last_updated": "2026-11-29",
+  "last_updated": "2026-12-28",
   "notes": "Coordinates approximate to city/county centroid where exact site is not publicly disclosed. Capacity in MW (power). For BESS, capacity_mwh is duration when known. Status: operating | under_construction | planned | announced. | BESS entries with id prefix 'eia-' are auto-ingested monthly from EIA-860M; others are hand-curated.",
   "projects": [
     {
@@ -10469,7 +10469,7 @@
       "id": "eia-62695",
       "type": "bess",
       "name": "CED Northampton Solar LLC Hybrid",
-      "operator": "RWE Americas, LLC",
+      "operator": "RWE Clean Energy DCE Operations, LLC",
       "city": "Hampshire",
       "state": "MA",
       "county_name": "Hampshire County",
@@ -14328,7 +14328,7 @@
       "id": "eia-65154",
       "type": "bess",
       "name": "UMass PV Lot 22",
-      "operator": "RWE Americas, LLC",
+      "operator": "RWE Clean Energy DCE Operations, LLC",
       "city": "Hampshire",
       "state": "MA",
       "county_name": "Hampshire County",
@@ -15787,6 +15787,22 @@
       "year_online": 2025
     },
     {
+      "id": "eia-65869",
+      "type": "bess",
+      "name": "White Tail",
+      "operator": "Florida Power & Light Co",
+      "city": "Martin",
+      "state": "FL",
+      "county_name": "Martin County",
+      "county_fips": "12085",
+      "lat": 27.0779,
+      "lng": -80.3792,
+      "capacity_mw": 74,
+      "status": "operating",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "year_online": 2025
+    },
+    {
       "id": "eia-65876",
       "type": "bess",
       "name": "Desna",
@@ -15802,6 +15818,22 @@
       "source": "https://www.eia.gov/electricity/data/eia860m/",
       "capacity_mwh": 400,
       "year_online": 2026
+    },
+    {
+      "id": "eia-65883",
+      "type": "bess",
+      "name": "North Orange",
+      "operator": "Florida Power & Light Co",
+      "city": "St Lucie",
+      "state": "FL",
+      "county_name": "St. Lucie County",
+      "county_fips": "12111",
+      "lat": 27.5142,
+      "lng": -80.5707,
+      "capacity_mw": 74,
+      "status": "operating",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "year_online": 2025
     },
     {
       "id": "eia-65886",
@@ -15853,6 +15885,70 @@
       "source": "https://www.eia.gov/electricity/data/eia860m/",
       "capacity_mwh": 1200,
       "year_online": 2026
+    },
+    {
+      "id": "eia-65908",
+      "type": "bess",
+      "name": "Norton Creek",
+      "operator": "Florida Power & Light Co",
+      "city": "Madison",
+      "state": "FL",
+      "county_name": "Madison County",
+      "county_fips": "12079",
+      "lat": 30.39,
+      "lng": -83.344,
+      "capacity_mw": 74,
+      "status": "operating",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "year_online": 2025
+    },
+    {
+      "id": "eia-65917",
+      "type": "bess",
+      "name": "Thomas Creek",
+      "operator": "Florida Power & Light Co",
+      "city": "Nassau",
+      "state": "FL",
+      "county_name": "Nassau County",
+      "county_fips": "12089",
+      "lat": 30.52,
+      "lng": -81.8868,
+      "capacity_mw": 74,
+      "status": "operating",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "year_online": 2025
+    },
+    {
+      "id": "eia-65919",
+      "type": "bess",
+      "name": "Fawn",
+      "operator": "Florida Power & Light Co",
+      "city": "Martin",
+      "state": "FL",
+      "county_name": "Martin County",
+      "county_fips": "12085",
+      "lat": 27.0548,
+      "lng": -80.3796,
+      "capacity_mw": 74,
+      "status": "operating",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "year_online": 2025
+    },
+    {
+      "id": "eia-65924",
+      "type": "bess",
+      "name": "Nature Trail",
+      "operator": "Florida Power & Light Co",
+      "city": "Baker",
+      "state": "FL",
+      "county_name": "Baker County",
+      "county_fips": "12003",
+      "lat": 30.2723,
+      "lng": -82.1568,
+      "capacity_mw": 74,
+      "status": "operating",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "year_online": 2025
     },
     {
       "id": "eia-65927",
@@ -16788,6 +16884,23 @@
       "source": "https://www.eia.gov/electricity/data/eia860m/",
       "capacity_mwh": 260,
       "year_online": 2023
+    },
+    {
+      "id": "eia-66390",
+      "type": "bess",
+      "name": "MRG Goody Solar Project Hybrid",
+      "operator": "Nexus Renewable Power, LLC",
+      "city": "Lamar",
+      "state": "TX",
+      "county_name": "Lamar County",
+      "county_fips": "48277",
+      "lat": 33.6392,
+      "lng": -95.6291,
+      "capacity_mw": 50,
+      "status": "operating",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "capacity_mwh": 232,
+      "year_online": 2026
     },
     {
       "id": "eia-66394",
@@ -18949,6 +19062,23 @@
       "year_online": 2024
     },
     {
+      "id": "eia-67283",
+      "type": "bess",
+      "name": "Six Flags Magic Mountain",
+      "operator": "Magic Mountain Parkway Solar Project 2023, LLC",
+      "city": "Los Angeles",
+      "state": "CA",
+      "county_name": "Los Angeles County",
+      "county_fips": "06037",
+      "lat": 34.4282,
+      "lng": -118.5993,
+      "capacity_mw": 2,
+      "status": "operating",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "capacity_mwh": 8,
+      "year_online": 2026
+    },
+    {
       "id": "eia-67284",
       "type": "bess",
       "name": "Ganado Solar",
@@ -19576,6 +19706,39 @@
       "source": "https://www.eia.gov/electricity/data/eia860m/",
       "capacity_mwh": 400,
       "year_online": 2026
+    },
+    {
+      "id": "eia-67666",
+      "type": "bess",
+      "name": "Sundance (CO)",
+      "operator": "Cypress Creek Renewables",
+      "city": "Elbert",
+      "state": "CO",
+      "county_name": "Elbert County",
+      "county_fips": "08039",
+      "lat": 39.4148,
+      "lng": -104.4481,
+      "capacity_mw": 50,
+      "status": "operating",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "capacity_mwh": 200,
+      "year_online": 2026
+    },
+    {
+      "id": "eia-67672",
+      "type": "bess",
+      "name": "Cedar Trail",
+      "operator": "Florida Power & Light Co",
+      "city": "Baker",
+      "state": "FL",
+      "county_name": "Baker County",
+      "county_fips": "12003",
+      "lat": 30.3391,
+      "lng": -82.1929,
+      "capacity_mw": 74,
+      "status": "operating",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "year_online": 2025
     },
     {
       "id": "eia-67680",
@@ -20377,6 +20540,23 @@
       "year_online": 2025
     },
     {
+      "id": "eia-68018",
+      "type": "bess",
+      "name": "Merced BESS",
+      "operator": "ZGlobal Inc",
+      "city": "Merced",
+      "state": "CA",
+      "county_name": "Merced County",
+      "county_fips": "06047",
+      "lat": 36.9894,
+      "lng": -120.8775,
+      "capacity_mw": 3,
+      "status": "operating",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "capacity_mwh": 12,
+      "year_online": 2026
+    },
+    {
       "id": "eia-68055",
       "type": "bess",
       "name": "Prospect Power BESS",
@@ -20562,6 +20742,23 @@
       "source": "https://www.eia.gov/electricity/data/eia860m/",
       "capacity_mwh": 1200,
       "year_online": 2025
+    },
+    {
+      "id": "eia-68323",
+      "type": "bess",
+      "name": "Atlas VIII",
+      "operator": "Atlas VIII LLC",
+      "city": "La Paz",
+      "state": "AZ",
+      "county_name": "La Paz County",
+      "county_fips": "04012",
+      "lat": 33.5829,
+      "lng": -113.5769,
+      "capacity_mw": 382,
+      "status": "under_construction",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "year_online": 2027,
+      "capacity_mwh": 842
     },
     {
       "id": "eia-68324",
@@ -21497,6 +21694,70 @@
       "source": "https://www.eia.gov/electricity/data/eia860m/",
       "capacity_mwh": 5,
       "year_online": 2024
+    },
+    {
+      "id": "eia-68818",
+      "type": "bess",
+      "name": "Sand Pine",
+      "operator": "Florida Power & Light Co",
+      "city": "Calhoun",
+      "state": "FL",
+      "county_name": "Calhoun County",
+      "county_fips": "12013",
+      "lat": 30.4476,
+      "lng": -85.2637,
+      "capacity_mw": 74,
+      "status": "operating",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "year_online": 2025
+    },
+    {
+      "id": "eia-68819",
+      "type": "bess",
+      "name": "Sea Grape",
+      "operator": "Florida Power & Light Co",
+      "city": "St Lucie",
+      "state": "FL",
+      "county_name": "St. Lucie County",
+      "county_fips": "12111",
+      "lat": 27.4524,
+      "lng": -80.564,
+      "capacity_mw": 74,
+      "status": "operating",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "year_online": 2025
+    },
+    {
+      "id": "eia-68820",
+      "type": "bess",
+      "name": "Big Brook",
+      "operator": "Florida Power & Light Co",
+      "city": "Calhoun",
+      "state": "FL",
+      "county_name": "Calhoun County",
+      "county_fips": "12013",
+      "lat": 30.4434,
+      "lng": -85.2618,
+      "capacity_mw": 74,
+      "status": "operating",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "year_online": 2025
+    },
+    {
+      "id": "eia-68821",
+      "type": "bess",
+      "name": "Clover FL",
+      "operator": "Florida Power & Light Co",
+      "city": "St Lucie",
+      "state": "FL",
+      "county_name": "St. Lucie County",
+      "county_fips": "12111",
+      "lat": 27.472,
+      "lng": -80.519,
+      "capacity_mw": 74,
+      "status": "operating",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "year_online": 2025
     },
     {
       "id": "eia-68842",
@@ -23522,6 +23783,23 @@
       "year_online": 2022
     },
     {
+      "id": "eia-69552",
+      "type": "bess",
+      "name": "Danville VA BESS 2",
+      "operator": "Danville VA BESS 2 LLC",
+      "city": "Pittsylvania",
+      "state": "VA",
+      "county_name": "Pittsylvania County",
+      "county_fips": "51143",
+      "lat": 36.6052,
+      "lng": -79.4358,
+      "capacity_mw": 11,
+      "status": "operating",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "capacity_mwh": 55,
+      "year_online": 2026
+    },
+    {
       "id": "eia-69568",
       "type": "bess",
       "name": "NL MA - Division",
@@ -23556,6 +23834,23 @@
       "year_online": 2025
     },
     {
+      "id": "eia-69592",
+      "type": "bess",
+      "name": "NL NY- Pulaski",
+      "operator": "Standard Solar",
+      "city": "Orange",
+      "state": "NY",
+      "county_name": "Orange County",
+      "county_fips": "36071",
+      "lat": 41.3343,
+      "lng": -74.404,
+      "capacity_mw": 2,
+      "status": "operating",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "capacity_mwh": 10,
+      "year_online": 2026
+    },
+    {
       "id": "eia-69593",
       "type": "bess",
       "name": "MCCo BESS Generating Facility",
@@ -23587,6 +23882,23 @@
       "status": "operating",
       "source": "https://www.eia.gov/electricity/data/eia860m/",
       "capacity_mwh": 10,
+      "year_online": 2026
+    },
+    {
+      "id": "eia-69626",
+      "type": "bess",
+      "name": "FRP Miller Solar",
+      "operator": "FRP Miller Solar LLC",
+      "city": "Duval",
+      "state": "FL",
+      "county_name": "Duval County",
+      "county_fips": "12031",
+      "lat": 30.3206,
+      "lng": -81.9127,
+      "capacity_mw": 50,
+      "status": "operating",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "capacity_mwh": 200,
       "year_online": 2026
     },
     {
@@ -23760,6 +24072,23 @@
       "year_online": 2026
     },
     {
+      "id": "eia-69806",
+      "type": "bess",
+      "name": "Gaskell West Storage 1, LLC",
+      "operator": "Matrix Renewables",
+      "city": "Kern",
+      "state": "CA",
+      "county_name": "Kern County",
+      "county_fips": "06029",
+      "lat": 34.8335,
+      "lng": -118.5469,
+      "capacity_mw": 22,
+      "status": "operating",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "capacity_mwh": 86,
+      "year_online": 2026
+    },
+    {
       "id": "eia-69858",
       "type": "bess",
       "name": "Pastoria Power Bank",
@@ -23896,6 +24225,23 @@
       "year_online": 2026
     },
     {
+      "id": "eia-70232",
+      "type": "bess",
+      "name": "Evergreen Energy Center, LLC",
+      "operator": "East Point Energy, LLC",
+      "city": "Loudoun",
+      "state": "VA",
+      "county_name": "Loudoun County",
+      "county_fips": "51107",
+      "lat": 39.0449,
+      "lng": -77.5819,
+      "capacity_mw": 20,
+      "status": "operating",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "capacity_mwh": 40,
+      "year_online": 2026
+    },
+    {
       "id": "eia-70307",
       "type": "bess",
       "name": "Milk Street Solar, LLC",
@@ -23997,6 +24343,70 @@
       "year_online": 2025
     },
     {
+      "id": "eia-70550",
+      "type": "bess",
+      "name": "Meadow Creek VA BESS 1",
+      "operator": "Meadow Creek VA BESS 1 LLC",
+      "city": "Craig",
+      "state": "VA",
+      "county_name": "Craig County",
+      "county_fips": "51045",
+      "lat": 37.4897,
+      "lng": -80.1189,
+      "capacity_mw": 4,
+      "status": "operating",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "year_online": 2026
+    },
+    {
+      "id": "eia-70551",
+      "type": "bess",
+      "name": "Piney River VA BESS 1",
+      "operator": "Piney River VA BESS 1 LLC",
+      "city": "Nelson",
+      "state": "VA",
+      "county_name": "Nelson County",
+      "county_fips": "51125",
+      "lat": 37.7187,
+      "lng": -79.0054,
+      "capacity_mw": 4,
+      "status": "operating",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "year_online": 2026
+    },
+    {
+      "id": "eia-70552",
+      "type": "bess",
+      "name": "Colleen VA BESS 1",
+      "operator": "Colleen VA BESS 1 LLC",
+      "city": "Nelson",
+      "state": "VA",
+      "county_name": "Nelson County",
+      "county_fips": "51125",
+      "lat": 37.7103,
+      "lng": -78.9463,
+      "capacity_mw": 4,
+      "status": "operating",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "year_online": 2026
+    },
+    {
+      "id": "eia-70553",
+      "type": "bess",
+      "name": "Salem VA BESS 1",
+      "operator": "Salem VA BESS 1 LLC",
+      "city": "Salem City",
+      "state": "VA",
+      "county_name": "Salem city",
+      "county_fips": "51775",
+      "lat": 37.2892,
+      "lng": -80.03,
+      "capacity_mw": 4,
+      "status": "operating",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "year_online": 2026
+    },
+    {
       "id": "eia-70910",
       "type": "bess",
       "name": "Willard ZPB 414",
@@ -24011,6 +24421,54 @@
       "status": "operating",
       "source": "https://www.eia.gov/electricity/data/eia860m/",
       "year_online": 2025
+    },
+    {
+      "id": "eia-70993",
+      "type": "bess",
+      "name": "BWC Whitin Reservoir, LLC",
+      "operator": "BlueWave Energy",
+      "city": "Worcester",
+      "state": "MA",
+      "county_name": "Worcester County",
+      "county_fips": "25027",
+      "lat": 42.083,
+      "lng": -71.7713,
+      "capacity_mw": 2,
+      "status": "operating",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "year_online": 2025
+    },
+    {
+      "id": "eia-70994",
+      "type": "bess",
+      "name": "BWC Dumplin Brook, LLC",
+      "operator": "BlueWave Energy",
+      "city": "Hampden",
+      "state": "MA",
+      "county_name": "Hampden County",
+      "county_fips": "25013",
+      "lat": 42.1799,
+      "lng": -72.3411,
+      "capacity_mw": 5,
+      "status": "operating",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "year_online": 2023
+    },
+    {
+      "id": "eia-70996",
+      "type": "bess",
+      "name": "BWC Greene Brook, LLC",
+      "operator": "BlueWave Energy",
+      "city": "Bristol",
+      "state": "MA",
+      "county_name": "Bristol County",
+      "county_fips": "25005",
+      "lat": 41.8572,
+      "lng": -71.1481,
+      "capacity_mw": 2,
+      "status": "operating",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "year_online": 2024
     },
     {
       "id": "eia-1047",
@@ -24157,6 +24615,22 @@
       "year_online": 2027
     },
     {
+      "id": "eia-57762",
+      "type": "bess",
+      "name": "Cimarron Wind Energy LLC",
+      "operator": "Cimarron Wind Energy LLC",
+      "city": "Gray",
+      "state": "KS",
+      "county_name": "Gray County",
+      "county_fips": "20069",
+      "lat": 37.8739,
+      "lng": -100.2803,
+      "capacity_mw": 166,
+      "status": "planned",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "year_online": 2027
+    },
+    {
       "id": "eia-58639",
       "type": "bess",
       "name": "KRS I Anahola Solar Hybrid",
@@ -24234,7 +24708,7 @@
       "capacity_mw": 200,
       "status": "under_construction",
       "source": "https://www.eia.gov/electricity/data/eia860m/",
-      "year_online": 2027
+      "year_online": 2026
     },
     {
       "id": "eia-62184",
@@ -25002,7 +25476,7 @@
       "capacity_mw": 55,
       "status": "under_construction",
       "source": "https://www.eia.gov/electricity/data/eia860m/",
-      "year_online": 2026
+      "year_online": 2027
     },
     {
       "id": "eia-66363",
@@ -25019,22 +25493,6 @@
       "status": "planned",
       "source": "https://www.eia.gov/electricity/data/eia860m/",
       "year_online": 2028
-    },
-    {
-      "id": "eia-66390",
-      "type": "bess",
-      "name": "MRG Goody Solar Project Hybrid",
-      "operator": "Nexus Renewable Power, LLC",
-      "city": "Lamar",
-      "state": "TX",
-      "county_name": "Lamar County",
-      "county_fips": "48277",
-      "lat": 33.6392,
-      "lng": -95.6291,
-      "capacity_mw": 50,
-      "status": "under_construction",
-      "source": "https://www.eia.gov/electricity/data/eia860m/",
-      "year_online": 2026
     },
     {
       "id": "eia-66391",
@@ -25098,7 +25556,7 @@
       "capacity_mw": 10,
       "status": "under_construction",
       "source": "https://www.eia.gov/electricity/data/eia860m/",
-      "year_online": 2026
+      "year_online": 2027
     },
     {
       "id": "eia-66411",
@@ -25258,7 +25716,7 @@
       "capacity_mw": 70,
       "status": "planned",
       "source": "https://www.eia.gov/electricity/data/eia860m/",
-      "year_online": 2026
+      "year_online": 2029
     },
     {
       "id": "eia-66805",
@@ -25319,8 +25777,8 @@
       "county_fips": "48151",
       "lat": 32.6281,
       "lng": -100.236,
-      "capacity_mw": 180,
-      "status": "planned",
+      "capacity_mw": 240,
+      "status": "under_construction",
       "source": "https://www.eia.gov/electricity/data/eia860m/",
       "year_online": 2027
     },
@@ -25482,7 +25940,7 @@
       "capacity_mw": 5,
       "status": "under_construction",
       "source": "https://www.eia.gov/electricity/data/eia860m/",
-      "year_online": 2026
+      "year_online": 2027
     },
     {
       "id": "eia-67341",
@@ -25530,7 +25988,7 @@
       "capacity_mw": 25,
       "status": "under_construction",
       "source": "https://www.eia.gov/electricity/data/eia860m/",
-      "year_online": 2027
+      "year_online": 2026
     },
     {
       "id": "eia-67552",
@@ -25661,22 +26119,6 @@
       "year_online": 2027
     },
     {
-      "id": "eia-67666",
-      "type": "bess",
-      "name": "Sundance (CO)",
-      "operator": "Cypress Creek Renewables",
-      "city": "Elbert",
-      "state": "CO",
-      "county_name": "Elbert County",
-      "county_fips": "08039",
-      "lat": 39.4148,
-      "lng": -104.4481,
-      "capacity_mw": 50,
-      "status": "under_construction",
-      "source": "https://www.eia.gov/electricity/data/eia860m/",
-      "year_online": 2026
-    },
-    {
       "id": "eia-67667",
       "type": "bess",
       "name": "Third Coast BESS, LLC",
@@ -25690,7 +26132,7 @@
       "capacity_mw": 100,
       "status": "planned",
       "source": "https://www.eia.gov/electricity/data/eia860m/",
-      "year_online": 2027
+      "year_online": 2028
     },
     {
       "id": "eia-67669",
@@ -26013,22 +26455,6 @@
       "year_online": 2027
     },
     {
-      "id": "eia-67884",
-      "type": "bess",
-      "name": "Two Oaks Solar and Storage LLC",
-      "operator": "Two Oaks Solar and Storage",
-      "city": "Louisa",
-      "state": "VA",
-      "county_name": "Louisa County",
-      "county_fips": "51109",
-      "lat": 38.0131,
-      "lng": -77.9312,
-      "capacity_mw": 50,
-      "status": "planned",
-      "source": "https://www.eia.gov/electricity/data/eia860m/",
-      "year_online": 2027
-    },
-    {
       "id": "eia-67896",
       "type": "bess",
       "name": "Holstein 2 Battery Storage",
@@ -26154,7 +26580,7 @@
       "capacity_mw": 150,
       "status": "under_construction",
       "source": "https://www.eia.gov/electricity/data/eia860m/",
-      "year_online": 2026
+      "year_online": 2027
     },
     {
       "id": "eia-67982",
@@ -26233,22 +26659,6 @@
       "status": "planned",
       "source": "https://www.eia.gov/electricity/data/eia860m/",
       "year_online": 2028
-    },
-    {
-      "id": "eia-68018",
-      "type": "bess",
-      "name": "Merced BESS",
-      "operator": "ZGlobal Inc",
-      "city": "Merced",
-      "state": "CA",
-      "county_name": "Merced County",
-      "county_fips": "06047",
-      "lat": 36.9894,
-      "lng": -120.8775,
-      "capacity_mw": 3,
-      "status": "under_construction",
-      "source": "https://www.eia.gov/electricity/data/eia860m/",
-      "year_online": 2026
     },
     {
       "id": "eia-68019",
@@ -26376,7 +26786,7 @@
       "capacity_mw": 40,
       "status": "planned",
       "source": "https://www.eia.gov/electricity/data/eia860m/",
-      "year_online": 2027
+      "year_online": 2028
     },
     {
       "id": "eia-68036",
@@ -26630,7 +27040,7 @@
       "lat": 41.732,
       "lng": -70.875,
       "capacity_mw": 3,
-      "status": "planned",
+      "status": "under_construction",
       "source": "https://www.eia.gov/electricity/data/eia860m/",
       "year_online": 2027
     },
@@ -26873,22 +27283,6 @@
       "status": "under_construction",
       "source": "https://www.eia.gov/electricity/data/eia860m/",
       "year_online": 2027
-    },
-    {
-      "id": "eia-68323",
-      "type": "bess",
-      "name": "Atlas VIII",
-      "operator": "Atlas VIII LLC",
-      "city": "La Paz",
-      "state": "AZ",
-      "county_name": "La Paz County",
-      "county_fips": "04012",
-      "lat": 33.5829,
-      "lng": -113.5769,
-      "capacity_mw": 382,
-      "status": "under_construction",
-      "source": "https://www.eia.gov/electricity/data/eia860m/",
-      "year_online": 2026
     },
     {
       "id": "eia-68328",
@@ -27302,7 +27696,7 @@
       "lat": 32.7335,
       "lng": -111.5691,
       "capacity_mw": 100,
-      "status": "planned",
+      "status": "under_construction",
       "source": "https://www.eia.gov/electricity/data/eia860m/",
       "year_online": 2026
     },
@@ -27320,7 +27714,7 @@
       "capacity_mw": 300,
       "status": "under_construction",
       "source": "https://www.eia.gov/electricity/data/eia860m/",
-      "year_online": 2026
+      "year_online": 2027
     },
     {
       "id": "eia-68485",
@@ -27864,7 +28258,7 @@
       "capacity_mw": 172,
       "status": "under_construction",
       "source": "https://www.eia.gov/electricity/data/eia860m/",
-      "year_online": 2026
+      "year_online": 2027
     },
     {
       "id": "eia-68953",
@@ -27944,7 +28338,7 @@
       "capacity_mw": 100,
       "status": "under_construction",
       "source": "https://www.eia.gov/electricity/data/eia860m/",
-      "year_online": 2026
+      "year_online": 2027
     },
     {
       "id": "eia-69056",
@@ -28136,7 +28530,7 @@
       "capacity_mw": 121,
       "status": "under_construction",
       "source": "https://www.eia.gov/electricity/data/eia860m/",
-      "year_online": 2026
+      "year_online": 2027
     },
     {
       "id": "eia-69189",
@@ -28299,22 +28693,6 @@
       "year_online": 2026
     },
     {
-      "id": "eia-69340",
-      "type": "bess",
-      "name": "Regis Medina",
-      "operator": "Regis Medina LLC",
-      "city": "Bandera",
-      "state": "TX",
-      "county_name": "Bandera County",
-      "county_fips": "48019",
-      "lat": 29.8079,
-      "lng": -99.2547,
-      "capacity_mw": 10,
-      "status": "under_construction",
-      "source": "https://www.eia.gov/electricity/data/eia860m/",
-      "year_online": 2026
-    },
-    {
       "id": "eia-69351",
       "type": "bess",
       "name": "Honeycomb Solar and Storage",
@@ -28328,7 +28706,7 @@
       "capacity_mw": 76,
       "status": "under_construction",
       "source": "https://www.eia.gov/electricity/data/eia860m/",
-      "year_online": 2026
+      "year_online": 2027
     },
     {
       "id": "eia-69356",
@@ -28571,22 +28949,6 @@
       "year_online": 2026
     },
     {
-      "id": "eia-69592",
-      "type": "bess",
-      "name": "NL NY- Pulaski",
-      "operator": "Standard Solar",
-      "city": "Orange",
-      "state": "NY",
-      "county_name": "Orange County",
-      "county_fips": "36071",
-      "lat": 41.3343,
-      "lng": -74.404,
-      "capacity_mw": 2,
-      "status": "under_construction",
-      "source": "https://www.eia.gov/electricity/data/eia860m/",
-      "year_online": 2026
-    },
-    {
       "id": "eia-69602",
       "type": "bess",
       "name": "Essex VT BESS 1",
@@ -28600,7 +28962,7 @@
       "capacity_mw": 16,
       "status": "under_construction",
       "source": "https://www.eia.gov/electricity/data/eia860m/",
-      "year_online": 2026
+      "year_online": 2027
     },
     {
       "id": "eia-69603",
@@ -28616,23 +28978,7 @@
       "capacity_mw": 5,
       "status": "under_construction",
       "source": "https://www.eia.gov/electricity/data/eia860m/",
-      "year_online": 2026
-    },
-    {
-      "id": "eia-69626",
-      "type": "bess",
-      "name": "FRP Miller Solar",
-      "operator": "FRP Miller Solar LLC",
-      "city": "Duval",
-      "state": "FL",
-      "county_name": "Duval County",
-      "county_fips": "12031",
-      "lat": 30.3206,
-      "lng": -81.9127,
-      "capacity_mw": 50,
-      "status": "under_construction",
-      "source": "https://www.eia.gov/electricity/data/eia860m/",
-      "year_online": 2026
+      "year_online": 2027
     },
     {
       "id": "eia-69637",
@@ -28984,7 +29330,7 @@
       "capacity_mw": 275,
       "status": "under_construction",
       "source": "https://www.eia.gov/electricity/data/eia860m/",
-      "year_online": 2026
+      "year_online": 2027
     },
     {
       "id": "eia-69779",
@@ -29017,22 +29363,6 @@
       "status": "planned",
       "source": "https://www.eia.gov/electricity/data/eia860m/",
       "year_online": 2030
-    },
-    {
-      "id": "eia-69806",
-      "type": "bess",
-      "name": "Gaskell West Storage 1, LLC",
-      "operator": "Matrix Renewables",
-      "city": "Kern",
-      "state": "CA",
-      "county_name": "Kern County",
-      "county_fips": "06029",
-      "lat": 34.8335,
-      "lng": -118.5469,
-      "capacity_mw": 22,
-      "status": "under_construction",
-      "source": "https://www.eia.gov/electricity/data/eia860m/",
-      "year_online": 2026
     },
     {
       "id": "eia-69809",
@@ -29096,7 +29426,7 @@
       "capacity_mw": 10,
       "status": "under_construction",
       "source": "https://www.eia.gov/electricity/data/eia860m/",
-      "year_online": 2026
+      "year_online": 2027
     },
     {
       "id": "eia-69865",
@@ -29112,7 +29442,7 @@
       "capacity_mw": 10,
       "status": "under_construction",
       "source": "https://www.eia.gov/electricity/data/eia860m/",
-      "year_online": 2026
+      "year_online": 2027
     },
     {
       "id": "eia-69866",
@@ -29128,7 +29458,7 @@
       "capacity_mw": 10,
       "status": "under_construction",
       "source": "https://www.eia.gov/electricity/data/eia860m/",
-      "year_online": 2026
+      "year_online": 2027
     },
     {
       "id": "eia-69870",
@@ -29160,7 +29490,7 @@
       "capacity_mw": 4,
       "status": "under_construction",
       "source": "https://www.eia.gov/electricity/data/eia860m/",
-      "year_online": 2026
+      "year_online": 2027
     },
     {
       "id": "eia-69872",
@@ -29192,7 +29522,7 @@
       "capacity_mw": 140,
       "status": "under_construction",
       "source": "https://www.eia.gov/electricity/data/eia860m/",
-      "year_online": 2026
+      "year_online": 2027
     },
     {
       "id": "eia-69902",
@@ -29288,7 +29618,7 @@
       "capacity_mw": 70,
       "status": "under_construction",
       "source": "https://www.eia.gov/electricity/data/eia860m/",
-      "year_online": 2026
+      "year_online": 2027
     },
     {
       "id": "eia-69948",
@@ -29704,7 +30034,7 @@
       "capacity_mw": 250,
       "status": "under_construction",
       "source": "https://www.eia.gov/electricity/data/eia860m/",
-      "year_online": 2026
+      "year_online": 2027
     },
     {
       "id": "eia-70138",
@@ -29899,22 +30229,6 @@
       "year_online": 2026
     },
     {
-      "id": "eia-70232",
-      "type": "bess",
-      "name": "Evergreen Energy Center, LLC",
-      "operator": "East Point Energy, LLC",
-      "city": "Loudoun",
-      "state": "VA",
-      "county_name": "Loudoun County",
-      "county_fips": "51107",
-      "lat": 39.0449,
-      "lng": -77.5819,
-      "capacity_mw": 20,
-      "status": "under_construction",
-      "source": "https://www.eia.gov/electricity/data/eia860m/",
-      "year_online": 2026
-    },
-    {
       "id": "eia-70233",
       "type": "bess",
       "name": "Railroad Energy Center, LLC",
@@ -30006,9 +30320,9 @@
       "lat": 38.3471,
       "lng": -121.1209,
       "capacity_mw": 160,
-      "status": "planned",
+      "status": "under_construction",
       "source": "https://www.eia.gov/electricity/data/eia860m/",
-      "year_online": 2027
+      "year_online": 2028
     },
     {
       "id": "eia-70311",
@@ -30248,7 +30562,7 @@
       "capacity_mw": 5,
       "status": "under_construction",
       "source": "https://www.eia.gov/electricity/data/eia860m/",
-      "year_online": 2026
+      "year_online": 2027
     },
     {
       "id": "eia-70387",
@@ -30264,7 +30578,7 @@
       "capacity_mw": 5,
       "status": "under_construction",
       "source": "https://www.eia.gov/electricity/data/eia860m/",
-      "year_online": 2026
+      "year_online": 2027
     },
     {
       "id": "eia-70395",
@@ -30550,7 +30864,7 @@
       "lat": 37.1635,
       "lng": -93.2232,
       "capacity_mw": 5,
-      "status": "planned",
+      "status": "under_construction",
       "source": "https://www.eia.gov/electricity/data/eia860m/",
       "year_online": 2027
     },
@@ -30651,70 +30965,6 @@
       "year_online": 2027
     },
     {
-      "id": "eia-70550",
-      "type": "bess",
-      "name": "Meadow Creek VA BESS 1",
-      "operator": "Meadow Creek VA BESS 1 LLC",
-      "city": "Craig",
-      "state": "VA",
-      "county_name": "Craig County",
-      "county_fips": "51045",
-      "lat": 37.4897,
-      "lng": -80.1189,
-      "capacity_mw": 4,
-      "status": "under_construction",
-      "source": "https://www.eia.gov/electricity/data/eia860m/",
-      "year_online": 2026
-    },
-    {
-      "id": "eia-70551",
-      "type": "bess",
-      "name": "Piney River VA BESS 1",
-      "operator": "Piney River VA BESS 1 LLC",
-      "city": "Nelson",
-      "state": "VA",
-      "county_name": "Nelson County",
-      "county_fips": "51125",
-      "lat": 37.7187,
-      "lng": -79.0054,
-      "capacity_mw": 4,
-      "status": "under_construction",
-      "source": "https://www.eia.gov/electricity/data/eia860m/",
-      "year_online": 2026
-    },
-    {
-      "id": "eia-70552",
-      "type": "bess",
-      "name": "Colleen VA BESS 1",
-      "operator": "Colleen VA BESS 1 LLC",
-      "city": "Nelson",
-      "state": "VA",
-      "county_name": "Nelson County",
-      "county_fips": "51125",
-      "lat": 37.7103,
-      "lng": -78.9463,
-      "capacity_mw": 4,
-      "status": "under_construction",
-      "source": "https://www.eia.gov/electricity/data/eia860m/",
-      "year_online": 2026
-    },
-    {
-      "id": "eia-70553",
-      "type": "bess",
-      "name": "Salem VA BESS 1",
-      "operator": "Salem VA BESS 1 LLC",
-      "city": "Salem City",
-      "state": "VA",
-      "county_name": "Salem city",
-      "county_fips": "51775",
-      "lat": 37.2892,
-      "lng": -80.03,
-      "capacity_mw": 4,
-      "status": "under_construction",
-      "source": "https://www.eia.gov/electricity/data/eia860m/",
-      "year_online": 2026
-    },
-    {
       "id": "eia-70559",
       "type": "bess",
       "name": "Mammoth",
@@ -30792,7 +31042,7 @@
       "capacity_mw": 1,
       "status": "under_construction",
       "source": "https://www.eia.gov/electricity/data/eia860m/",
-      "year_online": 2026
+      "year_online": 2027
     },
     {
       "id": "eia-70905",
@@ -30857,9 +31107,345 @@
       "status": "planned",
       "source": "https://www.eia.gov/electricity/data/eia860m/",
       "year_online": 2028
+    },
+    {
+      "id": "eia-70925",
+      "type": "bess",
+      "name": "Circle City Energy Storage",
+      "operator": "Circle City Energy Storage LLC",
+      "city": "Riverside",
+      "state": "CA",
+      "county_name": "Riverside County",
+      "county_fips": "06065",
+      "lat": 33.8902,
+      "lng": -117.5697,
+      "capacity_mw": 85,
+      "status": "under_construction",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "year_online": 2027
+    },
+    {
+      "id": "eia-70956",
+      "type": "bess",
+      "name": "Desert Pine Solar, LLC",
+      "operator": "Lightsource Renewable Energy Asset Management, LLC",
+      "city": "El Paso",
+      "state": "TX",
+      "county_name": "El Paso County",
+      "county_fips": "48141",
+      "lat": 31.5213,
+      "lng": -106.083,
+      "capacity_mw": 150,
+      "status": "planned",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "year_online": 2027
+    },
+    {
+      "id": "eia-70967",
+      "type": "bess",
+      "name": "Panama Energy Center",
+      "operator": "Panama Energy Center, LLC",
+      "city": "Lancaster",
+      "state": "NE",
+      "county_name": "Lancaster County",
+      "county_fips": "31109",
+      "lat": 40.5519,
+      "lng": -96.7486,
+      "capacity_mw": 80,
+      "status": "under_construction",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "year_online": 2026
+    },
+    {
+      "id": "eia-70989",
+      "type": "bess",
+      "name": "Lunenburg BESS",
+      "operator": "Aligned Solar Partners 6 LP",
+      "city": "Worcester",
+      "state": "MA",
+      "county_name": "Worcester County",
+      "county_fips": "25027",
+      "lat": 42.5418,
+      "lng": -71.6792,
+      "capacity_mw": 5,
+      "status": "under_construction",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "year_online": 2026
+    },
+    {
+      "id": "eia-71007",
+      "type": "bess",
+      "name": "CF BESS Seven",
+      "operator": "CF BESS Seven LLC",
+      "city": "Hidalgo",
+      "state": "TX",
+      "county_name": "Hidalgo County",
+      "county_fips": "48215",
+      "lat": 26.2302,
+      "lng": -97.8786,
+      "capacity_mw": 10,
+      "status": "planned",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "year_online": 2027
+    },
+    {
+      "id": "eia-71008",
+      "type": "bess",
+      "name": "CF BESS Two",
+      "operator": "CF BESS Two, LLC",
+      "city": "Williamson",
+      "state": "TX",
+      "county_name": "Williamson County",
+      "county_fips": "48491",
+      "lat": 30.7977,
+      "lng": -97.5626,
+      "capacity_mw": 10,
+      "status": "planned",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "year_online": 2027
+    },
+    {
+      "id": "eia-71009",
+      "type": "bess",
+      "name": "Grand River Energy Storage",
+      "operator": "Grand River Energy Storage LLC",
+      "city": "Mayes",
+      "state": "OK",
+      "county_name": "Mayes County",
+      "county_fips": "40097",
+      "lat": 36.1914,
+      "lng": -95.2846,
+      "capacity_mw": 200,
+      "status": "planned",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "year_online": 2028
+    },
+    {
+      "id": "eia-71010",
+      "type": "bess",
+      "name": "CF BESS Ten",
+      "operator": "CF BESS Ten LLC",
+      "city": "Hidalgo",
+      "state": "TX",
+      "county_name": "Hidalgo County",
+      "county_fips": "48215",
+      "lat": 26.2299,
+      "lng": -97.9126,
+      "capacity_mw": 10,
+      "status": "planned",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "year_online": 2027
+    },
+    {
+      "id": "eia-71012",
+      "type": "bess",
+      "name": "Star Dairy Solar and Storage",
+      "operator": "Star Dairy Solar LLC",
+      "city": "Lamar",
+      "state": "TX",
+      "county_name": "Lamar County",
+      "county_fips": "48277",
+      "lat": 33.5467,
+      "lng": -95.4707,
+      "capacity_mw": 205,
+      "status": "under_construction",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "year_online": 2027
+    },
+    {
+      "id": "eia-71013",
+      "type": "bess",
+      "name": "Bonham Solar and Storage",
+      "operator": "J & J Solar Ranch LLC",
+      "city": "Limestone",
+      "state": "TX",
+      "county_name": "Limestone County",
+      "county_fips": "48293",
+      "lat": 31.599,
+      "lng": -96.5162,
+      "capacity_mw": 104,
+      "status": "under_construction",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "year_online": 2027
+    },
+    {
+      "id": "eia-71019",
+      "type": "bess",
+      "name": "Heartland 1",
+      "operator": "Heartland Solar 1, LLC",
+      "city": "Fresno",
+      "state": "CA",
+      "county_name": "Fresno County",
+      "county_fips": "06019",
+      "lat": 36.6334,
+      "lng": -120.4056,
+      "capacity_mw": 138,
+      "status": "under_construction",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "year_online": 2028
+    },
+    {
+      "id": "eia-71020",
+      "type": "bess",
+      "name": "Hoke Solar Project",
+      "operator": "Hoke Solar Project, LLC",
+      "city": "Gonzales",
+      "state": "TX",
+      "county_name": "Gonzales County",
+      "county_fips": "48177",
+      "lat": 29.4576,
+      "lng": -97.749,
+      "capacity_mw": 33,
+      "status": "under_construction",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "year_online": 2027
+    },
+    {
+      "id": "eia-71031",
+      "type": "bess",
+      "name": "White Pine Energy Storage",
+      "operator": "White Pine Energy Storage, LLC",
+      "city": "Taylor",
+      "state": "GA",
+      "county_name": "Taylor County",
+      "county_fips": "13269",
+      "lat": 32.5053,
+      "lng": -84.2609,
+      "capacity_mw": 100,
+      "status": "planned",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "year_online": 2027
+    },
+    {
+      "id": "eia-71032",
+      "type": "bess",
+      "name": "Saunders Crossing Energy Storage",
+      "operator": "Saunder's Crossing Energy Storage, LLC",
+      "city": "Washington",
+      "state": "GA",
+      "county_name": "Washington County",
+      "county_fips": "13303",
+      "lat": 32.9833,
+      "lng": -82.7331,
+      "capacity_mw": 150,
+      "status": "planned",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "year_online": 2027
+    },
+    {
+      "id": "eia-71033",
+      "type": "bess",
+      "name": "Decatur Energy Storage",
+      "operator": "Decatur Energy Storage",
+      "city": "Decatur",
+      "state": "GA",
+      "county_name": "Decatur County",
+      "county_fips": "13087",
+      "lat": 30.854,
+      "lng": -84.4447,
+      "capacity_mw": 200,
+      "status": "planned",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "year_online": 2027
+    },
+    {
+      "id": "eia-71035",
+      "type": "bess",
+      "name": "Dougherty Energy Storage",
+      "operator": "Dougherty Energy Storage",
+      "city": "Dougherty",
+      "state": "GA",
+      "county_name": "Dougherty County",
+      "county_fips": "13095",
+      "lat": 31.5159,
+      "lng": -84.0421,
+      "capacity_mw": 120,
+      "status": "planned",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "year_online": 2027
+    },
+    {
+      "id": "eia-71042",
+      "type": "bess",
+      "name": "McDuff Battery Storage, LLC",
+      "operator": "RWE Americas, LLC",
+      "city": "Clark",
+      "state": "IL",
+      "county_name": "Cumberland County",
+      "county_fips": "17035",
+      "lat": 39.3733,
+      "lng": -88.0135,
+      "capacity_mw": 135,
+      "status": "under_construction",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "year_online": 2028
+    },
+    {
+      "id": "eia-71047",
+      "type": "bess",
+      "name": "South Park Battery Storage, LLC",
+      "operator": "RWE Americas, LLC",
+      "city": "Park",
+      "state": "CO",
+      "county_name": "Park County",
+      "county_fips": "08093",
+      "lat": 39.0768,
+      "lng": -105.8649,
+      "capacity_mw": 200,
+      "status": "under_construction",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "year_online": 2027
+    },
+    {
+      "id": "eia-71048",
+      "type": "bess",
+      "name": "Wythe BESS, LLC",
+      "operator": "RWE Americas, LLC",
+      "city": "Wythe",
+      "state": "VA",
+      "county_name": "Wythe County",
+      "county_fips": "51197",
+      "lat": 36.8743,
+      "lng": -80.8232,
+      "capacity_mw": 52,
+      "status": "under_construction",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "year_online": 2027
+    },
+    {
+      "id": "eia-71049",
+      "type": "bess",
+      "name": "Lock Energy Center",
+      "operator": "Lock Energy Center LLC",
+      "city": "CA",
+      "state": "CA",
+      "county_name": "Fresno County",
+      "county_fips": "06019",
+      "lat": 36.1014,
+      "lng": -120.1046,
+      "capacity_mw": 216,
+      "status": "planned",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "year_online": 2030
+    },
+    {
+      "id": "eia-71066",
+      "type": "bess",
+      "name": "MOC-1 High Performance Compute Center",
+      "operator": "Valara Holdings, LLC",
+      "city": "Spartanburg",
+      "state": "SC",
+      "county_name": "Spartanburg County",
+      "county_fips": "45083",
+      "lat": 34.924,
+      "lng": -81.8477,
+      "capacity_mw": 6,
+      "status": "planned",
+      "source": "https://www.eia.gov/electricity/data/eia860m/",
+      "year_online": 2027
     }
   ],
-  "eia_source_month": "october_generator2026",
-  "eia_source_url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
-  "eia_ingested_at": "2026-11-29T18:36:05Z"
+  "eia_source_month": "november_generator2026",
+  "eia_source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+  "eia_ingested_at": "2026-12-28T18:54:27Z"
 }
