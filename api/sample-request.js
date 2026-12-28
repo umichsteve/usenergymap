@@ -45,6 +45,15 @@ function cleanSource(v) {
   return v.trim().replace(/[^A-Za-z0-9/\-_ .]/g, "").slice(0, 80);
 }
 
+// .edu, .ac.xx (ac.uk, ac.jp), .edu.xx (edu.au), and the common European patterns
+// (uni-frankfurt.de, stud.example.de, student.example.nl). Heuristic, used only for tagging.
+function isAcademicEmail(email) {
+  const domain = String(email).toLowerCase().split("@").pop() || "";
+  return /(^|\.)edu(\.[a-z]{2})?$/.test(domain)
+    || /(^|\.)ac\.[a-z]{2}$/.test(domain)
+    || /(^|\.)(uni|univ|stud|student|students)[-.]/.test(domain);
+}
+
 async function loadProjects(req) {
   try {
     return loadProjectsFromDisk();
@@ -131,7 +140,9 @@ module.exports = async (req, res) => {
 
   const body = req.body || {};
   const email = typeof body.email === "string" ? body.email.trim() : "";
-  const source = cleanSource(body.source) || "data";
+  const baseSource = cleanSource(body.source) || "data";
+  // Tag academic addresses so student and researcher demand is countable in the BCC copies.
+  const source = isAcademicEmail(email) ? `${baseSource}-edu`.slice(0, 80) : baseSource;
 
   if (typeof body.website === "string" && body.website.trim()) {
     return res.status(200).json({ ok: true }); // honeypot: look normal, do nothing
