@@ -201,7 +201,7 @@
     },
     {
       "id": "dc-stargate-dona-ana",
-      "name": "Stargate Doña Ana County (Project Jupiter)",
+      "name": "Stargate Do\u00f1a Ana County (Project Jupiter)",
       "type": "data_center",
       "capacity_mw": 2200,
       "verdict": "confirmed",
@@ -217,7 +217,7 @@
       "as_stated": {
         "status": "under construction (nearly 700 residents working onsite)",
         "capacity_mw": null,
-        "location": "Doña Ana County, NM",
+        "location": "Do\u00f1a Ana County, NM",
         "developer": "Oracle (with STACK Infrastructure as developer)",
         "in_service": null
       },
@@ -2550,7 +2550,7 @@
       "reason_detail": null,
       "source": {
         "url": "https://www.ercotqueue.com/project/24INR0442",
-        "title": "Midnight Sun Energy Storage · ercotqueue.com",
+        "title": "Midnight Sun Energy Storage \u00b7 ercotqueue.com",
         "type": "iso_rto",
         "date": "2026-12-04",
         "date_basis": "accessed"
@@ -2588,7 +2588,7 @@
       "reason_detail": null,
       "source": {
         "url": "https://www.ercotqueue.com/project/26INR0375",
-        "title": "Avalon BESS · ercotqueue.com",
+        "title": "Avalon BESS \u00b7 ercotqueue.com",
         "type": "iso_rto",
         "date": "2026-12-04",
         "date_basis": "accessed"
@@ -4093,7 +4093,7 @@
       "reason_detail": null,
       "source": {
         "url": "https://www.ercotqueue.com/project/25INR0557",
-        "title": "McCamey's Castle Battery · ercotqueue.com",
+        "title": "McCamey's Castle Battery \u00b7 ercotqueue.com",
         "type": "iso_rto",
         "date": "2026-12-04",
         "date_basis": "accessed"
@@ -6811,7 +6811,7 @@
       "reason_detail": null,
       "source": {
         "url": "https://www.ercotqueue.com/project/24INR0198",
-        "title": "Two Forks BESS · ercotqueue.com",
+        "title": "Two Forks BESS \u00b7 ercotqueue.com",
         "type": "iso_rto",
         "date": "2026-12-04",
         "date_basis": "accessed"
@@ -6849,7 +6849,7 @@
       "reason_detail": null,
       "source": {
         "url": "https://www.ercotqueue.com/project/23INR0140",
-        "title": "Seine BESS · ercotqueue.com",
+        "title": "Seine BESS \u00b7 ercotqueue.com",
         "type": "iso_rto",
         "date": "2026-12-04",
         "date_basis": "accessed"
@@ -6942,7 +6942,7 @@
       "reason_detail": null,
       "source": {
         "url": "https://www.ercotqueue.com/project/25INR0661",
-        "title": "McCrae Energy Storage · ercotqueue.com",
+        "title": "McCrae Energy Storage \u00b7 ercotqueue.com",
         "type": "iso_rto",
         "date": "2026-12-04",
         "date_basis": "accessed"
@@ -7315,7 +7315,7 @@
       "reason_detail": null,
       "source": {
         "url": "https://www.ercotqueue.com/project/25INR0375",
-        "title": "NavBoot BESS · ercotqueue.com",
+        "title": "NavBoot BESS \u00b7 ercotqueue.com",
         "type": "iso_rto",
         "date": "2026-12-04",
         "date_basis": "accessed"
@@ -7353,7 +7353,7 @@
       "reason_detail": null,
       "source": {
         "url": "https://www.ercotqueue.com/project/25INR0460",
-        "title": "Acker BESS · ercotqueue.com",
+        "title": "Acker BESS \u00b7 ercotqueue.com",
         "type": "iso_rto",
         "date": "2026-12-04",
         "date_basis": "accessed"
@@ -7391,7 +7391,7 @@
       "reason_detail": null,
       "source": {
         "url": "https://www.ercotqueue.com/project/25INR0230",
-        "title": "Great Rock BESS · ercotqueue.com",
+        "title": "Great Rock BESS \u00b7 ercotqueue.com",
         "type": "iso_rto",
         "date": "2026-12-04",
         "date_basis": "accessed"
@@ -11896,7 +11896,7 @@
       "reason_detail": null,
       "source": {
         "url": "https://www.energy-pedia.com/news/usa/%c3%b8rsted-announces-commercial-operations-of-energy-storage-system-in-fort-bend-county--tx-204873",
-        "title": "Ørsted announces commercial operations of energy storage system in Fort Bend County, TX",
+        "title": "\u00d8rsted announces commercial operations of energy storage system in Fort Bend County, TX",
         "type": "secondary_press",
         "date": "2026-08-06",
         "date_basis": "published"
@@ -11905,11 +11905,11 @@
         "status": "operating",
         "capacity_mw": 250,
         "location": "Needville, Fort Bend County, TX",
-        "developer": "Ørsted",
+        "developer": "\u00d8rsted",
         "in_service": "2026"
       },
       "quote": null,
-      "notes": "Republished Ørsted announcement (Aug 2026): 250 MW/500 MWh Old 300 in Needville, Fort Bend County, now in commercial operation; matches EIA.",
+      "notes": "Republished \u00d8rsted announcement (Aug 2026): 250 MW/500 MWh Old 300 in Needville, Fort Bend County, now in commercial operation; matches EIA.",
       "fields": {
         "source": {
           "old": "https://www.eia.gov/electricity/data/eia860m/",
@@ -12230,7 +12230,7 @@
       "reason_detail": null,
       "source": {
         "url": "https://www.ess-news.com/2025/12/19/texas-bess-wartsila-to-supply-500-mwh-project-linea-energy-secures-financing-for-470-mwh-facility/",
-        "title": "Texas BESS: Wärtsilä to supply 500 MWh project; Linea Energy secures financing for 470 MWh facility",
+        "title": "Texas BESS: W\u00e4rtsil\u00e4 to supply 500 MWh project; Linea Energy secures financing for 470 MWh facility",
         "type": "secondary_press",
         "date": "2025-12-19",
         "date_basis": "published"
@@ -13337,7 +13337,8 @@
         "result": "could_not_verify",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)",
         "reason_detail": "other: no EIA-860M battery plant matches by name or within 10 km"
-      }
+      },
+      "hidden": true
     },
     {
       "id": "eia-65857",
@@ -16241,7 +16242,8 @@
           "same_project": false
         },
         "note": "Match is by proximity or a far name match, so EIA lists a different plant; not used."
-      }
+      },
+      "hidden": true
     },
     {
       "id": "bess-jupiter-callisto",
@@ -28096,8 +28098,8 @@
       "reason": null,
       "reason_detail": null,
       "source": {
-        "url": "https://www.finanzen.net/nachricht/aktien/desri-and-el-paso-electric-announce-start-of-construction-at-santa-teresa-solar-storage-facility-in-doña-ana-county-nm-14626368",
-        "title": "DESRI and El Paso Electric Announce Start of Construction at Santa Teresa Solar + Storage Facility in Doña Ana County, NM (PR Newswire reprint)",
+        "url": "https://www.finanzen.net/nachricht/aktien/desri-and-el-paso-electric-announce-start-of-construction-at-santa-teresa-solar-storage-facility-in-do\u00f1a-ana-county-nm-14626368",
+        "title": "DESRI and El Paso Electric Announce Start of Construction at Santa Teresa Solar + Storage Facility in Do\u00f1a Ana County, NM (PR Newswire reprint)",
         "type": "developer_release",
         "date": "2025-07-14",
         "date_basis": "published"
@@ -28105,17 +28107,17 @@
       "as_stated": {
         "status": "under construction (Jul 2025)",
         "capacity_mw": null,
-        "location": "Doña Ana County, NM",
+        "location": "Do\u00f1a Ana County, NM",
         "developer": "DESRI (with El Paso Electric as offtaker partner)",
         "in_service": null
       },
       "quote": null,
-      "notes": "DESRI release: 150 MWac solar plus a 600 MWh BESS in Doña Ana County, matching EIA's 600 MWh; release gives no storage MW (150 MW x 4 h is consistent). Construction started July 2025; operating status in 2026 not independently confirmed.",
+      "notes": "DESRI release: 150 MWac solar plus a 600 MWh BESS in Do\u00f1a Ana County, matching EIA's 600 MWh; release gives no storage MW (150 MW x 4 h is consistent). Construction started July 2025; operating status in 2026 not independently confirmed.",
       "fields": {
         "source": {
           "old": "https://www.eia.gov/electricity/data/eia860m/",
-          "new": "https://www.finanzen.net/nachricht/aktien/desri-and-el-paso-electric-announce-start-of-construction-at-santa-teresa-solar-storage-facility-in-doña-ana-county-nm-14626368",
-          "source_url": "https://www.finanzen.net/nachricht/aktien/desri-and-el-paso-electric-announce-start-of-construction-at-santa-teresa-solar-storage-facility-in-doña-ana-county-nm-14626368",
+          "new": "https://www.finanzen.net/nachricht/aktien/desri-and-el-paso-electric-announce-start-of-construction-at-santa-teresa-solar-storage-facility-in-do\u00f1a-ana-county-nm-14626368",
+          "source_url": "https://www.finanzen.net/nachricht/aktien/desri-and-el-paso-electric-announce-start-of-construction-at-santa-teresa-solar-storage-facility-in-do\u00f1a-ana-county-nm-14626368",
           "source_type": "developer_release",
           "source_date": "2025-07-14",
           "review": "approved",
@@ -28125,7 +28127,7 @@
         "source_date": {
           "old": null,
           "new": "2025-07-14",
-          "source_url": "https://www.finanzen.net/nachricht/aktien/desri-and-el-paso-electric-announce-start-of-construction-at-santa-teresa-solar-storage-facility-in-doña-ana-county-nm-14626368",
+          "source_url": "https://www.finanzen.net/nachricht/aktien/desri-and-el-paso-electric-announce-start-of-construction-at-santa-teresa-solar-storage-facility-in-do\u00f1a-ana-county-nm-14626368",
           "source_type": "developer_release",
           "source_date": "2025-07-14",
           "review": "approved",
@@ -34884,7 +34886,8 @@
         "result": "could_not_verify",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)",
         "reason_detail": "other: no EIA-860M battery plant matches by name or within 10 km"
-      }
+      },
+      "hidden": true
     },
     {
       "id": "bess-cedar-creek",
@@ -109513,7 +109516,7 @@
       "reason_detail": null,
       "source": {
         "url": "https://datacenters.google/locations/virginia/chesterfield/",
-        "title": "Chesterfield, VA, USA – Google Data Center Location",
+        "title": "Chesterfield, VA, USA \u2013 Google Data Center Location",
         "type": "developer_release",
         "date": "2026-12-04",
         "date_basis": "accessed"
@@ -109975,7 +109978,7 @@
       "reason_detail": null,
       "source": {
         "url": "https://datacenters.google/locations/tennessee/",
-        "title": "Montgomery County, Tennessee – Google Data Center Location",
+        "title": "Montgomery County, Tennessee \u2013 Google Data Center Location",
         "type": "developer_release",
         "date": "2026-12-04",
         "date_basis": "accessed"
@@ -110071,7 +110074,7 @@
       "reason_detail": null,
       "source": {
         "url": "https://datacenters.google/locations/virginia/",
-        "title": "Virginia, USA – Google Data Center Location",
+        "title": "Virginia, USA \u2013 Google Data Center Location",
         "type": "developer_release",
         "date": "2026-12-04",
         "date_basis": "accessed"
@@ -110129,7 +110132,7 @@
       "reason_detail": null,
       "source": {
         "url": "https://datacenters.google/locations/nebraska/",
-        "title": "Nebraska, USA – Google Data Center Location",
+        "title": "Nebraska, USA \u2013 Google Data Center Location",
         "type": "developer_release",
         "date": "2026-12-04",
         "date_basis": "accessed"
@@ -110225,7 +110228,7 @@
       "reason_detail": null,
       "source": {
         "url": "https://datacenters.google/locations/nebraska/",
-        "title": "Nebraska, USA – Google Data Center Location",
+        "title": "Nebraska, USA \u2013 Google Data Center Location",
         "type": "developer_release",
         "date": "2026-12-04",
         "date_basis": "accessed"
@@ -110311,7 +110314,7 @@
       "reason_detail": null,
       "source": {
         "url": "https://datacenters.google/locations/texas/",
-        "title": "Texas – Google Data Center Location",
+        "title": "Texas \u2013 Google Data Center Location",
         "type": "developer_release",
         "date": "2026-12-04",
         "date_basis": "accessed"
