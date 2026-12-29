@@ -1,0 +1,31 @@
+{
+  "id": "dc-google-kansas-city-mica",
+  "type": "data_center",
+  "name": "Google Kansas City Northland Campus (Project Mica, Rocky Branch Creek)",
+  "operator": "Google",
+  "city": "Kansas City",
+  "state": "MO",
+  "lat": 39.3201,
+  "lng": -94.5765,
+  "capacity_mw": 500,
+  "status": "under_construction",
+  "year_online": 2027,
+  "investment_usd": 10000000000,
+  "announcement_date": "2022-04-26",
+  "announcement_date_precision": "day",
+  "source": "https://www.axios.com/local/kansas-city/2026/02/12/google-project-mica-data-center-northland",
+  "notes": "Second Google campus in KC Northland, Clay County, at Diode Ventures' former Rocky Branch Creek Technology Park, northeast of I-435 and US-169 (south of Smithville). Distinct from Project Shale at Hunt Midwest Business Center (dc-google-kansas-city). Coordinates are the area-weighted centroid of the OpenStreetMap polygon 'Google Project Mica Data Center' (way 1393140787, landuse=construction, about 474 acres, bbox 39.3112 to 39.3316 N, -94.5841 to -94.5680 W), consistent with the reported 492.7-acre site. Timeline: Diode filed a preliminary plan for a 359-acre, ~220 MW critical IT Rocky Branch Creek park (reported 2022-04-26 by Baxtel; KC City Plan Commission hearing June 7, 2022); QTS was an early prospective tenant but dropped out over power supply. Google affiliate AG Rose Solutions LLC bought ~493 acres from Diode in deeds dated Dec 19-20, 2023; Google first named publicly as buyer by the Kansas City Business Journal around 2024-01-09/10 (relayed by The Real Deal 2024-01-14 and DCD). Port KC authorized up to $10B in taxable revenue bonds and 75% property tax abatement over 25 years in summer 2025 under codename Project Mica. Google confirmed the project on 2026-02-12 (Axios). capacity_mw is Axios's 'up to 500 MW at full capacity'; project materials reference nearly 700 MW of supply via the Nashua substation and onsite substations. investment_usd is the $10B bond authorization reported as the project value, not a Google-stated capex figure. Five buildings, about 1.56M sq ft; first phase about 18 months, so year_online 2027 is an estimate (Diode/Baxtel also cite first buildings in 2027). Status under_construction per DatacenterMap stage change 2026-02-13 and OSM construction landuse; Google has not published a construction timeline.",
+  "sources": [
+    "https://www.axios.com/local/kansas-city/2026/02/12/google-project-mica-data-center-northland",
+    "https://www.yahoo.com/news/articles/google-confirms-10b-500-acre-120000333.html",
+    "https://datacenterdynamics.com/en/news/google-buys-500-acres-in-kansas-citys-northland",
+    "https://therealdeal.com/national/2024/01/14/google-buys-500-acres-for-data-centers-in-kansas-city",
+    "https://baxtel.com/news/diode-ventures-planning-a-220mw-facility-in-kansas",
+    "https://datacenterdynamics.com/en/news/diode-ventures-looks-to-develop-another-220mw-campus-next-to-metas-kansas-city-site",
+    "https://datacenterdynamics.com/en/news/google-files-final-plans-for-rocky-branch-creek-technology-park-in-kansas-city-missouri",
+    "https://www.diodeventures.com/projects/rbc",
+    "https://baxtel.com/campus/google-project-mica-campus",
+    "https://www.datacentermap.com/usa/missouri/kansas-city-mo/google-project-mica-campus",
+    "https://www.openstreetmap.org/way/1393140787"
+  ]
+}
