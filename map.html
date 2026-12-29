@@ -131,6 +131,7 @@
   .pstatus.planned { background: rgba(168,85,247,0.18); color: #c084fc; }
   .pstatus.announced { background: rgba(56,189,248,0.18); color: #38bdf8; }
   .pstatus.queued { background: rgba(100,116,139,0.22); color: #cbd5e1; }
+  .pstatus.retired { background: rgba(71,85,105,0.22); color: #94a3b8; }
   .empty { color: var(--muted); font-size: 12px; padding: 14px 4px; text-align: center; }
   #map { width: 100%; height: 100%; background: #1a2236; }
   .marker-dot {
@@ -161,6 +162,7 @@
   .badge-planned { background: rgba(168,85,247,0.18); color: #c084fc; }
   .badge-announced { background: rgba(56,189,248,0.18); color: #38bdf8; }
   .badge-queued { background: rgba(100,116,139,0.22); color: #cbd5e1; }
+  .badge-retired { background: rgba(71,85,105,0.22); color: #94a3b8; }
   .popup-link { color: var(--accent); text-decoration: none; font-size: 12px; margin-top: 6px; display: inline-block; }
   .popup-link:hover { text-decoration: underline; }
   /* Cluster popup list */
@@ -249,6 +251,7 @@
           <span class="chip" data-val="planned">Planned</span>
           <span class="chip" data-val="announced">Announced</span>
           <span class="chip" data-val="queued">In interconnection queue</span>
+          <span class="chip" data-val="retired">Retired</span>
         </div>
       </div>
 
@@ -340,7 +343,7 @@
     return;
   }
 
-  const projects = data.projects || [];
+  const projects = (data.projects || []).filter(p => !p.hidden);
   document.getElementById('updated').textContent =
     `${projects.length} projects · updated ${data.last_updated || '—'}`;
 
@@ -385,14 +388,14 @@
 
   // ---------- Marker helpers ----------
   const TYPE_COLOR = { data_center: '#3b82f6', bess: '#22c55e' };
-  const STATUS_RING = { operating: '#22c55e', under_construction: '#f59e0b', planned: '#a855f7', announced: '#38bdf8', queued: '#64748b' };
+  const STATUS_RING = { operating: '#22c55e', under_construction: '#f59e0b', planned: '#a855f7', announced: '#38bdf8', queued: '#64748b', retired: '#475569' };
 
   function radiusFor(mw) {
     if (!mw) return 6;
     return Math.max(6, Math.min(30, Math.round(Math.sqrt(mw) * 0.9)));
   }
   function statusLabel(s) {
-    return ({ operating: 'Operating', under_construction: 'Under Construction', planned: 'Planned', announced: 'Announced', queued: 'In interconnection queue' })[s] || s;
+    return ({ operating: 'Operating', under_construction: 'Under Construction', planned: 'Planned', announced: 'Announced', queued: 'In interconnection queue', retired: 'Retired' })[s] || s;
   }
   function escapeHtml(s) {
     return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
@@ -785,7 +788,7 @@
       document.querySelectorAll('#filter-type .chip').forEach(c => c.classList.toggle('active', c.dataset.val === ty));
     }
     const stt = qs.get('status');
-    if (['operating', 'under_construction', 'planned', 'announced', 'queued'].includes(stt)) {
+    if (['operating', 'under_construction', 'planned', 'announced', 'queued', 'retired'].includes(stt)) {
       filters.status = stt;
       document.querySelectorAll('#filter-status .chip').forEach(c => c.classList.toggle('active', c.dataset.val === stt));
     }

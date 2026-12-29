@@ -25,7 +25,7 @@ const SAMPLE_SIZE = 100;
 function loadFromDisk() {
   const file = path.join(__dirname, "..", "projects.json");
   const data = JSON.parse(fs.readFileSync(file, "utf8"));
-  return { projects: data.projects || [], last_updated: data.last_updated || null };
+  return { projects: (data.projects || []).filter((p) => !p.hidden), last_updated: data.last_updated || null };
 }
 
 module.exports = async (req, res) => {

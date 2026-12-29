@@ -19,7 +19,7 @@ const OUT = path.join(ROOT, "data", "sample-texas.csv");
 
 function main() {
   const raw = JSON.parse(fs.readFileSync(path.join(ROOT, "projects.json"), "utf8"));
-  const rows = (raw.projects || []).filter((p) => p.state === SAMPLE_STATE);
+  const rows = (raw.projects || []).filter((p) => p.state === SAMPLE_STATE && !p.hidden);
   if (!rows.length) {
     throw new Error(`No ${SAMPLE_STATE} projects found in projects.json`);
   }
