@@ -865,6 +865,11 @@
       "capacity_mwh": 2.5,
       "source": "https://nexamp.com/project/plainfield-solar-storage",
       "source_date": "2026-12-18"
+    },
+    "eia-60444": {
+      "status": "retired",
+      "source": "https://www.pse.com/pages/grid-modernization/glacier-demo-project",
+      "source_date": "2026-10"
     }
   }
 }

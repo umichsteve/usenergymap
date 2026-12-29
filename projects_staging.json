@@ -92300,17 +92300,17 @@
         "in_service": 2016
       },
       "quote": null,
-      "notes": "EIA-860M october_generator2026 matches the record; a newer primary source differs (web check 2026-12-18). PSE's own project page says the 2 MW / 4.4 MWh Glacier BESS is not operating and is being removed; battery modules were recycled in spring 2026. The new status value retired is outside the usual three-value list and needs a decision on how to represent it (for example hide or drop the row). Page date is approximate (image modified 2026-10-27).",
+      "notes": "PSE's own project page (approx. Oct 2026) says the 2 MW / 4.4 MWh Glacier BESS is not operating and is being removed; battery modules were recycled in spring 2026. Status set to retired on Steve's decision; the row stays in the data and on the map as Retired.",
       "fields": {
         "source_date": {
           "old": null,
           "new": "2026-10",
-          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
-          "source_type": "eia",
+          "source_url": "https://www.pse.com/pages/grid-modernization/glacier-demo-project",
+          "source_type": "utility_filing",
           "source_date": "2026-10",
           "review": "approved",
           "hold_reason": null,
-          "route": "eia_refresh"
+          "route": "eia_overrides"
         },
         "status": {
           "old": "operating",
@@ -92318,8 +92318,19 @@
           "source_url": "https://www.pse.com/pages/grid-modernization/glacier-demo-project",
           "source_type": "utility_filing",
           "source_date": "2026-10",
-          "review": "held",
-          "hold_reason": "PSE says Glacier is not operating and is being decommissioned (modules removed spring 2026); 'retired' is not an allowed status; Steve to decide (hide, drop or new status).",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_overrides",
+          "decision": "Steve, Dec 18 (relayed Dec 29): keep the row, set status to retired with source and date; do not delete."
+        },
+        "source": {
+          "old": "https://www.eia.gov/electricity/data/eia860m/",
+          "new": "https://www.pse.com/pages/grid-modernization/glacier-demo-project",
+          "source_url": "https://www.pse.com/pages/grid-modernization/glacier-demo-project",
+          "source_type": "utility_filing",
+          "source_date": "2026-10",
+          "review": "approved",
+          "hold_reason": null,
           "route": "eia_overrides"
         }
       },
@@ -108667,7 +108678,7 @@
     }
   ],
   "field_counts": {
-    "approved": 2208,
-    "held": 339
+    "approved": 2210,
+    "held": 338
   }
 }

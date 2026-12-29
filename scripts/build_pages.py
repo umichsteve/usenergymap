@@ -45,7 +45,7 @@ def fmt(n): return f"{int(round(n)):,}"
 def status_label(s):
     return {"operating":"Operating","under_construction":"Under construction",
             "planned":"Planned","announced":"Announced",
-            "queued":"In interconnection queue"}.get(s, s)
+            "queued":"In interconnection queue","retired":"Retired"}.get(s, s)
 
 def head(title, desc, canonical):
     return f"""<!DOCTYPE html>
@@ -232,7 +232,7 @@ def project_table(projects, show_state=True, show_operator=True):
             mw = ("~" if p.get("capacity_estimated") else "") + fmt(p["capacity_mw"]) + " MW"
         else:
             mw = "—"
-        badge = {"operating":"op","under_construction":"uc","planned":"pl","announced":"pl","queued":"qu"}.get(p["status"],"pl")
+        badge = {"operating":"op","under_construction":"uc","planned":"pl","announced":"pl","queued":"qu","retired":"rt"}.get(p["status"],"pl")
         src = f'<a href="{esc(p["source"])}" target="_blank" rel="noopener">source ↗</a>' if p.get("source") else ""
         opcell = f"<td>{esc(p.get('operator','—'))}</td>" if show_operator else ""
         rows.append(
@@ -339,7 +339,7 @@ def dc_table(projects, show_state=True, grid=None):
             mw = ("~" if p.get("capacity_estimated") else "") + fmt(p["capacity_mw"]) + " MW"
         else:
             mw = "—"
-        badge = {"operating":"op","under_construction":"uc","planned":"pl","announced":"pl","queued":"qu"}.get(p["status"],"pl")
+        badge = {"operating":"op","under_construction":"uc","planned":"pl","announced":"pl","queued":"qu","retired":"rt"}.get(p["status"],"pl")
         src = f'<a href="{esc(p["source"])}" target="_blank" rel="noopener">source ↗</a>' if p.get("source") else ""
         announced = fmt_announced(p.get("announcement_date"), p.get("announcement_date_precision"))
         grid_td = ""

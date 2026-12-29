@@ -23,7 +23,7 @@
   .pr .k { color: #94a3b8; } .pr .v { color: #e2e8f0; font-weight: 500; }
   .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:10px; font-weight:700; text-transform:uppercase; }
   .b-operating{background:rgba(34,197,94,.18);color:#4ade80}.b-under_construction{background:rgba(245,158,11,.18);color:#fbbf24}
-  .b-planned{background:rgba(168,85,247,.18);color:#c084fc}.b-announced{background:rgba(56,189,248,.18);color:#38bdf8}
+  .b-planned{background:rgba(168,85,247,.18);color:#c084fc}.b-announced{background:rgba(56,189,248,.18);color:#38bdf8}.b-retired{background:rgba(71,85,105,.22);color:#94a3b8}
   .credit {
     position: absolute; bottom: 10px; left: 10px; z-index: 1000;
     background: rgba(11,18,36,0.85); border: 1px solid #334155; border-radius: 8px;
@@ -68,9 +68,9 @@
   }).addTo(map);
 
   const TYPE_COLOR = { data_center: '#3b82f6', bess: '#22c55e' };
-  const RING = { operating: '#22c55e', under_construction: '#f59e0b', planned: '#a855f7', announced: '#38bdf8' };
+  const RING = { operating: '#22c55e', under_construction: '#f59e0b', planned: '#a855f7', announced: '#38bdf8', retired: '#475569' };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const sl = s => ({operating:'Operating',under_construction:'Under Construction',planned:'Planned',announced:'Announced'}[s]||s);
+  const sl = s => ({operating:'Operating',under_construction:'Under Construction',planned:'Planned',announced:'Announced',retired:'Retired'}[s]||s);
   const rad = mw => !mw ? 6 : Math.max(6, Math.min(30, Math.round(Math.sqrt(mw) * 0.9)));
   const MONTH = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const fmtAnn = (date, prec) => {

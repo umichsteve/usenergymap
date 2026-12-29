@@ -310,20 +310,27 @@ def slug_to_month(slug: str) -> str | None:
     return f"{m.group(2)}-{MONTHS.index(m.group(1)) + 1:02d}"
 
 
-def apply_overrides(entries: list[dict]) -> list[dict]:
+def apply_overrides(entries: list[dict], prior: dict | None = None) -> list[dict]:
     """Apply reviewed corrections from data/eia_overrides.json, if present.
 
     The file maps "eia-<Plant ID>" to {field: value}. Each value was checked
     against a primary source (see projects_staging.json). Only fields in
-    OVERRIDE_FIELDS are applied; ids no longer in EIA-860M are reported and skipped.
+    OVERRIDE_FIELDS are applied; ids no longer in EIA-860M are reported and skipped,
+    except a plant overridden to status "retired": if EIA drops it, its previous row
+    (from `prior`) is kept with the override applied, so a retired plant stays on record.
     """
     if not OVERRIDES_FILE.exists():
         return entries
     overrides = json.loads(OVERRIDES_FILE.read_text()).get("overrides", {})
     by_id = {e["id"]: e for e in entries}
-    applied = missing = 0
+    applied = missing = kept_retired = 0
     for pid, fields in overrides.items():
         e = by_id.get(pid)
+        if e is None and fields.get("status") == "retired" and prior and pid in prior:
+            e = dict(prior[pid])
+            entries.append(e)
+            by_id[pid] = e
+            kept_retired += 1
         if e is None:
             missing += 1
             continue
@@ -331,7 +338,7 @@ def apply_overrides(entries: list[dict]) -> list[dict]:
             if k in OVERRIDE_FIELDS:
                 e[k] = v
         applied += 1
-    print(f"[ingest] overrides: applied {applied}, not in this EIA file {missing}")
+    print(f"[ingest] overrides: applied {applied} ({kept_retired} retired rows kept after EIA dropped them), not in this EIA file {missing}")
     return entries
 
 
@@ -361,7 +368,9 @@ def main():
     if file_month:
         for e in eia_entries:
             e["source_date"] = file_month
-    eia_entries = apply_overrides(eia_entries)
+    with open(PROJECTS_FILE) as f:
+        prior_eia = {p["id"]: p for p in json.load(f).get("projects", []) if p.get("id", "").startswith("eia-")}
+    eia_entries = apply_overrides(eia_entries, prior_eia)
     print(f"[ingest]   -> {len(eia_entries)} unique EIA plant entries after cross-sheet merge")
 
     # Merge with existing projects.json — preserve hand-curated, replace EIA-sourced
