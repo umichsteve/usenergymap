@@ -870,6 +870,11 @@
       "status": "retired",
       "source": "https://www.pse.com/pages/grid-modernization/glacier-demo-project",
       "source_date": "2026-10"
+    },
+    "eia-71048": {
+      "capacity_mwh": 208.8,
+      "source": "https://americas.rwe.com/our-energy/storage/storage-projects-and-locations/wythe-county-bess/",
+      "source_date": "2024-06"
     }
   }
 }

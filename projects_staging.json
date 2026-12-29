@@ -1,9 +1,9 @@
 {
-  "about": "Staged verification results for projects.json. Nothing here is live. Each field change carries old, new, source and source date; Approved fields on non-EIA rows are promoted by node scripts/promote-staging.mjs (dry run: --check). Approved fields on eia- rows go to the EIA-860M refresh pipeline via data/eia_overrides.staging.json, because scripts/ingest_eia.py rebuilds every eia- row each month. EIA-860M check: every eia- and bess- row was also checked against EIA-860M october_generator2026 on Steve's Mac (PR #52); the result sits in each row's eia860m_check. Fields with route eia_refresh are set by scripts/ingest_eia.py itself. Fields hidden/hidden_reason keep a row in projects.json but off the site.",
-  "checked_at": "2026-12-18",
+  "about": "Staged verification results for projects.json. Nothing here is live. Each field change carries old, new, source and source date; Approved fields on non-EIA rows are promoted by node scripts/promote-staging.mjs (dry run: --check). Approved fields on eia- rows go to the EIA-860M refresh pipeline via data/eia_overrides.staging.json, because scripts/ingest_eia.py rebuilds every eia- row each month. EIA-860M check: every eia- and bess- row was also checked against EIA-860M october_generator2026 on Steve's Mac (PR #52); the result sits in each row's eia860m_check. Fields with route eia_refresh are set by scripts/ingest_eia.py itself. Fields hidden/hidden_reason keep a row in projects.json but off the site. Dec 29: the 38 eia- rows first listed in EIA-860M november_generator2026 (PR #60) are staged with that file as their source (eia860m_check result source_record) plus a web check; eia-67884 and eia-69340 carry eia_file_status listed false because the November file no longer lists them.",
+  "checked_at": "2026-12-29",
   "counts": {
-    "changed": 180,
-    "confirmed": 1525,
+    "changed": 182,
+    "confirmed": 1561,
     "could_not_verify": 89
   },
   "rows": [
@@ -14342,6 +14342,70 @@
       "checked_at": "2026-12-04"
     },
     {
+      "id": "eia-71049",
+      "name": "Lock Energy Center",
+      "type": "bess",
+      "capacity_mw": 216,
+      "verdict": "confirmed",
+      "reason": null,
+      "reason_detail": null,
+      "source": {
+        "url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "title": "EIA-860M monthly generator inventory, november_generator2026",
+        "type": "eia",
+        "date": "2026-11",
+        "date_basis": "data_month"
+      },
+      "as_stated": {
+        "status": "planned",
+        "capacity_mw": 216,
+        "location": "CA, CA",
+        "developer": "Lock Energy Center LLC",
+        "in_service": 2030
+      },
+      "quote": null,
+      "notes": "New in EIA-860M november_generator2026; the row is EIA's own record, ingested by the monthly refresh (Actions run 52362714750, PR #60).",
+      "fields": {
+        "source_date": {
+          "old": null,
+          "new": "2026-11",
+          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+          "source_type": "eia",
+          "source_date": "2026-11",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_refresh"
+        }
+      },
+      "eia860m_check": {
+        "file": "november_generator2026",
+        "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "source_date": "2026-11",
+        "checked_at": "2026-12-29",
+        "result": "source_record",
+        "method": "row built from this file by scripts/ingest_eia.py in the Dec 28 refresh (PR #60); not an independent check"
+      },
+      "checked_at": "2026-12-29",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only queue aggregators found (CAISO-1962 Lock Storage)",
+        "source_url": "https://www.infrasure.ai/project/caiso-1962-lock-storage",
+        "source_title": "LOCK STORAGE (CAISO-1962) Project Summary",
+        "source_date": null,
+        "source_type": null,
+        "notes": "No developer, county permit or CEQA record named Lock Energy Center was found. Aggregator pages are not primary.",
+        "checked_at": "2026-12-29",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
+    },
+    {
       "id": "eia-67285",
       "name": "Sun Streams 3",
       "type": "bess",
@@ -14804,6 +14868,70 @@
         "checked_at": "2026-12-13",
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
+      }
+    },
+    {
+      "id": "eia-71012",
+      "name": "Star Dairy Solar and Storage",
+      "type": "bess",
+      "capacity_mw": 205,
+      "verdict": "confirmed",
+      "reason": null,
+      "reason_detail": null,
+      "source": {
+        "url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "title": "EIA-860M monthly generator inventory, november_generator2026",
+        "type": "eia",
+        "date": "2026-11",
+        "date_basis": "data_month"
+      },
+      "as_stated": {
+        "status": "under_construction",
+        "capacity_mw": 205,
+        "location": "Lamar, TX",
+        "developer": "Star Dairy Solar LLC",
+        "in_service": 2027
+      },
+      "quote": null,
+      "notes": "New in EIA-860M november_generator2026; the row is EIA's own record, ingested by the monthly refresh (Actions run 52362714750, PR #60).",
+      "fields": {
+        "source_date": {
+          "old": null,
+          "new": "2026-11",
+          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+          "source_type": "eia",
+          "source_date": "2026-11",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_refresh"
+        }
+      },
+      "eia860m_check": {
+        "file": "november_generator2026",
+        "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "source_date": "2026-11",
+        "checked_at": "2026-12-29",
+        "result": "source_record",
+        "method": "row built from this file by scripts/ingest_eia.py in the Dec 28 refresh (PR #60); not an independent check"
+      },
+      "checked_at": "2026-12-29",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only queue aggregators found (ERCOT 25INR0334)",
+        "source_url": "https://cleanview.co/power-projects/planned/battery-storage-projects/texas/25INR0334/star-dairy-storage",
+        "source_title": "Star Dairy Storage",
+        "source_date": null,
+        "source_type": null,
+        "notes": "Aggregator lists Star Dairy Storage with expected COD April 2027; no developer or state record found.",
+        "checked_at": "2026-12-29",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
       }
     },
     {
@@ -21133,6 +21261,198 @@
       }
     },
     {
+      "id": "eia-71009",
+      "name": "Grand River Energy Storage",
+      "type": "bess",
+      "capacity_mw": 200,
+      "verdict": "confirmed",
+      "reason": null,
+      "reason_detail": null,
+      "source": {
+        "url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "title": "EIA-860M monthly generator inventory, november_generator2026",
+        "type": "eia",
+        "date": "2026-11",
+        "date_basis": "data_month"
+      },
+      "as_stated": {
+        "status": "planned",
+        "capacity_mw": 200,
+        "location": "Mayes, OK",
+        "developer": "Grand River Energy Storage LLC",
+        "in_service": 2028
+      },
+      "quote": null,
+      "notes": "New in EIA-860M november_generator2026; the row is EIA's own record, ingested by the monthly refresh (Actions run 52362714750, PR #60).",
+      "fields": {
+        "source_date": {
+          "old": null,
+          "new": "2026-11",
+          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+          "source_type": "eia",
+          "source_date": "2026-11",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_refresh"
+        }
+      },
+      "eia860m_check": {
+        "file": "november_generator2026",
+        "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "source_date": "2026-11",
+        "checked_at": "2026-12-29",
+        "result": "source_record",
+        "method": "row built from this file by scripts/ingest_eia.py in the Dec 28 refresh (PR #60); not an independent check"
+      },
+      "checked_at": "2026-12-29",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "ambiguous",
+        "reason_detail": "GridStor release names no project or county",
+        "source_url": "https://www.businesswire.com/news/home/20250115697433/en",
+        "source_title": "GridStor acquires Oklahoma battery energy storage project",
+        "source_date": "2025-01-15",
+        "source_type": "developer_release",
+        "notes": "A 200 MW / 800 MWh eastern Oklahoma BESS acquired by GridStor may be this project, but the release gives no name or county, so it cannot be matched.",
+        "checked_at": "2026-12-29",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": 200,
+          "location": "Eastern Oklahoma",
+          "developer": "GridStor (acquired from Black Mountain Energy Storage)",
+          "in_service": null
+        }
+      }
+    },
+    {
+      "id": "eia-71033",
+      "name": "Decatur Energy Storage",
+      "type": "bess",
+      "capacity_mw": 200,
+      "verdict": "confirmed",
+      "reason": null,
+      "reason_detail": null,
+      "source": {
+        "url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "title": "EIA-860M monthly generator inventory, november_generator2026",
+        "type": "eia",
+        "date": "2026-11",
+        "date_basis": "data_month"
+      },
+      "as_stated": {
+        "status": "planned",
+        "capacity_mw": 200,
+        "location": "Decatur, GA",
+        "developer": "Decatur Energy Storage",
+        "in_service": 2027
+      },
+      "quote": null,
+      "notes": "New in EIA-860M november_generator2026; the row is EIA's own record, ingested by the monthly refresh (Actions run 52362714750, PR #60).",
+      "fields": {
+        "source_date": {
+          "old": null,
+          "new": "2026-11",
+          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+          "source_type": "eia",
+          "source_date": "2026-11",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_refresh"
+        }
+      },
+      "eia860m_check": {
+        "file": "november_generator2026",
+        "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "source_date": "2026-11",
+        "checked_at": "2026-12-29",
+        "result": "source_record",
+        "method": "row built from this file by scripts/ingest_eia.py in the Dec 28 refresh (PR #60); not an independent check"
+      },
+      "checked_at": "2026-12-29",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only local press found",
+        "source_url": "https://www.wtxl.com/news/local-news/in-your-neighborhood/decatur-county/decatur-countys-200-million-battery-energy-storage-project-brings-jobs-grid-support",
+        "source_title": "Decatur County's $200 million battery energy storage project brings jobs, grid support",
+        "source_date": "2026-06-29",
+        "source_type": "secondary_press",
+        "notes": "WTXL reports a NextEra $200 million BESS in Decatur County, construction by end of 2026 and operation by end of 2027, consistent with the row. No MW figure and no primary source found.",
+        "checked_at": "2026-12-29",
+        "as_stated": {
+          "status": "pre-construction",
+          "capacity_mw": null,
+          "location": "Harrell Mill Rd and Attapulgus Climax Rd, Decatur County, GA",
+          "developer": "Decatur County Energy Storage LLC (NextEra Energy)",
+          "in_service": "end of 2027"
+        }
+      }
+    },
+    {
+      "id": "eia-71047",
+      "name": "South Park Battery Storage, LLC",
+      "type": "bess",
+      "capacity_mw": 200,
+      "verdict": "confirmed",
+      "reason": null,
+      "reason_detail": null,
+      "source": {
+        "url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "title": "EIA-860M monthly generator inventory, november_generator2026",
+        "type": "eia",
+        "date": "2026-11",
+        "date_basis": "data_month"
+      },
+      "as_stated": {
+        "status": "under_construction",
+        "capacity_mw": 200,
+        "location": "Park, CO",
+        "developer": "RWE Americas, LLC",
+        "in_service": 2027
+      },
+      "quote": null,
+      "notes": "New in EIA-860M november_generator2026; the row is EIA's own record, ingested by the monthly refresh (Actions run 52362714750, PR #60).",
+      "fields": {
+        "source_date": {
+          "old": null,
+          "new": "2026-11",
+          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+          "source_type": "eia",
+          "source_date": "2026-11",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_refresh"
+        }
+      },
+      "eia860m_check": {
+        "file": "november_generator2026",
+        "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "source_date": "2026-11",
+        "checked_at": "2026-12-29",
+        "result": "source_record",
+        "method": "row built from this file by scripts/ingest_eia.py in the Dec 28 refresh (PR #60); not an independent check"
+      },
+      "checked_at": "2026-12-29",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://americas.rwe.com/our-energy/storage/storage-projects-and-locations/south-park-bess/",
+        "source_title": "South Park BESS",
+        "source_date": "2024-10",
+        "source_type": "developer_release",
+        "notes": "RWE project page confirms 200 MW in Park County, Colorado. Its 'in development' status is from older page metadata (2024-10) so the EIA under_construction status is kept.",
+        "checked_at": "2026-12-29",
+        "as_stated": {
+          "status": "in development",
+          "capacity_mw": 200,
+          "location": "Park County, CO",
+          "developer": "RWE",
+          "in_service": null
+        }
+      }
+    },
+    {
       "id": "iso-spp-gen-2018-025",
       "name": "SPP queue GEN-2018-025 (Washington, NE)",
       "type": "bess",
@@ -24218,6 +24538,70 @@
         "checked_at": "2026-12-13",
         "result": "confirmed",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)"
+      }
+    },
+    {
+      "id": "eia-57762",
+      "name": "Cimarron Wind Energy LLC",
+      "type": "bess",
+      "capacity_mw": 166,
+      "verdict": "confirmed",
+      "reason": null,
+      "reason_detail": null,
+      "source": {
+        "url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "title": "EIA-860M monthly generator inventory, november_generator2026",
+        "type": "eia",
+        "date": "2026-11",
+        "date_basis": "data_month"
+      },
+      "as_stated": {
+        "status": "planned",
+        "capacity_mw": 166,
+        "location": "Gray, KS",
+        "developer": "Cimarron Wind Energy LLC",
+        "in_service": 2027
+      },
+      "quote": null,
+      "notes": "New in EIA-860M november_generator2026; the row is EIA's own record, ingested by the monthly refresh (Actions run 52362714750, PR #60).",
+      "fields": {
+        "source_date": {
+          "old": null,
+          "new": "2026-11",
+          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+          "source_type": "eia",
+          "source_date": "2026-11",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_refresh"
+        }
+      },
+      "eia860m_check": {
+        "file": "november_generator2026",
+        "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "source_date": "2026-11",
+        "checked_at": "2026-12-29",
+        "result": "source_record",
+        "method": "row built from this file by scripts/ingest_eia.py in the Dec 28 refresh (PR #60); not an independent check"
+      },
+      "checked_at": "2026-12-29",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.project.nexteraenergyresources.com/cimarron-energy-center",
+        "source_title": "Cimarron Energy Center",
+        "source_date": null,
+        "source_type": "developer_release",
+        "notes": "NextEra page lists a 165.6 MW battery at Cimarron, Gray County, with construction in early 2027 and operation by end of 2027, matching the row.",
+        "checked_at": "2026-12-29",
+        "as_stated": {
+          "status": "proposed",
+          "capacity_mw": 165.6,
+          "location": "Cimarron, Gray County, KS",
+          "developer": "NextEra Energy Resources",
+          "in_service": "end of 2027"
+        }
       }
     },
     {
@@ -28707,6 +29091,154 @@
       }
     },
     {
+      "id": "eia-70956",
+      "name": "Desert Pine Solar, LLC",
+      "type": "bess",
+      "capacity_mw": 150,
+      "verdict": "changed",
+      "reason": null,
+      "reason_detail": null,
+      "source": {
+        "url": "https://lightsourcebp.com/fr/project/desert-pine-solar-and-storage/",
+        "title": "Desert Pine Solar and Storage",
+        "type": "developer_release",
+        "date": "2026-12-08",
+        "date_basis": "published"
+      },
+      "as_stated": {
+        "status": "planned",
+        "capacity_mw": 150,
+        "location": "El Paso, TX",
+        "developer": "Lightsource Renewable Energy Asset Management, LLC",
+        "in_service": 2027
+      },
+      "quote": null,
+      "notes": "New in EIA-860M november_generator2026; a primary source differs (web check 2026-12-29). Lightsource bp page (modified 2026-12-08) says the project is under construction and includes 75 MW of planned storage. The page headline also cites 255 MW total, so review the storage figure before approving.",
+      "fields": {
+        "source_date": {
+          "old": null,
+          "new": "2026-11",
+          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+          "source_type": "eia",
+          "source_date": "2026-11",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_refresh"
+        },
+        "status": {
+          "old": "planned",
+          "new": "under_construction",
+          "source_url": "https://lightsourcebp.com/fr/project/desert-pine-solar-and-storage/",
+          "source_type": "developer_release",
+          "source_date": "2026-12-08",
+          "review": "held",
+          "hold_reason": "Lightsource bp's page gives 75 MW of storage and under construction, but its headline cites 255 MW total and EIA-860M gives 150 MW planned; which figure is the battery is ambiguous.",
+          "route": "eia_overrides"
+        },
+        "capacity_mw": {
+          "old": 150,
+          "new": 75,
+          "source_url": "https://lightsourcebp.com/fr/project/desert-pine-solar-and-storage/",
+          "source_type": "developer_release",
+          "source_date": "2026-12-08",
+          "review": "held",
+          "hold_reason": "Lightsource bp's page gives 75 MW of storage and under construction, but its headline cites 255 MW total and EIA-860M gives 150 MW planned; which figure is the battery is ambiguous.",
+          "route": "eia_overrides"
+        }
+      },
+      "eia860m_check": {
+        "file": "november_generator2026",
+        "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "source_date": "2026-11",
+        "checked_at": "2026-12-29",
+        "result": "source_record",
+        "method": "row built from this file by scripts/ingest_eia.py in the Dec 28 refresh (PR #60); not an independent check"
+      },
+      "checked_at": "2026-12-29",
+      "web_check": {
+        "verdict": "changed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://lightsourcebp.com/fr/project/desert-pine-solar-and-storage/",
+        "source_title": "Desert Pine Solar and Storage",
+        "source_date": "2026-12-08",
+        "source_type": "developer_release",
+        "notes": "Lightsource bp page (modified 2026-12-08) says the project is under construction and includes 75 MW of planned storage. The page headline also cites 255 MW total, so review the storage figure before approving.",
+        "checked_at": "2026-12-29",
+        "as_stated": {
+          "status": "under construction",
+          "capacity_mw": 75,
+          "location": "El Paso County, TX",
+          "developer": "Lightsource bp",
+          "in_service": null
+        }
+      }
+    },
+    {
+      "id": "eia-71032",
+      "name": "Saunders Crossing Energy Storage",
+      "type": "bess",
+      "capacity_mw": 150,
+      "verdict": "confirmed",
+      "reason": null,
+      "reason_detail": null,
+      "source": {
+        "url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "title": "EIA-860M monthly generator inventory, november_generator2026",
+        "type": "eia",
+        "date": "2026-11",
+        "date_basis": "data_month"
+      },
+      "as_stated": {
+        "status": "planned",
+        "capacity_mw": 150,
+        "location": "Washington, GA",
+        "developer": "Saunder's Crossing Energy Storage, LLC",
+        "in_service": 2027
+      },
+      "quote": null,
+      "notes": "New in EIA-860M november_generator2026; the row is EIA's own record, ingested by the monthly refresh (Actions run 52362714750, PR #60).",
+      "fields": {
+        "source_date": {
+          "old": null,
+          "new": "2026-11",
+          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+          "source_type": "eia",
+          "source_date": "2026-11",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_refresh"
+        }
+      },
+      "eia860m_check": {
+        "file": "november_generator2026",
+        "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "source_date": "2026-11",
+        "checked_at": "2026-12-29",
+        "result": "source_record",
+        "method": "row built from this file by scripts/ingest_eia.py in the Dec 28 refresh (PR #60); not an independent check"
+      },
+      "checked_at": "2026-12-29",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.project.nexteraenergyresources.com/saunders-crossing-energy-storage",
+        "source_title": "Saunders Crossing Energy Storage",
+        "source_date": null,
+        "source_type": "developer_release",
+        "notes": "NextEra page lists up to 150 MW in Washington County, proposed and pending permits, matching the planned row. No in-service year given.",
+        "checked_at": "2026-12-29",
+        "as_stated": {
+          "status": "proposed",
+          "capacity_mw": 150,
+          "location": "Washington County, GA",
+          "developer": "NextEra Energy Resources subsidiary",
+          "in_service": null
+        }
+      }
+    },
+    {
       "id": "iso-spp-gen-2021-103",
       "name": "SPP queue GEN-2021-103 (Johnson, KS)",
       "type": "bess",
@@ -29868,6 +30400,70 @@
       "checked_at": "2026-12-04"
     },
     {
+      "id": "eia-71019",
+      "name": "Heartland 1",
+      "type": "bess",
+      "capacity_mw": 138,
+      "verdict": "confirmed",
+      "reason": null,
+      "reason_detail": null,
+      "source": {
+        "url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "title": "EIA-860M monthly generator inventory, november_generator2026",
+        "type": "eia",
+        "date": "2026-11",
+        "date_basis": "data_month"
+      },
+      "as_stated": {
+        "status": "under_construction",
+        "capacity_mw": 138,
+        "location": "Fresno, CA",
+        "developer": "Heartland Solar 1, LLC",
+        "in_service": 2028
+      },
+      "quote": null,
+      "notes": "New in EIA-860M november_generator2026; the row is EIA's own record, ingested by the monthly refresh (Actions run 52362714750, PR #60).",
+      "fields": {
+        "source_date": {
+          "old": null,
+          "new": "2026-11",
+          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+          "source_type": "eia",
+          "source_date": "2026-11",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_refresh"
+        }
+      },
+      "eia860m_check": {
+        "file": "november_generator2026",
+        "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "source_date": "2026-11",
+        "checked_at": "2026-12-29",
+        "result": "source_record",
+        "method": "row built from this file by scripts/ingest_eia.py in the Dec 28 refresh (PR #60); not an independent check"
+      },
+      "checked_at": "2026-12-29",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "ambiguous",
+        "reason_detail": "CEQA record covers the whole Heartland project, not phase 1",
+        "source_url": "https://ceqanet.lci.ca.gov/Project/2022100609",
+        "source_title": "Heartland Solar Project (SCH 2022100609)",
+        "source_date": "2026-06-24",
+        "source_type": "county_or_state_gov",
+        "notes": "Fresno County filed a Notice of Determination on 2026-06-24 for about 300 MWac solar and up to 300 MW storage. The row's 138 MW Heartland 1 phase and construction status cannot be matched to that total.",
+        "checked_at": "2026-12-29",
+        "as_stated": {
+          "status": "EIR certified, NOD filed",
+          "capacity_mw": 300,
+          "location": "western Fresno County, CA",
+          "developer": null,
+          "in_service": null
+        }
+      }
+    },
+    {
       "id": "eia-64197",
       "name": "Fifth Standard Solar PV, LLC (Hybrid)",
       "type": "bess",
@@ -30282,6 +30878,70 @@
         "source_type": null,
         "notes": "Search budget for this batch was spent on larger rows first; EIA-860M values left as is.",
         "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
+    },
+    {
+      "id": "eia-71042",
+      "name": "McDuff Battery Storage, LLC",
+      "type": "bess",
+      "capacity_mw": 135,
+      "verdict": "confirmed",
+      "reason": null,
+      "reason_detail": null,
+      "source": {
+        "url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "title": "EIA-860M monthly generator inventory, november_generator2026",
+        "type": "eia",
+        "date": "2026-11",
+        "date_basis": "data_month"
+      },
+      "as_stated": {
+        "status": "under_construction",
+        "capacity_mw": 135,
+        "location": "Clark, IL",
+        "developer": "RWE Americas, LLC",
+        "in_service": 2028
+      },
+      "quote": null,
+      "notes": "New in EIA-860M november_generator2026; the row is EIA's own record, ingested by the monthly refresh (Actions run 52362714750, PR #60).",
+      "fields": {
+        "source_date": {
+          "old": null,
+          "new": "2026-11",
+          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+          "source_type": "eia",
+          "source_date": "2026-11",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_refresh"
+        }
+      },
+      "eia860m_check": {
+        "file": "november_generator2026",
+        "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "source_date": "2026-11",
+        "checked_at": "2026-12-29",
+        "result": "source_record",
+        "method": "row built from this file by scripts/ingest_eia.py in the Dec 28 refresh (PR #60); not an independent check"
+      },
+      "checked_at": "2026-12-29",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "not on RWE storage project list",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "No RWE page, county record or release for McDuff Battery Storage in Cumberland County, Illinois was found.",
+        "checked_at": "2026-12-29",
         "as_stated": {
           "status": null,
           "capacity_mw": null,
@@ -32548,6 +33208,70 @@
       }
     },
     {
+      "id": "eia-71035",
+      "name": "Dougherty Energy Storage",
+      "type": "bess",
+      "capacity_mw": 120,
+      "verdict": "confirmed",
+      "reason": null,
+      "reason_detail": null,
+      "source": {
+        "url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "title": "EIA-860M monthly generator inventory, november_generator2026",
+        "type": "eia",
+        "date": "2026-11",
+        "date_basis": "data_month"
+      },
+      "as_stated": {
+        "status": "planned",
+        "capacity_mw": 120,
+        "location": "Dougherty, GA",
+        "developer": "Dougherty Energy Storage",
+        "in_service": 2027
+      },
+      "quote": null,
+      "notes": "New in EIA-860M november_generator2026; the row is EIA's own record, ingested by the monthly refresh (Actions run 52362714750, PR #60).",
+      "fields": {
+        "source_date": {
+          "old": null,
+          "new": "2026-11",
+          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+          "source_type": "eia",
+          "source_date": "2026-11",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_refresh"
+        }
+      },
+      "eia860m_check": {
+        "file": "november_generator2026",
+        "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "source_date": "2026-11",
+        "checked_at": "2026-12-29",
+        "result": "source_record",
+        "method": "row built from this file by scripts/ingest_eia.py in the Dec 28 refresh (PR #60); not an independent check"
+      },
+      "checked_at": "2026-12-29",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only queue aggregators found (GTC-GI-211)",
+        "source_url": "https://www.infrasure.ai/project/gtc-gi-211-dougherty-county-bess",
+        "source_title": "Dougherty County BESS (GTC-GI-211) Project Summary",
+        "source_date": null,
+        "source_type": null,
+        "notes": "Only an aggregator page for a Dougherty County BESS was found; no developer or state record.",
+        "checked_at": "2026-12-29",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
+    },
+    {
       "id": "iso-spp-gen-2023-sr12",
       "name": "SPP queue GEN-2023-SR12 (Cochran, TX)",
       "type": "bess",
@@ -33344,6 +34068,70 @@
           "location": "Sulphur Springs, Hopkins County, TX",
           "developer": "RWE",
           "in_service": "2023-12"
+        }
+      }
+    },
+    {
+      "id": "eia-71013",
+      "name": "Bonham Solar and Storage",
+      "type": "bess",
+      "capacity_mw": 104,
+      "verdict": "confirmed",
+      "reason": null,
+      "reason_detail": null,
+      "source": {
+        "url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "title": "EIA-860M monthly generator inventory, november_generator2026",
+        "type": "eia",
+        "date": "2026-11",
+        "date_basis": "data_month"
+      },
+      "as_stated": {
+        "status": "under_construction",
+        "capacity_mw": 104,
+        "location": "Limestone, TX",
+        "developer": "J & J Solar Ranch LLC",
+        "in_service": 2027
+      },
+      "quote": null,
+      "notes": "New in EIA-860M november_generator2026; the row is EIA's own record, ingested by the monthly refresh (Actions run 52362714750, PR #60).",
+      "fields": {
+        "source_date": {
+          "old": null,
+          "new": "2026-11",
+          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+          "source_type": "eia",
+          "source_date": "2026-11",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_refresh"
+        }
+      },
+      "eia860m_check": {
+        "file": "november_generator2026",
+        "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "source_date": "2026-11",
+        "checked_at": "2026-12-29",
+        "result": "source_record",
+        "method": "row built from this file by scripts/ingest_eia.py in the Dec 28 refresh (PR #60); not an independent check"
+      },
+      "checked_at": "2026-12-29",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "only queue aggregators found (ERCOT 26INR0619)",
+        "source_url": "https://cleanview.co/power-projects/planned/battery-storage-projects/texas/26INR0619/bonham-storage-slf",
+        "source_title": "Bonham Storage SLF",
+        "source_date": null,
+        "source_type": null,
+        "notes": "Aggregator lists Bonham Storage SLF with expected COD July 2027; no developer or state record found.",
+        "checked_at": "2026-12-29",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
         }
       }
     },
@@ -39377,6 +40165,70 @@
       }
     },
     {
+      "id": "eia-71031",
+      "name": "White Pine Energy Storage",
+      "type": "bess",
+      "capacity_mw": 100,
+      "verdict": "confirmed",
+      "reason": null,
+      "reason_detail": null,
+      "source": {
+        "url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "title": "EIA-860M monthly generator inventory, november_generator2026",
+        "type": "eia",
+        "date": "2026-11",
+        "date_basis": "data_month"
+      },
+      "as_stated": {
+        "status": "planned",
+        "capacity_mw": 100,
+        "location": "Taylor, GA",
+        "developer": "White Pine Energy Storage, LLC",
+        "in_service": 2027
+      },
+      "quote": null,
+      "notes": "New in EIA-860M november_generator2026; the row is EIA's own record, ingested by the monthly refresh (Actions run 52362714750, PR #60).",
+      "fields": {
+        "source_date": {
+          "old": null,
+          "new": "2026-11",
+          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+          "source_type": "eia",
+          "source_date": "2026-11",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_refresh"
+        }
+      },
+      "eia860m_check": {
+        "file": "november_generator2026",
+        "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "source_date": "2026-11",
+        "checked_at": "2026-12-29",
+        "result": "source_record",
+        "method": "row built from this file by scripts/ingest_eia.py in the Dec 28 refresh (PR #60); not an independent check"
+      },
+      "checked_at": "2026-12-29",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "no record for this BESS found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "Search found only the existing White Pine Solar plant, not a White Pine Energy Storage project in Taylor County.",
+        "checked_at": "2026-12-29",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
+    },
+    {
       "id": "iso-spp-gen-2018-024",
       "name": "SPP queue GEN-2018-024 (Muskogee, OK)",
       "type": "bess",
@@ -42212,6 +43064,71 @@
       }
     },
     {
+      "id": "eia-70925",
+      "name": "Circle City Energy Storage",
+      "type": "bess",
+      "capacity_mw": 85,
+      "verdict": "confirmed",
+      "reason": null,
+      "reason_detail": null,
+      "source": {
+        "url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "title": "EIA-860M monthly generator inventory, november_generator2026",
+        "type": "eia",
+        "date": "2026-11",
+        "date_basis": "data_month"
+      },
+      "as_stated": {
+        "status": "under_construction",
+        "capacity_mw": 85,
+        "location": "Riverside, CA",
+        "developer": "Circle City Energy Storage LLC",
+        "in_service": 2027
+      },
+      "quote": null,
+      "notes": "New in EIA-860M november_generator2026; the row is EIA's own record, ingested by the monthly refresh (Actions run 52362714750, PR #60).",
+      "fields": {
+        "source_date": {
+          "old": null,
+          "new": "2026-11",
+          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+          "source_type": "eia",
+          "source_date": "2026-11",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_refresh"
+        }
+      },
+      "eia860m_check": {
+        "file": "november_generator2026",
+        "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "source_date": "2026-11",
+        "checked_at": "2026-12-29",
+        "result": "source_record",
+        "method": "row built from this file by scripts/ingest_eia.py in the Dec 28 refresh (PR #60); not an independent check"
+      },
+      "checked_at": "2026-12-29",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "undisclosed",
+        "reason_detail": "city CEQA notice gives no MW or schedule",
+        "source_url": "https://files.ceqanet.lci.ca.gov/311369-1/attachment/1u5UTs_K2e9kb1UTA_bMlkvDDPjKi31NrdIk0c4CW_vfHuWo3EifeJyXeaWhQ3R_zO8ptXaSQUtwBqD90",
+        "source_title": "Notice of Exemption, CUP2023-0001, City of Corona",
+        "source_date": "2024-12",
+        "source_type": "county_or_state_gov",
+        "notes": "City of Corona notice confirms the site and owner (Engie subsidiary) but gives no capacity or construction status. The row city reads Riverside; the site is in Corona, Riverside County.",
+        "checked_at": "2026-12-29",
+        "as_stated": {
+          "status": "CUP2023-0001 hearing held 2024-12-09",
+          "capacity_mw": null,
+          "location": "680 Cota St, Corona, Riverside County, CA",
+          "developer": "Circle City Energy Storage LLC (Engie North America subsidiary)",
+          "in_service": null
+        }
+      },
+      "flag": "City of Corona CEQA notice puts the site in Corona (Riverside County); row city reads Riverside (flagged, not changed)."
+    },
+    {
       "id": "iso-spp-gen-2023-sr5",
       "name": "SPP queue GEN-2023-SR5 (Dewey, OK)",
       "type": "bess",
@@ -43644,6 +44561,71 @@
           "in_service": "lithium 2029, zinc 2030"
         }
       }
+    },
+    {
+      "id": "eia-70967",
+      "name": "Panama Energy Center",
+      "type": "bess",
+      "capacity_mw": 80,
+      "verdict": "confirmed",
+      "reason": null,
+      "reason_detail": null,
+      "source": {
+        "url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "title": "EIA-860M monthly generator inventory, november_generator2026",
+        "type": "eia",
+        "date": "2026-11",
+        "date_basis": "data_month"
+      },
+      "as_stated": {
+        "status": "under_construction",
+        "capacity_mw": 80,
+        "location": "Lancaster, NE",
+        "developer": "Panama Energy Center, LLC",
+        "in_service": 2026
+      },
+      "quote": null,
+      "notes": "New in EIA-860M november_generator2026; the row is EIA's own record, ingested by the monthly refresh (Actions run 52362714750, PR #60).",
+      "fields": {
+        "source_date": {
+          "old": null,
+          "new": "2026-11",
+          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+          "source_type": "eia",
+          "source_date": "2026-11",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_refresh"
+        }
+      },
+      "eia860m_check": {
+        "file": "november_generator2026",
+        "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "source_date": "2026-11",
+        "checked_at": "2026-12-29",
+        "result": "source_record",
+        "method": "row built from this file by scripts/ingest_eia.py in the Dec 28 refresh (PR #60); not an independent check"
+      },
+      "checked_at": "2026-12-29",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "ambiguous",
+        "reason_detail": "undated developer page shows 120 MW proposed",
+        "source_url": "https://www.nexteraenergyresources.com/panama-energy-center.html",
+        "source_title": "Panama Energy Center",
+        "source_date": null,
+        "source_type": "developer_release",
+        "notes": "NextEra page (undated) lists up to 304 MW solar and 120 MW battery, proposed. It differs from the row's 80 MW under construction but has no date, so it may predate the EIA record; held for review.",
+        "checked_at": "2026-12-29",
+        "as_stated": {
+          "status": "proposed",
+          "capacity_mw": 120,
+          "location": "Lancaster County, NE",
+          "developer": "NextEra Energy Resources",
+          "in_service": null
+        }
+      },
+      "flag": "NextEra's undated page lists Panama Energy Center at up to 120 MW battery, proposed; EIA gives 80 MW under construction (undated source, flagged, not changed)."
     },
     {
       "id": "iso-spp-gen-2024-sr10",
@@ -46298,6 +47280,134 @@
       }
     },
     {
+      "id": "eia-65869",
+      "name": "White Tail",
+      "type": "bess",
+      "capacity_mw": 74,
+      "verdict": "confirmed",
+      "reason": null,
+      "reason_detail": null,
+      "source": {
+        "url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "title": "EIA-860M monthly generator inventory, november_generator2026",
+        "type": "eia",
+        "date": "2026-11",
+        "date_basis": "data_month"
+      },
+      "as_stated": {
+        "status": "operating",
+        "capacity_mw": 74,
+        "location": "Martin, FL",
+        "developer": "Florida Power & Light Co",
+        "in_service": 2025
+      },
+      "quote": null,
+      "notes": "New in EIA-860M november_generator2026; the row is EIA's own record, ingested by the monthly refresh (Actions run 52362714750, PR #60).",
+      "fields": {
+        "source_date": {
+          "old": null,
+          "new": "2026-11",
+          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+          "source_type": "eia",
+          "source_date": "2026-11",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_refresh"
+        }
+      },
+      "eia860m_check": {
+        "file": "november_generator2026",
+        "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "source_date": "2026-11",
+        "checked_at": "2026-12-29",
+        "result": "source_record",
+        "method": "row built from this file by scripts/ingest_eia.py in the Dec 28 refresh (PR #60); not an independent check"
+      },
+      "checked_at": "2026-12-29",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "PSC filing covers solar only, no battery",
+        "source_url": "https://www.psc.state.fl.us/library/filings/2026/02016-2026/02016-2026.pdf",
+        "source_title": "FPL 2027 SoBRA testimony, Docket 20260001-EI",
+        "source_date": "2026-04-03",
+        "source_type": "state_puc_filing",
+        "notes": "Florida PSC filing lists White Tail Solar Energy Center (74.5 MW, Martin County) in service, but does not mention a battery at the site.",
+        "checked_at": "2026-12-29",
+        "as_stated": {
+          "status": "solar in service",
+          "capacity_mw": 74.5,
+          "location": "Martin County, FL",
+          "developer": "Florida Power & Light",
+          "in_service": "2024-01-31 (solar)"
+        }
+      }
+    },
+    {
+      "id": "eia-65883",
+      "name": "North Orange",
+      "type": "bess",
+      "capacity_mw": 74,
+      "verdict": "confirmed",
+      "reason": null,
+      "reason_detail": null,
+      "source": {
+        "url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "title": "EIA-860M monthly generator inventory, november_generator2026",
+        "type": "eia",
+        "date": "2026-11",
+        "date_basis": "data_month"
+      },
+      "as_stated": {
+        "status": "operating",
+        "capacity_mw": 74,
+        "location": "St Lucie, FL",
+        "developer": "Florida Power & Light Co",
+        "in_service": 2025
+      },
+      "quote": null,
+      "notes": "New in EIA-860M november_generator2026; the row is EIA's own record, ingested by the monthly refresh (Actions run 52362714750, PR #60).",
+      "fields": {
+        "source_date": {
+          "old": null,
+          "new": "2026-11",
+          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+          "source_type": "eia",
+          "source_date": "2026-11",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_refresh"
+        }
+      },
+      "eia860m_check": {
+        "file": "november_generator2026",
+        "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "source_date": "2026-11",
+        "checked_at": "2026-12-29",
+        "result": "source_record",
+        "method": "row built from this file by scripts/ingest_eia.py in the Dec 28 refresh (PR #60); not an independent check"
+      },
+      "checked_at": "2026-12-29",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "ambiguous",
+        "reason_detail": "PSC filing names hybrid site but no battery MW",
+        "source_url": "https://www.floridapsc.com/library/FILINGS/2025/01178-2025/01178-2025.pdf",
+        "source_title": "Direct testimony of Tim Oliver, Docket 20250011-EI",
+        "source_date": "2025-02-28",
+        "source_type": "state_puc_filing",
+        "notes": "FPL testimony lists North Orange Solar Energy Center as a hybrid solar and battery site in St. Lucie County with target COD April 2026, without battery MW. That target is older than the EIA operating 2025 record, so no change is proposed.",
+        "checked_at": "2026-12-29",
+        "as_stated": {
+          "status": "planned (target COD April 2026)",
+          "capacity_mw": null,
+          "location": "St. Lucie County, FL",
+          "developer": "Florida Power & Light",
+          "in_service": "2026-04 (target)"
+        }
+      }
+    },
+    {
       "id": "eia-65886",
       "name": "Tenmile Creek",
       "type": "bess",
@@ -46426,6 +47536,262 @@
       }
     },
     {
+      "id": "eia-65908",
+      "name": "Norton Creek",
+      "type": "bess",
+      "capacity_mw": 74,
+      "verdict": "confirmed",
+      "reason": null,
+      "reason_detail": null,
+      "source": {
+        "url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "title": "EIA-860M monthly generator inventory, november_generator2026",
+        "type": "eia",
+        "date": "2026-11",
+        "date_basis": "data_month"
+      },
+      "as_stated": {
+        "status": "operating",
+        "capacity_mw": 74,
+        "location": "Madison, FL",
+        "developer": "Florida Power & Light Co",
+        "in_service": 2025
+      },
+      "quote": null,
+      "notes": "New in EIA-860M november_generator2026; the row is EIA's own record, ingested by the monthly refresh (Actions run 52362714750, PR #60).",
+      "fields": {
+        "source_date": {
+          "old": null,
+          "new": "2026-11",
+          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+          "source_type": "eia",
+          "source_date": "2026-11",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_refresh"
+        }
+      },
+      "eia860m_check": {
+        "file": "november_generator2026",
+        "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "source_date": "2026-11",
+        "checked_at": "2026-12-29",
+        "result": "source_record",
+        "method": "row built from this file by scripts/ingest_eia.py in the Dec 28 refresh (PR #60); not an independent check"
+      },
+      "checked_at": "2026-12-29",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "PSC filing covers solar only, no battery",
+        "source_url": "https://www.psc.state.fl.us/library/filings/2026/02016-2026/02016-2026.pdf",
+        "source_title": "FPL 2027 SoBRA testimony, Docket 20260001-EI",
+        "source_date": "2026-04-03",
+        "source_type": "state_puc_filing",
+        "notes": "Florida PSC filing lists Norton Creek Solar Energy Center (74.5 MW, Madison County) in service, but does not mention a battery at the site.",
+        "checked_at": "2026-12-29",
+        "as_stated": {
+          "status": "solar in service",
+          "capacity_mw": 74.5,
+          "location": "Madison County, FL",
+          "developer": "Florida Power & Light",
+          "in_service": "2024-12-31 (solar)"
+        }
+      }
+    },
+    {
+      "id": "eia-65917",
+      "name": "Thomas Creek",
+      "type": "bess",
+      "capacity_mw": 74,
+      "verdict": "confirmed",
+      "reason": null,
+      "reason_detail": null,
+      "source": {
+        "url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "title": "EIA-860M monthly generator inventory, november_generator2026",
+        "type": "eia",
+        "date": "2026-11",
+        "date_basis": "data_month"
+      },
+      "as_stated": {
+        "status": "operating",
+        "capacity_mw": 74,
+        "location": "Nassau, FL",
+        "developer": "Florida Power & Light Co",
+        "in_service": 2025
+      },
+      "quote": null,
+      "notes": "New in EIA-860M november_generator2026; the row is EIA's own record, ingested by the monthly refresh (Actions run 52362714750, PR #60).",
+      "fields": {
+        "source_date": {
+          "old": null,
+          "new": "2026-11",
+          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+          "source_type": "eia",
+          "source_date": "2026-11",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_refresh"
+        }
+      },
+      "eia860m_check": {
+        "file": "november_generator2026",
+        "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "source_date": "2026-11",
+        "checked_at": "2026-12-29",
+        "result": "source_record",
+        "method": "row built from this file by scripts/ingest_eia.py in the Dec 28 refresh (PR #60); not an independent check"
+      },
+      "checked_at": "2026-12-29",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "PSC filings show solar only at this site",
+        "source_url": "https://www.psc.state.fl.us/library/filings/2026/02016-2026/02016-2026.pdf",
+        "source_title": "FPL 2027 SoBRA testimony, Docket 20260001-EI",
+        "source_date": "2026-04-03",
+        "source_type": "state_puc_filing",
+        "notes": "Florida PSC filings list Thomas Creek Solar Energy Center (74.5 MW, Nassau County) as solar only; the 2025 rate case testimony also lists it as solar only, so the battery is unconfirmed.",
+        "checked_at": "2026-12-29",
+        "as_stated": {
+          "status": "solar in service",
+          "capacity_mw": 74.5,
+          "location": "Nassau County, FL",
+          "developer": "Florida Power & Light",
+          "in_service": "2025-01-31 (solar)"
+        }
+      }
+    },
+    {
+      "id": "eia-65919",
+      "name": "Fawn",
+      "type": "bess",
+      "capacity_mw": 74,
+      "verdict": "confirmed",
+      "reason": null,
+      "reason_detail": null,
+      "source": {
+        "url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "title": "EIA-860M monthly generator inventory, november_generator2026",
+        "type": "eia",
+        "date": "2026-11",
+        "date_basis": "data_month"
+      },
+      "as_stated": {
+        "status": "operating",
+        "capacity_mw": 74,
+        "location": "Martin, FL",
+        "developer": "Florida Power & Light Co",
+        "in_service": 2025
+      },
+      "quote": null,
+      "notes": "New in EIA-860M november_generator2026; the row is EIA's own record, ingested by the monthly refresh (Actions run 52362714750, PR #60).",
+      "fields": {
+        "source_date": {
+          "old": null,
+          "new": "2026-11",
+          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+          "source_type": "eia",
+          "source_date": "2026-11",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_refresh"
+        }
+      },
+      "eia860m_check": {
+        "file": "november_generator2026",
+        "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "source_date": "2026-11",
+        "checked_at": "2026-12-29",
+        "result": "source_record",
+        "method": "row built from this file by scripts/ingest_eia.py in the Dec 28 refresh (PR #60); not an independent check"
+      },
+      "checked_at": "2026-12-29",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "ambiguous",
+        "reason_detail": "PSC filing lists hybrid solar and battery site, no battery MW",
+        "source_url": "https://www.floridapsc.com/library/FILINGS/2025/01178-2025/01178-2025.pdf",
+        "source_title": "Direct Testimony of Tim Oliver, FPL, Docket No. 20250011-EI (Exhibit TO-6)",
+        "source_date": "2025-02-28",
+        "source_type": "state_puc_filing",
+        "notes": "FPL's Feb 2025 rate case testimony lists this as a Hybrid Solar & Battery site in Martin County with target COD 2025-01 but gives no battery MW or MWh and no actual in-service date. The May 2026 regional planning council report on FPL's 2026 TYSP also names a Fawn Battery Storage Center in Martin County, without MW.",
+        "checked_at": "2026-12-29",
+        "as_stated": {
+          "status": "planned (target COD)",
+          "capacity_mw": null,
+          "location": "Martin County, FL",
+          "developer": "Florida Power & Light Co",
+          "in_service": "2025-01"
+        }
+      }
+    },
+    {
+      "id": "eia-65924",
+      "name": "Nature Trail",
+      "type": "bess",
+      "capacity_mw": 74,
+      "verdict": "confirmed",
+      "reason": null,
+      "reason_detail": null,
+      "source": {
+        "url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "title": "EIA-860M monthly generator inventory, november_generator2026",
+        "type": "eia",
+        "date": "2026-11",
+        "date_basis": "data_month"
+      },
+      "as_stated": {
+        "status": "operating",
+        "capacity_mw": 74,
+        "location": "Baker, FL",
+        "developer": "Florida Power & Light Co",
+        "in_service": 2025
+      },
+      "quote": null,
+      "notes": "New in EIA-860M november_generator2026; the row is EIA's own record, ingested by the monthly refresh (Actions run 52362714750, PR #60).",
+      "fields": {
+        "source_date": {
+          "old": null,
+          "new": "2026-11",
+          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+          "source_type": "eia",
+          "source_date": "2026-11",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_refresh"
+        }
+      },
+      "eia860m_check": {
+        "file": "november_generator2026",
+        "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "source_date": "2026-11",
+        "checked_at": "2026-12-29",
+        "result": "source_record",
+        "method": "row built from this file by scripts/ingest_eia.py in the Dec 28 refresh (PR #60); not an independent check"
+      },
+      "checked_at": "2026-12-29",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "no battery record found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "FPL PSC filings list Nature Trail only as a 74.5 MW Baker County solar site in service March 2024; no filing found that names a battery there.",
+        "checked_at": "2026-12-29",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
+    },
+    {
       "id": "eia-65927",
       "name": "Fourmile Creek",
       "type": "bess",
@@ -46486,6 +47852,326 @@
           "location": null,
           "developer": null,
           "in_service": null
+        }
+      }
+    },
+    {
+      "id": "eia-67672",
+      "name": "Cedar Trail",
+      "type": "bess",
+      "capacity_mw": 74,
+      "verdict": "confirmed",
+      "reason": null,
+      "reason_detail": null,
+      "source": {
+        "url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "title": "EIA-860M monthly generator inventory, november_generator2026",
+        "type": "eia",
+        "date": "2026-11",
+        "date_basis": "data_month"
+      },
+      "as_stated": {
+        "status": "operating",
+        "capacity_mw": 74,
+        "location": "Baker, FL",
+        "developer": "Florida Power & Light Co",
+        "in_service": 2025
+      },
+      "quote": null,
+      "notes": "New in EIA-860M november_generator2026; the row is EIA's own record, ingested by the monthly refresh (Actions run 52362714750, PR #60).",
+      "fields": {
+        "source_date": {
+          "old": null,
+          "new": "2026-11",
+          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+          "source_type": "eia",
+          "source_date": "2026-11",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_refresh"
+        }
+      },
+      "eia860m_check": {
+        "file": "november_generator2026",
+        "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "source_date": "2026-11",
+        "checked_at": "2026-12-29",
+        "result": "source_record",
+        "method": "row built from this file by scripts/ingest_eia.py in the Dec 28 refresh (PR #60); not an independent check"
+      },
+      "checked_at": "2026-12-29",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "no battery record found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "FPL PSC filings list Cedar Trail only as a 74.5 MW Baker County solar site; no filing found that names a battery there.",
+        "checked_at": "2026-12-29",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
+    },
+    {
+      "id": "eia-68818",
+      "name": "Sand Pine",
+      "type": "bess",
+      "capacity_mw": 74,
+      "verdict": "confirmed",
+      "reason": null,
+      "reason_detail": null,
+      "source": {
+        "url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "title": "EIA-860M monthly generator inventory, november_generator2026",
+        "type": "eia",
+        "date": "2026-11",
+        "date_basis": "data_month"
+      },
+      "as_stated": {
+        "status": "operating",
+        "capacity_mw": 74,
+        "location": "Calhoun, FL",
+        "developer": "Florida Power & Light Co",
+        "in_service": 2025
+      },
+      "quote": null,
+      "notes": "New in EIA-860M november_generator2026; the row is EIA's own record, ingested by the monthly refresh (Actions run 52362714750, PR #60).",
+      "fields": {
+        "source_date": {
+          "old": null,
+          "new": "2026-11",
+          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+          "source_type": "eia",
+          "source_date": "2026-11",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_refresh"
+        }
+      },
+      "eia860m_check": {
+        "file": "november_generator2026",
+        "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "source_date": "2026-11",
+        "checked_at": "2026-12-29",
+        "result": "source_record",
+        "method": "row built from this file by scripts/ingest_eia.py in the Dec 28 refresh (PR #60); not an independent check"
+      },
+      "checked_at": "2026-12-29",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "ambiguous",
+        "reason_detail": "PSC filing lists hybrid solar and battery site, no battery MW",
+        "source_url": "https://www.floridapsc.com/library/FILINGS/2025/01178-2025/01178-2025.pdf",
+        "source_title": "Direct Testimony of Tim Oliver, FPL, Docket No. 20250011-EI (Exhibit TO-6)",
+        "source_date": "2025-02-28",
+        "source_type": "state_puc_filing",
+        "notes": "FPL's Feb 2025 rate case testimony lists this as a Hybrid Solar & Battery site in Calhoun County with target COD 2026-04 but gives no battery MW or MWh and no actual in-service date. The target date is later than the row's 2025 year_online, but it is an older planning date, so no change is proposed.",
+        "checked_at": "2026-12-29",
+        "as_stated": {
+          "status": "planned (target COD)",
+          "capacity_mw": null,
+          "location": "Calhoun County, FL",
+          "developer": "Florida Power & Light Co",
+          "in_service": "2026-04"
+        }
+      }
+    },
+    {
+      "id": "eia-68819",
+      "name": "Sea Grape",
+      "type": "bess",
+      "capacity_mw": 74,
+      "verdict": "confirmed",
+      "reason": null,
+      "reason_detail": null,
+      "source": {
+        "url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "title": "EIA-860M monthly generator inventory, november_generator2026",
+        "type": "eia",
+        "date": "2026-11",
+        "date_basis": "data_month"
+      },
+      "as_stated": {
+        "status": "operating",
+        "capacity_mw": 74,
+        "location": "St Lucie, FL",
+        "developer": "Florida Power & Light Co",
+        "in_service": 2025
+      },
+      "quote": null,
+      "notes": "New in EIA-860M november_generator2026; the row is EIA's own record, ingested by the monthly refresh (Actions run 52362714750, PR #60).",
+      "fields": {
+        "source_date": {
+          "old": null,
+          "new": "2026-11",
+          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+          "source_type": "eia",
+          "source_date": "2026-11",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_refresh"
+        }
+      },
+      "eia860m_check": {
+        "file": "november_generator2026",
+        "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "source_date": "2026-11",
+        "checked_at": "2026-12-29",
+        "result": "source_record",
+        "method": "row built from this file by scripts/ingest_eia.py in the Dec 28 refresh (PR #60); not an independent check"
+      },
+      "checked_at": "2026-12-29",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "ambiguous",
+        "reason_detail": "PSC filing lists hybrid solar and battery site, no battery MW",
+        "source_url": "https://www.floridapsc.com/library/FILINGS/2025/01178-2025/01178-2025.pdf",
+        "source_title": "Direct Testimony of Tim Oliver, FPL, Docket No. 20250011-EI (Exhibit TO-6)",
+        "source_date": "2025-02-28",
+        "source_type": "state_puc_filing",
+        "notes": "FPL's Feb 2025 rate case testimony lists this as a Hybrid Solar & Battery site in St. Lucie County with target COD 2026-04 but gives no battery MW or MWh and no actual in-service date. The 2026 regional planning council report names a Sea Grape Battery Storage Center (3 acres); a secondary tracker lists April 2026 operation, so year_online 2025 is worth checking against EIA.",
+        "checked_at": "2026-12-29",
+        "as_stated": {
+          "status": "planned (target COD)",
+          "capacity_mw": null,
+          "location": "St. Lucie County, FL",
+          "developer": "Florida Power & Light Co",
+          "in_service": "2026-04"
+        }
+      }
+    },
+    {
+      "id": "eia-68820",
+      "name": "Big Brook",
+      "type": "bess",
+      "capacity_mw": 74,
+      "verdict": "confirmed",
+      "reason": null,
+      "reason_detail": null,
+      "source": {
+        "url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "title": "EIA-860M monthly generator inventory, november_generator2026",
+        "type": "eia",
+        "date": "2026-11",
+        "date_basis": "data_month"
+      },
+      "as_stated": {
+        "status": "operating",
+        "capacity_mw": 74,
+        "location": "Calhoun, FL",
+        "developer": "Florida Power & Light Co",
+        "in_service": 2025
+      },
+      "quote": null,
+      "notes": "New in EIA-860M november_generator2026; the row is EIA's own record, ingested by the monthly refresh (Actions run 52362714750, PR #60).",
+      "fields": {
+        "source_date": {
+          "old": null,
+          "new": "2026-11",
+          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+          "source_type": "eia",
+          "source_date": "2026-11",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_refresh"
+        }
+      },
+      "eia860m_check": {
+        "file": "november_generator2026",
+        "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "source_date": "2026-11",
+        "checked_at": "2026-12-29",
+        "result": "source_record",
+        "method": "row built from this file by scripts/ingest_eia.py in the Dec 28 refresh (PR #60); not an independent check"
+      },
+      "checked_at": "2026-12-29",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "ambiguous",
+        "reason_detail": "PSC filing lists hybrid solar and battery site, no battery MW",
+        "source_url": "https://www.floridapsc.com/library/FILINGS/2025/01178-2025/01178-2025.pdf",
+        "source_title": "Direct Testimony of Tim Oliver, FPL, Docket No. 20250011-EI (Exhibit TO-6)",
+        "source_date": "2025-02-28",
+        "source_type": "state_puc_filing",
+        "notes": "FPL's Feb 2025 rate case testimony lists this as a Hybrid Solar & Battery site in Calhoun County with target COD 2026-01 but gives no battery MW or MWh and no actual in-service date. FPL's April 2026 fuel testimony lists the Big Brook solar site in service 1/31/2026, so year_online 2025 is worth checking against EIA.",
+        "checked_at": "2026-12-29",
+        "as_stated": {
+          "status": "planned (target COD)",
+          "capacity_mw": null,
+          "location": "Calhoun County, FL",
+          "developer": "Florida Power & Light Co",
+          "in_service": "2026-01"
+        }
+      }
+    },
+    {
+      "id": "eia-68821",
+      "name": "Clover FL",
+      "type": "bess",
+      "capacity_mw": 74,
+      "verdict": "confirmed",
+      "reason": null,
+      "reason_detail": null,
+      "source": {
+        "url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "title": "EIA-860M monthly generator inventory, november_generator2026",
+        "type": "eia",
+        "date": "2026-11",
+        "date_basis": "data_month"
+      },
+      "as_stated": {
+        "status": "operating",
+        "capacity_mw": 74,
+        "location": "St Lucie, FL",
+        "developer": "Florida Power & Light Co",
+        "in_service": 2025
+      },
+      "quote": null,
+      "notes": "New in EIA-860M november_generator2026; the row is EIA's own record, ingested by the monthly refresh (Actions run 52362714750, PR #60).",
+      "fields": {
+        "source_date": {
+          "old": null,
+          "new": "2026-11",
+          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+          "source_type": "eia",
+          "source_date": "2026-11",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_refresh"
+        }
+      },
+      "eia860m_check": {
+        "file": "november_generator2026",
+        "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "source_date": "2026-11",
+        "checked_at": "2026-12-29",
+        "result": "source_record",
+        "method": "row built from this file by scripts/ingest_eia.py in the Dec 28 refresh (PR #60); not an independent check"
+      },
+      "checked_at": "2026-12-29",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "ambiguous",
+        "reason_detail": "PSC filing lists hybrid solar and battery site, no battery MW",
+        "source_url": "https://www.floridapsc.com/library/FILINGS/2025/01178-2025/01178-2025.pdf",
+        "source_title": "Direct Testimony of Tim Oliver, FPL, Docket No. 20250011-EI (Exhibit TO-6)",
+        "source_date": "2025-02-28",
+        "source_type": "state_puc_filing",
+        "notes": "FPL's Feb 2025 rate case testimony lists this as a Hybrid Solar & Battery site in St. Lucie County with target COD 2026-04 but gives no battery MW or MWh and no actual in-service date. The 2026 regional planning council report names a Clover Battery Storage Center (3 acres) in St. Lucie County, without MW.",
+        "checked_at": "2026-12-29",
+        "as_stated": {
+          "status": "planned (target COD)",
+          "capacity_mw": null,
+          "location": "St. Lucie County, FL",
+          "developer": "Florida Power & Light Co",
+          "in_service": "2026-04"
         }
       }
     },
@@ -50670,6 +52356,90 @@
       }
     },
     {
+      "id": "eia-71048",
+      "name": "Wythe BESS, LLC",
+      "type": "bess",
+      "capacity_mw": 52,
+      "verdict": "changed",
+      "reason": null,
+      "reason_detail": null,
+      "source": {
+        "url": "https://americas.rwe.com/our-energy/storage/storage-projects-and-locations/wythe-county-bess/",
+        "title": "Wythe County BESS (RWE Americas project page)",
+        "type": "developer_release",
+        "date": "2024-06",
+        "date_basis": "published"
+      },
+      "as_stated": {
+        "status": "under_construction",
+        "capacity_mw": 52,
+        "location": "Wythe, VA",
+        "developer": "RWE Americas, LLC",
+        "in_service": 2027
+      },
+      "quote": null,
+      "notes": "New in EIA-860M november_generator2026; a primary source differs (web check 2026-12-29). RWE's project page gives 52 MW and 208.8 MWh with commercial operation by mid-2027, matching the row; it adds the MWh. Its 'in development' status predates the planned mid-2026 construction start, so the row's under_construction status is kept.",
+      "fields": {
+        "source_date": {
+          "old": null,
+          "new": "2024-06",
+          "source_url": "https://americas.rwe.com/our-energy/storage/storage-projects-and-locations/wythe-county-bess/",
+          "source_type": "developer_release",
+          "source_date": "2024-06",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_overrides"
+        },
+        "capacity_mwh": {
+          "old": null,
+          "new": 208.8,
+          "source_url": "https://americas.rwe.com/our-energy/storage/storage-projects-and-locations/wythe-county-bess/",
+          "source_type": "developer_release",
+          "source_date": "2024-06",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_overrides"
+        },
+        "source": {
+          "old": "https://www.eia.gov/electricity/data/eia860m/",
+          "new": "https://americas.rwe.com/our-energy/storage/storage-projects-and-locations/wythe-county-bess/",
+          "source_url": "https://americas.rwe.com/our-energy/storage/storage-projects-and-locations/wythe-county-bess/",
+          "source_type": "developer_release",
+          "source_date": "2024-06",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_overrides"
+        }
+      },
+      "eia860m_check": {
+        "file": "november_generator2026",
+        "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "source_date": "2026-11",
+        "checked_at": "2026-12-29",
+        "result": "source_record",
+        "method": "row built from this file by scripts/ingest_eia.py in the Dec 28 refresh (PR #60); not an independent check"
+      },
+      "checked_at": "2026-12-29",
+      "web_check": {
+        "verdict": "changed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://americas.rwe.com/our-energy/storage/storage-projects-and-locations/wythe-county-bess/",
+        "source_title": "Wythe County BESS (RWE Americas project page)",
+        "source_date": "2024-06",
+        "source_type": "developer_release",
+        "notes": "RWE's project page gives 52 MW and 208.8 MWh with commercial operation by mid-2027, matching the row; it adds the MWh. Its 'in development' status predates the planned mid-2026 construction start, so the row's under_construction status is kept.",
+        "checked_at": "2026-12-29",
+        "as_stated": {
+          "status": "in development (construction from mid-2026, COD by mid-2027)",
+          "capacity_mw": 52,
+          "location": "669 Electric Ln., Max Meadows, Wythe County, VA",
+          "developer": "RWE",
+          "in_service": "mid-2027"
+        }
+      }
+    },
+    {
       "id": "eia-69121",
       "name": "Deer Creek Hybrid",
       "type": "bess",
@@ -53254,7 +55024,14 @@
           "developer": "Two Oaks Solar",
           "in_service": null
         }
-      }
+      },
+      "eia_file_status": {
+        "file": "november_generator2026",
+        "listed": false,
+        "checked_at": "2026-12-29",
+        "note": "Not in EIA-860M november_generator2026, so the Dec 28 refresh (PR #60) left it out of projects.json. Kept in staging; no removal staged."
+      },
+      "flag": "No longer listed in EIA-860M november_generator2026 (was in october_generator2026); not in live data since the Dec 28 refresh. Kept here; no removal staged."
     },
     {
       "id": "eia-67983",
@@ -57823,6 +59600,70 @@
         "source_type": null,
         "notes": "Search found trackers only; the Adams County BESS submittal in results is the separate Prairie Pass Energy Storage project, not Prairie Center Energy.",
         "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
+    },
+    {
+      "id": "eia-71020",
+      "name": "Hoke Solar Project",
+      "type": "bess",
+      "capacity_mw": 33,
+      "verdict": "confirmed",
+      "reason": null,
+      "reason_detail": null,
+      "source": {
+        "url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "title": "EIA-860M monthly generator inventory, november_generator2026",
+        "type": "eia",
+        "date": "2026-11",
+        "date_basis": "data_month"
+      },
+      "as_stated": {
+        "status": "under_construction",
+        "capacity_mw": 33,
+        "location": "Gonzales, TX",
+        "developer": "Hoke Solar Project, LLC",
+        "in_service": 2027
+      },
+      "quote": null,
+      "notes": "New in EIA-860M november_generator2026; the row is EIA's own record, ingested by the monthly refresh (Actions run 52362714750, PR #60).",
+      "fields": {
+        "source_date": {
+          "old": null,
+          "new": "2026-11",
+          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+          "source_type": "eia",
+          "source_date": "2026-11",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_refresh"
+        }
+      },
+      "eia860m_check": {
+        "file": "november_generator2026",
+        "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "source_date": "2026-11",
+        "checked_at": "2026-12-29",
+        "result": "source_record",
+        "method": "row built from this file by scripts/ingest_eia.py in the Dec 28 refresh (PR #60); not an independent check"
+      },
+      "checked_at": "2026-12-29",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "searched, nothing found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "No developer, county or state record found for a Hoke Solar Project in Gonzales County, TX.",
+        "checked_at": "2026-12-29",
         "as_stated": {
           "status": null,
           "capacity_mw": null,
@@ -68352,6 +70193,70 @@
       }
     },
     {
+      "id": "eia-69552",
+      "name": "Danville VA BESS 2",
+      "type": "bess",
+      "capacity_mw": 11,
+      "verdict": "confirmed",
+      "reason": null,
+      "reason_detail": null,
+      "source": {
+        "url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "title": "EIA-860M monthly generator inventory, november_generator2026",
+        "type": "eia",
+        "date": "2026-11",
+        "date_basis": "data_month"
+      },
+      "as_stated": {
+        "status": "operating",
+        "capacity_mw": 11,
+        "location": "Pittsylvania, VA",
+        "developer": "Danville VA BESS 2 LLC",
+        "in_service": 2026
+      },
+      "quote": null,
+      "notes": "New in EIA-860M november_generator2026; the row is EIA's own record, ingested by the monthly refresh (Actions run 52362714750, PR #60).",
+      "fields": {
+        "source_date": {
+          "old": null,
+          "new": "2026-11",
+          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+          "source_type": "eia",
+          "source_date": "2026-11",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_refresh"
+        }
+      },
+      "eia860m_check": {
+        "file": "november_generator2026",
+        "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "source_date": "2026-11",
+        "checked_at": "2026-12-29",
+        "result": "source_record",
+        "method": "row built from this file by scripts/ingest_eia.py in the Dec 28 refresh (PR #60); not an independent check"
+      },
+      "checked_at": "2026-12-29",
+      "web_check": {
+        "verdict": "confirmed",
+        "reason": null,
+        "reason_detail": null,
+        "source_url": "https://www.businesswire.com/news/home/20250423481583/en",
+        "source_title": "After Successful First Project Lightshift Energy to Develop Second Battery Project in Danville VA",
+        "source_date": "2025-04-23",
+        "source_type": "developer_release",
+        "notes": "Lightshift's release gives 11 MW for Danville II with Danville Utilities, expected online Q2 2026, matching the row's capacity and 2026 year. The release predates operation, so operating status rests on EIA.",
+        "checked_at": "2026-12-29",
+        "as_stated": {
+          "status": "permitted, expected online Q2 2026",
+          "capacity_mw": 11,
+          "location": "Danville, VA",
+          "developer": "Lightshift Energy",
+          "in_service": "2026-Q2"
+        }
+      }
+    },
+    {
       "id": "eia-69988",
       "name": "Warsaw 2 Energy Storage",
       "type": "bess",
@@ -76382,7 +78287,14 @@
           "developer": "REX Storage Holdings (Regis Energy Partners and Excelsior Energy Capital)",
           "in_service": null
         }
-      }
+      },
+      "eia_file_status": {
+        "file": "november_generator2026",
+        "listed": false,
+        "checked_at": "2026-12-29",
+        "note": "Not in EIA-860M november_generator2026, so the Dec 28 refresh (PR #60) left it out of projects.json. Kept in staging; no removal staged."
+      },
+      "flag": "No longer listed in EIA-860M november_generator2026 (was in october_generator2026); not in live data since the Dec 28 refresh. Kept here; no removal staged."
     },
     {
       "id": "eia-69341",
@@ -79365,6 +81277,198 @@
       }
     },
     {
+      "id": "eia-71007",
+      "name": "CF BESS Seven",
+      "type": "bess",
+      "capacity_mw": 10,
+      "verdict": "confirmed",
+      "reason": null,
+      "reason_detail": null,
+      "source": {
+        "url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "title": "EIA-860M monthly generator inventory, november_generator2026",
+        "type": "eia",
+        "date": "2026-11",
+        "date_basis": "data_month"
+      },
+      "as_stated": {
+        "status": "planned",
+        "capacity_mw": 10,
+        "location": "Hidalgo, TX",
+        "developer": "CF BESS Seven LLC",
+        "in_service": 2027
+      },
+      "quote": null,
+      "notes": "New in EIA-860M november_generator2026; the row is EIA's own record, ingested by the monthly refresh (Actions run 52362714750, PR #60).",
+      "fields": {
+        "source_date": {
+          "old": null,
+          "new": "2026-11",
+          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+          "source_type": "eia",
+          "source_date": "2026-11",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_refresh"
+        }
+      },
+      "eia860m_check": {
+        "file": "november_generator2026",
+        "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "source_date": "2026-11",
+        "checked_at": "2026-12-29",
+        "result": "source_record",
+        "method": "row built from this file by scripts/ingest_eia.py in the Dec 28 refresh (PR #60); not an independent check"
+      },
+      "checked_at": "2026-12-29",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "searched, nothing found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "No developer, county or state record found for this CF BESS LLC project in Texas.",
+        "checked_at": "2026-12-29",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
+    },
+    {
+      "id": "eia-71008",
+      "name": "CF BESS Two",
+      "type": "bess",
+      "capacity_mw": 10,
+      "verdict": "confirmed",
+      "reason": null,
+      "reason_detail": null,
+      "source": {
+        "url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "title": "EIA-860M monthly generator inventory, november_generator2026",
+        "type": "eia",
+        "date": "2026-11",
+        "date_basis": "data_month"
+      },
+      "as_stated": {
+        "status": "planned",
+        "capacity_mw": 10,
+        "location": "Williamson, TX",
+        "developer": "CF BESS Two, LLC",
+        "in_service": 2027
+      },
+      "quote": null,
+      "notes": "New in EIA-860M november_generator2026; the row is EIA's own record, ingested by the monthly refresh (Actions run 52362714750, PR #60).",
+      "fields": {
+        "source_date": {
+          "old": null,
+          "new": "2026-11",
+          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+          "source_type": "eia",
+          "source_date": "2026-11",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_refresh"
+        }
+      },
+      "eia860m_check": {
+        "file": "november_generator2026",
+        "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "source_date": "2026-11",
+        "checked_at": "2026-12-29",
+        "result": "source_record",
+        "method": "row built from this file by scripts/ingest_eia.py in the Dec 28 refresh (PR #60); not an independent check"
+      },
+      "checked_at": "2026-12-29",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "searched, nothing found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "No developer, county or state record found for this CF BESS LLC project in Texas.",
+        "checked_at": "2026-12-29",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
+    },
+    {
+      "id": "eia-71010",
+      "name": "CF BESS Ten",
+      "type": "bess",
+      "capacity_mw": 10,
+      "verdict": "confirmed",
+      "reason": null,
+      "reason_detail": null,
+      "source": {
+        "url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "title": "EIA-860M monthly generator inventory, november_generator2026",
+        "type": "eia",
+        "date": "2026-11",
+        "date_basis": "data_month"
+      },
+      "as_stated": {
+        "status": "planned",
+        "capacity_mw": 10,
+        "location": "Hidalgo, TX",
+        "developer": "CF BESS Ten LLC",
+        "in_service": 2027
+      },
+      "quote": null,
+      "notes": "New in EIA-860M november_generator2026; the row is EIA's own record, ingested by the monthly refresh (Actions run 52362714750, PR #60).",
+      "fields": {
+        "source_date": {
+          "old": null,
+          "new": "2026-11",
+          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+          "source_type": "eia",
+          "source_date": "2026-11",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_refresh"
+        }
+      },
+      "eia860m_check": {
+        "file": "november_generator2026",
+        "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "source_date": "2026-11",
+        "checked_at": "2026-12-29",
+        "result": "source_record",
+        "method": "row built from this file by scripts/ingest_eia.py in the Dec 28 refresh (PR #60); not an independent check"
+      },
+      "checked_at": "2026-12-29",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "searched, nothing found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "No developer, county or state record found for this CF BESS LLC project in Texas.",
+        "checked_at": "2026-12-29",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
+    },
+    {
       "id": "bess-duke-mountain-pole-nc",
       "name": "Mountain Pole BESS",
       "type": "bess",
@@ -82035,6 +84139,71 @@
           "in_service": null
         }
       }
+    },
+    {
+      "id": "eia-71066",
+      "name": "MOC-1 High Performance Compute Center",
+      "type": "bess",
+      "capacity_mw": 6,
+      "verdict": "confirmed",
+      "reason": null,
+      "reason_detail": null,
+      "source": {
+        "url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "title": "EIA-860M monthly generator inventory, november_generator2026",
+        "type": "eia",
+        "date": "2026-11",
+        "date_basis": "data_month"
+      },
+      "as_stated": {
+        "status": "planned",
+        "capacity_mw": 6,
+        "location": "Spartanburg, SC",
+        "developer": "Valara Holdings, LLC",
+        "in_service": 2027
+      },
+      "quote": null,
+      "notes": "New in EIA-860M november_generator2026; the row is EIA's own record, ingested by the monthly refresh (Actions run 52362714750, PR #60).",
+      "fields": {
+        "source_date": {
+          "old": null,
+          "new": "2026-11",
+          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+          "source_type": "eia",
+          "source_date": "2026-11",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_refresh"
+        }
+      },
+      "eia860m_check": {
+        "file": "november_generator2026",
+        "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "source_date": "2026-11",
+        "checked_at": "2026-12-29",
+        "result": "source_record",
+        "method": "row built from this file by scripts/ingest_eia.py in the Dec 28 refresh (PR #60); not an independent check"
+      },
+      "checked_at": "2026-12-29",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "ambiguous",
+        "reason_detail": "state air permit lists gas turbines, no battery",
+        "source_url": "https://www.des.sc.gov/sites/des/files/Documents/BAQ/Valara/Application.pdf",
+        "source_title": "Valara Holdings High Performance Compute Center air permit application (SC DES)",
+        "source_date": "2026-04-23",
+        "source_type": "county_or_state_gov",
+        "notes": "The SC DES air permit application covers gas generators and combustion turbines at the data center site but does not mention battery storage, so the 6 MW battery could not be confirmed.",
+        "checked_at": "2026-12-29",
+        "as_stated": {
+          "status": "permit application",
+          "capacity_mw": null,
+          "location": "4000 S Pine Street, Spartanburg, SC",
+          "developer": "Valara Holdings",
+          "in_service": null
+        }
+      },
+      "flag": "SC DES air permit for this data center site lists gas turbines and no battery (flagged, not changed)."
     },
     {
       "id": "eia-62644",
@@ -85904,6 +88073,134 @@
         "source_type": null,
         "notes": "No Madison Energy or state source naming Willard ZPB 414 was found.",
         "checked_at": "2026-12-18",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
+    },
+    {
+      "id": "eia-70989",
+      "name": "Lunenburg BESS",
+      "type": "bess",
+      "capacity_mw": 5,
+      "verdict": "confirmed",
+      "reason": null,
+      "reason_detail": null,
+      "source": {
+        "url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "title": "EIA-860M monthly generator inventory, november_generator2026",
+        "type": "eia",
+        "date": "2026-11",
+        "date_basis": "data_month"
+      },
+      "as_stated": {
+        "status": "under_construction",
+        "capacity_mw": 5,
+        "location": "Worcester, MA",
+        "developer": "Aligned Solar Partners 6 LP",
+        "in_service": 2026
+      },
+      "quote": null,
+      "notes": "New in EIA-860M november_generator2026; the row is EIA's own record, ingested by the monthly refresh (Actions run 52362714750, PR #60).",
+      "fields": {
+        "source_date": {
+          "old": null,
+          "new": "2026-11",
+          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+          "source_type": "eia",
+          "source_date": "2026-11",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_refresh"
+        }
+      },
+      "eia860m_check": {
+        "file": "november_generator2026",
+        "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "source_date": "2026-11",
+        "checked_at": "2026-12-29",
+        "result": "source_record",
+        "method": "row built from this file by scripts/ingest_eia.py in the Dec 28 refresh (PR #60); not an independent check"
+      },
+      "checked_at": "2026-12-29",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "searched, nothing found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "No developer, state or town record found for a Lunenburg BESS by Aligned Solar Partners.",
+        "checked_at": "2026-12-29",
+        "as_stated": {
+          "status": null,
+          "capacity_mw": null,
+          "location": null,
+          "developer": null,
+          "in_service": null
+        }
+      }
+    },
+    {
+      "id": "eia-70994",
+      "name": "BWC Dumplin Brook, LLC",
+      "type": "bess",
+      "capacity_mw": 5,
+      "verdict": "confirmed",
+      "reason": null,
+      "reason_detail": null,
+      "source": {
+        "url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "title": "EIA-860M monthly generator inventory, november_generator2026",
+        "type": "eia",
+        "date": "2026-11",
+        "date_basis": "data_month"
+      },
+      "as_stated": {
+        "status": "operating",
+        "capacity_mw": 5,
+        "location": "Hampden, MA",
+        "developer": "BlueWave Energy",
+        "in_service": 2023
+      },
+      "quote": null,
+      "notes": "New in EIA-860M november_generator2026; the row is EIA's own record, ingested by the monthly refresh (Actions run 52362714750, PR #60).",
+      "fields": {
+        "source_date": {
+          "old": null,
+          "new": "2026-11",
+          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+          "source_type": "eia",
+          "source_date": "2026-11",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_refresh"
+        }
+      },
+      "eia860m_check": {
+        "file": "november_generator2026",
+        "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "source_date": "2026-11",
+        "checked_at": "2026-12-29",
+        "result": "source_record",
+        "method": "row built from this file by scripts/ingest_eia.py in the Dec 28 refresh (PR #60); not an independent check"
+      },
+      "checked_at": "2026-12-29",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "searched, nothing found",
+        "source_url": null,
+        "source_title": null,
+        "source_date": null,
+        "source_type": null,
+        "notes": "No BlueWave, state or town record found for Dumplin Brook battery storage.",
+        "checked_at": "2026-12-29",
         "as_stated": {
           "status": null,
           "capacity_mw": null,
@@ -98041,6 +100338,70 @@
       }
     },
     {
+      "id": "eia-67283",
+      "name": "Six Flags Magic Mountain",
+      "type": "bess",
+      "capacity_mw": 2,
+      "verdict": "confirmed",
+      "reason": null,
+      "reason_detail": null,
+      "source": {
+        "url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "title": "EIA-860M monthly generator inventory, november_generator2026",
+        "type": "eia",
+        "date": "2026-11",
+        "date_basis": "data_month"
+      },
+      "as_stated": {
+        "status": "operating",
+        "capacity_mw": 2,
+        "location": "Los Angeles, CA",
+        "developer": "Magic Mountain Parkway Solar Project 2023, LLC",
+        "in_service": 2026
+      },
+      "quote": null,
+      "notes": "New in EIA-860M november_generator2026; the row is EIA's own record, ingested by the monthly refresh (Actions run 52362714750, PR #60).",
+      "fields": {
+        "source_date": {
+          "old": null,
+          "new": "2026-11",
+          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+          "source_type": "eia",
+          "source_date": "2026-11",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_refresh"
+        }
+      },
+      "eia860m_check": {
+        "file": "november_generator2026",
+        "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "source_date": "2026-11",
+        "checked_at": "2026-12-29",
+        "result": "source_record",
+        "method": "row built from this file by scripts/ingest_eia.py in the Dec 28 refresh (PR #60); not an independent check"
+      },
+      "checked_at": "2026-12-29",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "no public source",
+        "reason_detail": "press only",
+        "source_url": "https://www.solarpowerworldonline.com/2026/10/six-flags-brings-new-meaning-to-solarcoaster-with-completed-pv-project/",
+        "source_title": "Six Flags brings new meaning to solarcoaster with completed PV project",
+        "source_date": "2026-10-02",
+        "source_type": "secondary_press",
+        "notes": "Trade press reports a 2 MW / 8 MWh battery energized with the 12.37 MW carport in October 2026, consistent with the row; no primary release found.",
+        "checked_at": "2026-12-29",
+        "as_stated": {
+          "status": "operating (energized Oct 2026)",
+          "capacity_mw": 2,
+          "location": "Six Flags Magic Mountain, Valencia, CA",
+          "developer": "Solar Optimum",
+          "in_service": "2026-10"
+        }
+      }
+    },
+    {
       "id": "eia-67457",
       "name": "665 Scenic Highway",
       "type": "bess",
@@ -99549,6 +101910,134 @@
           "location": "Yorktown, NY",
           "developer": "Calibrant",
           "in_service": null
+        }
+      }
+    },
+    {
+      "id": "eia-70993",
+      "name": "BWC Whitin Reservoir, LLC",
+      "type": "bess",
+      "capacity_mw": 2,
+      "verdict": "confirmed",
+      "reason": null,
+      "reason_detail": null,
+      "source": {
+        "url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "title": "EIA-860M monthly generator inventory, november_generator2026",
+        "type": "eia",
+        "date": "2026-11",
+        "date_basis": "data_month"
+      },
+      "as_stated": {
+        "status": "operating",
+        "capacity_mw": 2,
+        "location": "Worcester, MA",
+        "developer": "BlueWave Energy",
+        "in_service": 2025
+      },
+      "quote": null,
+      "notes": "New in EIA-860M november_generator2026; the row is EIA's own record, ingested by the monthly refresh (Actions run 52362714750, PR #60).",
+      "fields": {
+        "source_date": {
+          "old": null,
+          "new": "2026-11",
+          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+          "source_type": "eia",
+          "source_date": "2026-11",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_refresh"
+        }
+      },
+      "eia860m_check": {
+        "file": "november_generator2026",
+        "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "source_date": "2026-11",
+        "checked_at": "2026-12-29",
+        "result": "source_record",
+        "method": "row built from this file by scripts/ingest_eia.py in the Dec 28 refresh (PR #60); not an independent check"
+      },
+      "checked_at": "2026-12-29",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "ambiguous",
+        "reason_detail": "state record covers solar only, no storage",
+        "source_url": "https://www.mass.gov/doc/smang29257-bwc-whitin-reservoir/download",
+        "source_title": "ASTGU Annual Report, BWC Whitin Reservoir (MA DOER SMART)",
+        "source_date": "2025-12-01",
+        "source_type": "county_or_state_gov",
+        "notes": "The MA DOER SMART report shows a 2 MWac solar array with permission to operate April 18, 2025, matching the row's size and year, but it does not mention battery storage.",
+        "checked_at": "2026-12-29",
+        "as_stated": {
+          "status": "solar operating",
+          "capacity_mw": 2,
+          "location": null,
+          "developer": "BWC Whitin Reservoir, LLC",
+          "in_service": "2025-04-18"
+        }
+      }
+    },
+    {
+      "id": "eia-70996",
+      "name": "BWC Greene Brook, LLC",
+      "type": "bess",
+      "capacity_mw": 2,
+      "verdict": "confirmed",
+      "reason": null,
+      "reason_detail": null,
+      "source": {
+        "url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "title": "EIA-860M monthly generator inventory, november_generator2026",
+        "type": "eia",
+        "date": "2026-11",
+        "date_basis": "data_month"
+      },
+      "as_stated": {
+        "status": "operating",
+        "capacity_mw": 2,
+        "location": "Bristol, MA",
+        "developer": "BlueWave Energy",
+        "in_service": 2024
+      },
+      "quote": null,
+      "notes": "New in EIA-860M november_generator2026; the row is EIA's own record, ingested by the monthly refresh (Actions run 52362714750, PR #60).",
+      "fields": {
+        "source_date": {
+          "old": null,
+          "new": "2026-11",
+          "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+          "source_type": "eia",
+          "source_date": "2026-11",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "eia_refresh"
+        }
+      },
+      "eia860m_check": {
+        "file": "november_generator2026",
+        "source_url": "https://www.eia.gov/electricity/data/eia860m/xls/november_generator2026.xlsx",
+        "source_date": "2026-11",
+        "checked_at": "2026-12-29",
+        "result": "source_record",
+        "method": "row built from this file by scripts/ingest_eia.py in the Dec 28 refresh (PR #60); not an independent check"
+      },
+      "checked_at": "2026-12-29",
+      "web_check": {
+        "verdict": "could_not_verify",
+        "reason": "ambiguous",
+        "reason_detail": "state record covers solar only, no storage",
+        "source_url": "https://www.mass.gov/doc/smang45515-bwc-greene-brook-llc/download",
+        "source_title": "ASTGU Annual Report and Waiver Request, BWC Greene Brook (MA DOER SMART)",
+        "source_date": null,
+        "source_type": "county_or_state_gov",
+        "notes": "The MA DOER SMART report shows a 2,000 kW solar array with permission to operate April 15, 2024, matching the row's size and year, but it does not mention battery storage.",
+        "checked_at": "2026-12-29",
+        "as_stated": {
+          "status": "solar operating",
+          "capacity_mw": 2,
+          "location": null,
+          "developer": "BWC Greene Brook, LLC",
+          "in_service": "2024-04-15"
         }
       }
     },
@@ -108678,7 +111167,7 @@
     }
   ],
   "field_counts": {
-    "approved": 2210,
-    "held": 338
+    "approved": 2250,
+    "held": 340
   }
 }
