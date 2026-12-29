@@ -1,6 +1,6 @@
-# EIA dedupe log  2026-11-29T18:36:05Z
-# source=october_generator2026
-# inputs: eia=1517  bess-curated=122  iso-queue=142
+# EIA dedupe log  2026-12-28T18:54:27Z
+# source=november_generator2026
+# inputs: eia=1554  bess-curated=122  iso-queue=141
 
 DROP eia eia-141 (Agua Fria, AZ) -- matched bess bess-aps-aguafria (Agua Fria BESS) -- name dist=16.7km
 DROP eia eia-260 (Dynegy Moss Landing Power Plant Hybrid, CA) -- matched bess bess-moss-landing (Moss Landing Energy Storage Facility) -- proximity dist=0.4km
@@ -112,13 +112,13 @@ DROP eia eia-69803 (55 Drive BESS, NY) -- matched bess bess-ravenswood (Ravenswo
 DROP eia eia-70239 (South River BESS Phase 1, NJ) -- matched bess bess-esvolta-sayreville (Sayreville BESS) -- proximity dist=2.3km
 DROP eia eia-70244 (South River 2, NJ) -- matched bess bess-esvolta-sayreville (Sayreville BESS) -- proximity dist=2.2km
 DROP eia eia-70296 (Milltown Onsite BESS, NJ) -- matched bess bess-esvolta-sayreville (Sayreville BESS) -- proximity dist=6.3km
+DROP eia eia-71014 (CSU Pueblo, CO) -- matched bess bess-xcel-comanche (Comanche Solar + Storage) -- proximity dist=6.3km
 DROP eia eia-56998 (Pueblo Airport Generating Station, CO) -- matched bess bess-xcel-comanche (Comanche Solar + Storage) -- proximity dist=10.4km
 DROP eia eia-61331 (NISA Electric Generation Project, NY) -- matched bess bess-ravenswood (Ravenswood BESS) -- proximity dist=7.3km
 DROP eia eia-63506 (Solar Carver 3 Hybrid, MA) -- matched bess bess-onyx-massachusetts (Onyx Carver BESS) -- proximity dist=4.5km
 DROP eia eia-63541 (Solar Carver 1 Hybrid, MA) -- matched bess bess-onyx-massachusetts (Onyx Carver BESS) -- proximity dist=6.5km
 DROP eia eia-65842 (Clear Fork Creek Solar and BESS SLF, TX) -- matched bess bess-clear-fork (Clear Fork Creek Solar + BESS) -- name dist=455.2km
 DROP eia eia-66385 (Panther Branch Solar, LLC, NC) -- matched bess bess-ferc-qf23-1287-001 (Mt. Olive Solar Hybrid) -- proximity dist=7.7km
-DROP iso iso-ercot-21inr0505 (Ramsey Storage, TX) -- superseded by eia eia-66414 (Hecate Energy Ramsey Storage) -- cap 500MW~500MW dist=27.7km
 DROP eia eia-67784 (Vial BESS, TX) -- matched bess bess-engie-sunvalley (Sun Valley BESS) -- proximity dist=8.9km
 DROP eia eia-67894 (Bellefield 3 Solar and Battery Storage, CA) -- matched bess bess-edwards-sanborn (Edwards Sanborn Solar + Storage) -- proximity dist=5.5km
 DROP eia eia-68043 (Robeson Solar I, NC) -- matched bess bess-ferc-qf23-1302-001 (Cavalry Solar Hybrid) -- proximity dist=10.1km
@@ -146,4 +146,4 @@ DROP eia eia-70325 (Wintergreen D Clean Energy LLC, NY) -- matched bess bess-rav
 DROP eia eia-70463 (Westminster Reliability Project, LLC, CA) -- matched bess bess-alamitos (Alamitos BESS) -- proximity dist=8.2km
 DROP eia eia-70584 (SOSA Energy Center, TX) -- matched bess bess-sosa (SOSA Energy Center) -- name dist=16.1km
 
-# totals: eia_dropped_vs_bess=142  eia_kept=1375  iso_dropped_by_eia=1
+# totals: eia_dropped_vs_bess=143  eia_kept=1411  iso_dropped_by_eia=0

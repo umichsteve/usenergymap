@@ -46,9 +46,13 @@ PLANNED_STATUS_MAP = {
 }
 
 
+# EIA returns 403 to browser-style User-Agent strings sent by scripts (first seen
+# Dec 2026, which failed the scheduled refresh). An honest identifier is accepted.
+USER_AGENT = "usenergymap-refresh/1.0 (+https://usenergymap.com)"
+
 def is_workbook_url(url: str, timeout: int = 6) -> bool:
     req = urllib.request.Request(url, method="HEAD",
-                                 headers={"User-Agent": "Mozilla/5.0"})
+                                 headers={"User-Agent": USER_AGENT})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             return r.status == 200 and int(r.headers.get("Content-Length", 0)) > 1_000_000
@@ -56,7 +60,7 @@ def is_workbook_url(url: str, timeout: int = 6) -> bool:
         pass
 
     req = urllib.request.Request(url, headers={
-        "User-Agent": "Mozilla/5.0",
+        "User-Agent": USER_AGENT,
         "Range": "bytes=0-1023",
     })
     try:
@@ -88,7 +92,7 @@ def previous_month_slug(dt: datetime, months: list[str]) -> str:
 
 
 def latest_slug_from_release_page(months: list[str]) -> str | None:
-    req = urllib.request.Request(SOURCE_URL, headers={"User-Agent": "Mozilla/5.0"})
+    req = urllib.request.Request(SOURCE_URL, headers={"User-Agent": USER_AGENT})
     try:
         with urllib.request.urlopen(req, timeout=20) as r:
             html = r.read().decode("utf-8", errors="ignore")
@@ -147,7 +151,7 @@ def download(slug: str, url: str) -> Path:
     out = CACHE_DIR / f"{slug}.xlsx"
     if out.exists() and out.stat().st_size > 1_000_000:
         return out
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     print(f"[ingest] downloading {url}")
     with urllib.request.urlopen(req, timeout=90) as r:
         data = r.read()
