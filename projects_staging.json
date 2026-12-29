@@ -13327,7 +13327,29 @@
       },
       "quote": null,
       "notes": "S&P reported in May 2021 that NextEra had connected a 230 MW battery at its 250 MW McCoy Solar site in Riverside County, which matches MW and location but suggests year_online 2021, not 2023; MWh not stated. No BLM, EIA or NextEra primary release for McCoy storage was found (BLM releases found cover Desert Sunlight and Arlington instead).",
-      "fields": {},
+      "fields": {
+        "hidden": {
+          "old": null,
+          "source_url": null,
+          "source_type": "review_decision",
+          "source_date": "2026-12-18",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "projects_json",
+          "new": true,
+          "reason": "No primary source found in the Dec 4 web check, the Dec 13 EIA-860M check, or the Dec 18 recheck. Kept in projects.json, hidden from the site until a primary source is found (Steve, Dec 18)."
+        },
+        "hidden_reason": {
+          "old": null,
+          "source_url": null,
+          "source_type": "review_decision",
+          "source_date": "2026-12-18",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "projects_json",
+          "new": "no public source"
+        }
+      },
       "checked_at": "2026-12-04",
       "eia860m_check": {
         "file": "october_generator2026",
@@ -13337,8 +13359,7 @@
         "result": "could_not_verify",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)",
         "reason_detail": "other: no EIA-860M battery plant matches by name or within 10 km"
-      },
-      "hidden": true
+      }
     },
     {
       "id": "eia-65857",
@@ -16219,7 +16240,29 @@
       },
       "quote": null,
       "notes": "The only Hummingbird battery found is 'TX10 Hummingbird Storage' (EIA plant 65693), which aggregators citing EIA-860M list as Key Capture Energy, 100 MW / 227 MWh, Denton County, operating since 2024; no Eolian/Mitsubishi 200 MW Hummingbird in Llano County was found. No primary source was read, so nothing changed; reviewer should check EIA-860 plant 65693 and likely correct operator, county, capacity and year. Separately, an aggregator lists an esVolta-operated 'Hummingbird Energy Storage LLC' in CAISO (COD March 2026), which may be the project this record intended.",
-      "fields": {},
+      "fields": {
+        "hidden": {
+          "old": null,
+          "source_url": null,
+          "source_type": "review_decision",
+          "source_date": "2026-12-18",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "projects_json",
+          "new": true,
+          "reason": "No primary source found in the Dec 4 web check, the Dec 13 EIA-860M check, or the Dec 18 recheck. Kept in projects.json, hidden from the site until a primary source is found (Steve, Dec 18)."
+        },
+        "hidden_reason": {
+          "old": null,
+          "source_url": null,
+          "source_type": "review_decision",
+          "source_date": "2026-12-18",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "projects_json",
+          "new": "no public source"
+        }
+      },
       "checked_at": "2026-12-04",
       "eia860m_check": {
         "file": "october_generator2026",
@@ -16242,8 +16285,7 @@
           "same_project": false
         },
         "note": "Match is by proximity or a far name match, so EIA lists a different plant; not used."
-      },
-      "hidden": true
+      }
     },
     {
       "id": "bess-jupiter-callisto",
@@ -34876,7 +34918,29 @@
       },
       "quote": null,
       "notes": "No Xcel 'Aurora Solar + Storage' 100 MW/400 MWh in Sherburne County found. Xcel's Sherburne County storage in the MN PUC record is the Sherco South and West BESS (up to 600 MW/~2,400 MWh, Becker; site permit applied Dec 2025), a different project; record should be reviewed.",
-      "fields": {},
+      "fields": {
+        "hidden": {
+          "old": null,
+          "source_url": null,
+          "source_type": "review_decision",
+          "source_date": "2026-12-18",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "projects_json",
+          "new": true,
+          "reason": "No primary source found in the Dec 4 web check, the Dec 13 EIA-860M check, or the Dec 18 recheck. Kept in projects.json, hidden from the site until a primary source is found (Steve, Dec 18)."
+        },
+        "hidden_reason": {
+          "old": null,
+          "source_url": null,
+          "source_type": "review_decision",
+          "source_date": "2026-12-18",
+          "review": "approved",
+          "hold_reason": null,
+          "route": "projects_json",
+          "new": "no public source"
+        }
+      },
       "checked_at": "2026-12-04",
       "eia860m_check": {
         "file": "october_generator2026",
@@ -34886,8 +34950,7 @@
         "result": "could_not_verify",
         "method": "scripts/verify_bess_eia860m.py on Steve's Mac (PR #52)",
         "reason_detail": "other: no EIA-860M battery plant matches by name or within 10 km"
-      },
-      "hidden": true
+      }
     },
     {
       "id": "bess-cedar-creek",
