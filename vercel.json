@@ -115,6 +115,56 @@
       "source": "/operator/parliament-energy-holdings-llc",
       "destination": "/explore",
       "permanent": true
+    },
+    {
+      "source": "/operator/arizona-public-service",
+      "destination": "/explore",
+      "permanent": true
+    },
+    {
+      "source": "/operator/aypa-power",
+      "destination": "/explore",
+      "permanent": true
+    },
+    {
+      "source": "/operator/duke-energy",
+      "destination": "/explore",
+      "permanent": true
+    },
+    {
+      "source": "/operator/engie",
+      "destination": "/explore",
+      "permanent": true
+    },
+    {
+      "source": "/operator/esvolta",
+      "destination": "/explore",
+      "permanent": true
+    },
+    {
+      "source": "/operator/florida-power-light",
+      "destination": "/explore",
+      "permanent": true
+    },
+    {
+      "source": "/operator/nextera-energy-resources",
+      "destination": "/explore",
+      "permanent": true
+    },
+    {
+      "source": "/operator/recurrent-energy",
+      "destination": "/explore",
+      "permanent": true
+    },
+    {
+      "source": "/operator/spearmint-energy",
+      "destination": "/explore",
+      "permanent": true
+    },
+    {
+      "source": "/operator/strata-clean-energy",
+      "destination": "/explore",
+      "permanent": true
     }
   ],
   "rewrites": [
